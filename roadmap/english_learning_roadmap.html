@@ -1,0 +1,224 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --gap: 20px;
+  --border-radius-lg: 16px;
+  --border-radius-md: 12px;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-border-tertiary: #e2e8f0;
+  --color-border-secondary: #cbd5e1;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --blue-500: #3b82f6; --green-500: #10b981; --orange-500: #f59e0b; --rose-500: #f43f5e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-primary: #0f172a; --color-background-secondary: #1e293b;
+    --color-border-tertiary: #334155; --color-border-secondary: #475569;
+    --color-text-primary: #f8fafc; --color-text-secondary: #cbd5e1;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); background: var(--color-background-primary); color: var(--color-text-primary); }
+.roadmap { padding: 2rem 1rem; max-width: 900px; margin: 0 auto; }
+.stage-row { display: flex; flex-direction: column; gap: var(--gap); margin-bottom: var(--gap); }
+@media(min-width: 640px) { .stage-row { flex-direction: row; } }
+
+.stage-card {
+  flex: 1; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg);
+  padding: 1.5rem; background: var(--color-background-primary); cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: var(--shadow-md);
+  position: relative; overflow: hidden;
+}
+.stage-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.stage-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--color-border-secondary); }
+.stage-card.s1::before { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
+.stage-card.s2::before { background: linear-gradient(90deg, #34d399, #10b981); }
+.stage-card.s3::before { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+.stage-card.s4::before { background: linear-gradient(90deg, #fb7185, #e11d48); }
+
+.stage-label {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 8px; padding: 4px 10px; border-radius: 99px;
+}
+.stage-label.l1 { color: #1e3a8a; background: #dbeafe; }
+.stage-label.l2 { color: #064e3b; background: #d1fae5; }
+.stage-label.l3 { color: #78350f; background: #fef3c7; }
+.stage-label.l4 { color: #881337; background: #ffe4e6; }
+
+@media (prefers-color-scheme: dark) {
+  .stage-label.l1 { color: #bfdbfe; background: rgba(59, 130, 246, 0.2); }
+  .stage-label.l2 { color: #a7f3d0; background: rgba(16, 185, 129, 0.2); }
+  .stage-label.l3 { color: #fde68a; background: rgba(245, 158, 11, 0.2); }
+  .stage-label.l4 { color: #fecdd3; background: rgba(225, 29, 72, 0.2); }
+}
+
+.stage-title { font-size: 18px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 8px; }
+.stage-time {
+  font-size: 13px; color: var(--color-text-secondary); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 6px; font-weight: 500;
+}
+.stage-time svg { opacity: 0.7; }
+
+.items { display: flex; flex-direction: column; gap: 10px; }
+.item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--color-text-secondary); line-height: 1.5; }
+.dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; box-shadow: 0 0 0 2px var(--color-background-primary); }
+.d1 { background: var(--blue-500); }
+.d2 { background: var(--green-500); }
+.d3 { background: var(--orange-500); }
+.d4 { background: var(--rose-500); }
+
+.connector { display: flex; align-items: center; justify-content: center; height: 40px; color: var(--color-text-secondary); }
+.connector-line { width: 2px; height: 100%; background: var(--color-border-tertiary); border-radius: 2px; }
+
+.tip-box {
+  border: 1px solid var(--color-border-secondary); border-left: 4px solid var(--blue-500);
+  border-radius: var(--border-radius-md); padding: 1rem 1.25rem; background: var(--color-background-secondary);
+  margin-top: 2rem; font-size: 14.5px; color: var(--color-text-secondary); line-height: 1.6; box-shadow: var(--shadow-sm);
+}
+.tip-box strong { color: var(--color-text-primary); font-weight: 600; }
+
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 1rem; }
+.tool-pill {
+  border: 1px solid var(--color-border-tertiary); border-radius: 99px; padding: 8px 16px;
+  font-size: 13px; font-weight: 500; color: var(--color-text-secondary); background: var(--color-background-primary);
+  text-align: center; cursor: pointer; transition: all 0.2s ease; box-shadow: var(--shadow-sm);
+}
+.tool-pill:hover {
+  background: var(--color-background-secondary); border-color: var(--blue-500);
+  color: var(--blue-500); transform: translateY(-2px); box-shadow: var(--shadow-md);
+}
+.section-label {
+  font-size: 12px; font-weight: 600; color: var(--color-text-secondary);
+  margin: 2rem 0 12px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.top-nav {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  margin: 1.5rem auto 0; max-width: 900px; padding: 0 1rem;
+}
+.nav-link {
+  text-decoration: none; font-size: 14px; font-weight: 600;
+  color: var(--color-text-secondary); padding: 8px 18px; 
+  border-radius: 99px; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-tertiary);
+  box-shadow: var(--shadow-sm);
+}
+.nav-link:hover {
+  color: var(--blue-500); border-color: var(--blue-500);
+  background: var(--color-background-secondary);
+  transform: translateY(-2px); box-shadow: var(--shadow-md);
+}
+.nav-link.active {
+  background: var(--blue-500); color: #fff; border-color: var(--blue-500);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3); pointer-events: none;
+}
+</style>
+
+<nav class="top-nav">
+  <a href="english_learning_roadmap.html" class="nav-link active">🗺️ Lộ trình chung</a>
+  <a href="english_grammar_roadmap.html" class="nav-link">📝 Ngữ pháp</a>
+  <a href="listening_speaking_roadmap.html" class="nav-link">🎤 Nghe &amp; Nói</a>
+  <a href="english-vocab-guide.html" class="nav-link">📚 Từ vựng</a>
+  <a href="english-level2-guide.html" class="nav-link">🗣️ Level 2</a>
+  <a href="english-week1.html" class="nav-link">📅 Tuần 1</a>
+  <a href="1500-english.html" class="nav-link">🎯 1500 từ</a>
+</nav>
+
+<div class="roadmap">
+
+  <div class="stage-row">
+    <div class="stage-card s1" onclick="sendPrompt('Chi tiết lộ trình giai đoạn 1: Nền tảng tiếng Anh giao tiếp cơ bản')">
+      <div class="stage-label l1">Giai đoạn 1</div>
+      <div class="stage-title">Nền tảng cơ bản</div>
+      <div class="stage-time">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-linecap="round"/></svg>
+        1–3 tháng · A1–A2
+      </div>
+      <div class="items">
+        <div class="item"><span class="dot d1"></span>Phát âm 44 âm tiếng Anh (IPA)</div>
+        <div class="item"><span class="dot d1"></span>Từ vựng giao tiếp hằng ngày ~500 từ</div>
+        <div class="item"><span class="dot d1"></span>Cấu trúc câu đơn giản: S + V + O</div>
+        <div class="item"><span class="dot d1"></span>Chào hỏi, giới thiệu bản thân</div>
+        <div class="item"><span class="dot d1"></span>Luyện nghe TED-Ed, BBC Learning English</div>
+      </div>
+    </div>
+    <div class="stage-card s2" onclick="sendPrompt('Chi tiết lộ trình giai đoạn 2: Giao tiếp căn bản tiếng Anh')">
+      <div class="stage-label l2">Giai đoạn 2</div>
+      <div class="stage-title">Giao tiếp căn bản</div>
+      <div class="stage-time">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-linecap="round"/></svg>
+        3–6 tháng · A2–B1
+      </div>
+      <div class="items">
+        <div class="item"><span class="dot d2"></span>Từ vựng theo chủ đề: công việc, du lịch, mua sắm</div>
+        <div class="item"><span class="dot d2"></span>Thì hiện tại, quá khứ, tương lai</div>
+        <div class="item"><span class="dot d2"></span>Hỏi đường, gọi đồ ăn, đặt phòng khách sạn</div>
+        <div class="item"><span class="dot d2"></span>Luyện nói 10 phút/ngày với AI (Speak, Elsa)</div>
+        <div class="item"><span class="dot d2"></span>Xem phim có phụ đề tiếng Anh</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"></div></div>
+
+  <div class="stage-row">
+    <div class="stage-card s3" onclick="sendPrompt('Chi tiết lộ trình giai đoạn 3: Giao tiếp tự nhiên tiếng Anh')">
+      <div class="stage-label l3">Giai đoạn 3</div>
+      <div class="stage-title">Giao tiếp tự nhiên</div>
+      <div class="stage-time">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-linecap="round"/></svg>
+        6–12 tháng · B1–B2
+      </div>
+      <div class="items">
+        <div class="item"><span class="dot d3"></span>Từ vựng mở rộng ~2000–3000 từ</div>
+        <div class="item"><span class="dot d3"></span>Idioms & cụm từ thông dụng</div>
+        <div class="item"><span class="dot d3"></span>Nói chuyện về ý kiến, cảm xúc, kế hoạch</div>
+        <div class="item"><span class="dot d3"></span>Tham gia language exchange (Tandem, HelloTalk)</div>
+        <div class="item"><span class="dot d3"></span>Podcast: English with Lucy, 6 Minute English</div>
+      </div>
+    </div>
+    <div class="stage-card s4" onclick="sendPrompt('Chi tiết lộ trình giai đoạn 4: Giao tiếp thành thạo tiếng Anh')">
+      <div class="stage-label l4">Giai đoạn 4</div>
+      <div class="stage-title">Thành thạo &amp; tự tin</div>
+      <div class="stage-time">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor"/><path d="M8 5v3.5l2 2" stroke="currentColor" stroke-linecap="round"/></svg>
+        12–18 tháng · B2–C1
+      </div>
+      <div class="items">
+        <div class="item"><span class="dot d4"></span>Giao tiếp công việc: họp, thuyết trình, email</div>
+        <div class="item"><span class="dot d4"></span>Nắm bắt ngữ điệu, accent tự nhiên</div>
+        <div class="item"><span class="dot d4"></span>Tranh luận, thương lượng bằng tiếng Anh</div>
+        <div class="item"><span class="dot d4"></span>Xem phim không cần phụ đề</div>
+        <div class="item"><span class="dot d4"></span>Giao tiếp với người bản ngữ hằng tuần</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Công cụ gợi ý — nhấn để tìm hiểu thêm</div>
+  <div class="tools-grid">
+    <div class="tool-pill" onclick="sendPrompt('Duolingo có hiệu quả để học tiếng Anh giao tiếp không?')">Duolingo</div>
+    <div class="tool-pill" onclick="sendPrompt('Ứng dụng ELSA Speak học phát âm tiếng Anh như thế nào?')">ELSA Speak</div>
+    <div class="tool-pill" onclick="sendPrompt('Cách dùng Anki để học từ vựng tiếng Anh hiệu quả')">Anki (flashcard)</div>
+    <div class="tool-pill" onclick="sendPrompt('HelloTalk và Tandem khác nhau thế nào?')">HelloTalk</div>
+    <div class="tool-pill" onclick="sendPrompt('Gợi ý kênh YouTube học tiếng Anh giao tiếp hay nhất')">YouTube</div>
+    <div class="tool-pill" onclick="sendPrompt('Podcast tiếng Anh phù hợp cho người mới bắt đầu')">Podcast</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Nguyên tắc vàng:</strong> Học <strong>30 phút mỗi ngày đều đặn</strong> hiệu quả hơn học 4 tiếng cuối tuần. Ưu tiên <strong>luyện nói sớm</strong> — đừng chờ "đủ giỏi" mới bắt đầu nói. Tắt phụ đề tiếng Việt càng sớm càng tốt.
+  </div>
+
+</div>

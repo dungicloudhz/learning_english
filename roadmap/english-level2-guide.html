@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Level 2 — Ngữ pháp · Hội thoại · Phát âm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#07080c; --bg2:#0b0d14; --surface:#10131a; --surface2:#161a24;
+      --surface3:#1c2130; --border:#1e2436; --border2:#2a3050;
+      --accent:#f97316; --accent-lt:#fb923c; --accent-dk:#c2600e;
+      --green:#22c55e; --sky:#38bdf8; --violet:#a78bfa; --amber:#fbbf24;
+      --red:#f87171; --teal:#2dd4bf;
+      --text:#e4e8f4; --muted:#515c78; --muted2:#7a849e;
+      --nav-w:282px; --radius:10px;
+      --font-body:'Instrument Sans',sans-serif;
+      --font-head:'Syne',sans-serif;
+      --font-mono:'JetBrains Mono',monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:15px}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);display:flex;min-height:100vh;line-height:1.75}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+
+    /* ══ SIDEBAR ══ */
+    #sidebar{width:var(--nav-w);min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:200;display:flex;flex-direction:column;transition:transform .3s ease}
+    .sb-header{padding:22px 20px 16px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(249,115,22,.07) 0%,transparent 100%)}
+    .sb-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .sb-orb{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f97316,#c2600e);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 18px rgba(249,115,22,.3)}
+    .sb-title{font-family:var(--font-head);font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.25}
+    .sb-sub{font-size:11px;color:var(--muted);margin-top:2px}
+    .sb-ver{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);font-family:var(--font-mono);background:var(--surface2);padding:3px 9px;border-radius:5px;border:1px solid var(--border);margin-top:6px}
+    .sb-ver .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+    .sb-progress{padding:12px 20px;border-bottom:1px solid var(--border)}
+    .sb-progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px}
+    .sb-progress-bar{height:3px;background:var(--border);border-radius:99px;overflow:hidden}
+    .sb-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#fdba74);border-radius:99px;width:0%;transition:width .4s ease}
+
+    .sb-section{padding:14px 14px 4px}
+    .sb-section-label{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:0 6px;margin-bottom:4px}
+    .sb-link{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--muted2);font-size:13px;transition:all .18s;cursor:pointer;margin-bottom:1px;position:relative}
+    .sb-link:hover{background:var(--surface);color:var(--text)}
+    .sb-link.active{background:rgba(249,115,22,.1);color:var(--accent-lt)}
+    .sb-link.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2px;background:var(--accent);border-radius:1px}
+    .sb-icon{font-size:14px;width:20px;text-align:center;flex-shrink:0}
+    .sb-badge{margin-left:auto;font-size:10px;padding:1px 7px;border-radius:99px;font-family:var(--font-mono)}
+    .sb-badge.o{background:rgba(249,115,22,.15);color:var(--accent-lt)}
+    .sb-badge.g{background:rgba(34,197,94,.15);color:var(--green)}
+    .sb-badge.v{background:rgba(167,139,250,.15);color:var(--violet)}
+    .sb-footer{margin-top:auto;padding:14px 20px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);font-family:var(--font-mono)}
+
+    /* ══ MAIN ══ */
+    main{margin-left:var(--nav-w);flex:1;padding:0;max-width:920px}
+    .section{padding:56px 62px;border-bottom:1px solid var(--border);scroll-margin-top:20px;animation:fadeUp .5s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .section-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-lt);font-weight:600;font-family:var(--font-mono);margin-bottom:14px}
+    .section-tag::before{content:'';width:22px;height:1px;background:currentColor}
+    h1{font-family:var(--font-head);font-size:44px;font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:18px}
+    h1 .grad{background:linear-gradient(135deg,#fff 0%,#fb923c 50%,#f97316 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    h2{font-family:var(--font-head);font-size:27px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;gap:12px;color:var(--text)}
+    h3{font-size:15px;font-weight:600;color:var(--text);margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+    p{color:#858fa8;margin-bottom:14px}
+
+    /* ══ CALLOUTS ══ */
+    .callout{border-left:3px solid var(--accent);padding:14px 18px;background:rgba(249,115,22,.06);border-radius:0 8px 8px 0;margin:16px 0;font-size:13.5px;color:#b0bac8}
+    .callout-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-lt);margin-bottom:5px;display:flex;align-items:center;gap:5px;font-family:var(--font-mono)}
+    .callout.sky{border-color:var(--sky);background:rgba(56,189,248,.06)}.callout.sky .callout-label{color:var(--sky)}
+    .callout.green{border-color:var(--green);background:rgba(34,197,94,.06)}.callout.green .callout-label{color:var(--green)}
+    .callout.warn{border-color:var(--amber);background:rgba(251,191,36,.06)}.callout.warn .callout-label{color:var(--amber)}
+    .callout.violet{border-color:var(--violet);background:rgba(167,139,250,.06)}.callout.violet .callout-label{color:var(--violet)}
+    .callout.err{border-color:var(--red);background:rgba(248,113,113,.06)}.callout.err .callout-label{color:var(--red)}
+
+    /* ══ CARDS ══ */
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+    .cards.col3{grid-template-columns:1fr 1fr 1fr}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;transition:border-color .2s,transform .2s,box-shadow .2s}
+    .card:hover{border-color:var(--accent-dk);transform:translateY(-2px);box-shadow:0 8px 28px rgba(249,115,22,.1)}
+    .card-ico{font-size:22px;margin-bottom:10px}
+    .card-title{font-weight:600;font-size:14px;margin-bottom:5px;color:var(--text)}
+    .card-desc{font-size:13px;color:var(--muted2);line-height:1.55}
+
+    /* ══ TABLE ══ */
+    .tbl-wrap{overflow-x:auto;margin:14px 0;border-radius:var(--radius);border:1px solid var(--border)}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th{text-align:left;padding:11px 16px;background:var(--surface2);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:600;border-bottom:1px solid var(--border)}
+    td{padding:11px 16px;border-bottom:1px solid var(--border);color:#a0aabb;vertical-align:middle}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:rgba(255,255,255,.015)}
+    td strong{color:var(--text)}
+    .en{color:var(--text);font-weight:600}
+    .vi{color:var(--accent-lt);font-size:13px}
+    .ipa{font-family:var(--font-mono);font-size:11.5px;color:var(--sky);background:rgba(56,189,248,.08);padding:2px 7px;border-radius:4px}
+    .tag{padding:2px 8px;border-radius:99px;font-size:11px;font-family:var(--font-mono)}
+    .tag.tense{background:rgba(249,115,22,.12);color:var(--accent-lt)}
+    .tag.ok{background:rgba(34,197,94,.12);color:var(--green)}
+    .tag.bad{background:rgba(248,113,113,.12);color:var(--red)}
+
+    /* ══ GRAMMAR RULE BOX ══ */
+    .rule-box{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);padding:18px 22px;margin:14px 0}
+    .rule-formula{font-family:var(--font-mono);font-size:14px;color:var(--amber);background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.15);border-radius:7px;padding:10px 16px;margin:10px 0}
+    .rule-formula .s{color:var(--sky)} .rule-formula .v{color:var(--accent-lt)} .rule-formula .o{color:var(--green)} .rule-formula .c{color:var(--muted2)}
+
+    /* ══ SENTENCE BUILDER ══ */
+    .sb-demo{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+    .sb-row{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px 16px;transition:border-color .18s}
+    .sb-row:hover{border-color:var(--border2)}
+    .sb-col{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .sb-en{font-size:15px;font-weight:600;color:var(--text)}
+    .sb-vi{font-size:13px;color:var(--accent-lt)}
+    .sb-note{font-size:12px;color:var(--muted2);font-style:italic}
+    .sb-tag{font-size:11px;font-family:var(--font-mono);padding:2px 8px;border-radius:99px;background:rgba(249,115,22,.1);color:var(--accent-lt);white-space:nowrap;flex-shrink:0;margin-top:2px}
+
+    /* ══ CONVERSATION ══ */
+    .convo-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+    .convo-tab{padding:6px 15px;border-radius:99px;font-size:12px;border:1px solid var(--border);background:var(--surface);color:var(--muted2);cursor:pointer;transition:all .18s;font-family:var(--font-mono)}
+    .convo-tab:hover{border-color:var(--border2);color:var(--text)}
+    .convo-tab.active{background:rgba(249,115,22,.1);border-color:var(--accent-dk);color:var(--accent-lt)}
+    .convo-panel{display:none}.convo-panel.active{display:block}
+    .dialogue{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+    .bubble{display:flex;gap:12px;align-items:flex-start}
+    .bubble.b{flex-direction:row-reverse}
+    .bub-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+    .bub-avatar.a{background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.2)}
+    .bub-avatar.b{background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.2)}
+    .bub-body{max-width:75%}
+    .bub-who{font-size:10px;font-family:var(--font-mono);color:var(--muted);margin-bottom:3px}
+    .bubble.b .bub-who{text-align:right}
+    .bub-msg{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--text);line-height:1.6}
+    .bubble.b .bub-msg{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.2)}
+    .bub-vi{font-size:12px;color:var(--muted2);margin-top:4px;font-style:italic;padding:0 4px}
+    .bubble.b .bub-vi{text-align:right}
+    .convo-note{background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.15);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;color:var(--muted2)}
+    .convo-note strong{color:var(--violet)}
+
+    /* ══ PRONUNCIATION ADVANCED ══ */
+    .pron-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+    .pron-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;transition:border-color .18s}
+    .pron-card:hover{border-color:var(--border2)}
+    .pc-sound{font-family:var(--font-mono);font-size:22px;color:var(--sky);margin-bottom:4px;font-weight:500}
+    .pc-label{font-size:11px;color:var(--muted);margin-bottom:8px;font-family:var(--font-mono)}
+    .pc-tip{font-size:13px;color:var(--muted2);margin-bottom:8px;line-height:1.55}
+    .pc-words{display:flex;gap:6px;flex-wrap:wrap}
+    .pc-word{font-size:12.5px;background:var(--surface2);border:1px solid var(--border);padding:2px 9px;border-radius:5px;color:var(--text);font-family:var(--font-mono)}
+    .pc-wrong{text-decoration:line-through;color:var(--red);font-size:12px;margin-top:5px;font-family:var(--font-mono)}
+
+    /* ══ STRESS & INTONATION ══ */
+    .stress-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:12px 0}
+    .stress-word{font-size:18px;font-family:var(--font-head);letter-spacing:.05em;color:var(--text);margin-bottom:6px}
+    .stress-word .stress{color:var(--accent-lt);text-decoration:underline;text-underline-offset:4px;font-weight:700}
+    .stress-label{font-size:12px;color:var(--muted2);margin-bottom:4px}
+    .stress-vi{font-size:13px;color:var(--green)}
+
+    /* ══ QUIZ / PRACTICE ══ */
+    .practice-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px 30px;margin:18px 0}
+    .pbox-q{font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px}
+    .pbox-sub{font-size:13px;color:var(--muted2);margin-bottom:18px}
+    .pbox-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .pbox-opt{padding:11px 15px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--muted2);font-size:14px;cursor:pointer;transition:all .18s;text-align:left}
+    .pbox-opt:hover:not(.disabled){border-color:var(--accent-dk);color:var(--text);background:rgba(249,115,22,.06)}
+    .pbox-opt.correct{border-color:var(--green)!important;background:rgba(34,197,94,.1)!important;color:var(--green)!important}
+    .pbox-opt.wrong{border-color:var(--red)!important;background:rgba(248,113,113,.08)!important;color:var(--red)!important}
+    .pbox-opt.disabled{cursor:default}
+    .pbox-result{margin-top:13px;padding:11px 15px;border-radius:8px;font-size:13.5px;display:none}
+    .pbox-result.show{display:block}
+    .pbox-result.ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:#86efac}
+    .pbox-result.bad{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);color:var(--red)}
+    .pbox-next{margin-top:12px;padding:8px 20px;border-radius:7px;border:1px solid var(--accent-dk);background:rgba(249,115,22,.1);color:var(--accent-lt);font-size:13px;cursor:pointer;display:none;font-family:var(--font-body)}
+    .pbox-next:hover{background:rgba(249,115,22,.18)}
+    .pbox-next.show{display:inline-block}
+    .qpbar{height:3px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:18px}
+    .qpfill{height:100%;background:linear-gradient(90deg,var(--accent),#fdba74);border-radius:99px;transition:width .4s ease}
+
+    /* ══ INTONATION DEMO ══ */
+    .inton-row{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+    .inton-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px 18px;display:flex;gap:16px;align-items:flex-start}
+    .inton-arrow{font-size:22px;flex-shrink:0;width:28px;text-align:center;margin-top:2px}
+    .inton-body{}
+    .inton-en{font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px}
+    .inton-vi{font-size:13px;color:var(--accent-lt);margin-bottom:5px}
+    .inton-note{font-size:12.5px;color:var(--muted2)}
+
+    /* ══ FEAT LIST ══ */
+    .feat-list{list-style:none;margin:10px 0}
+    .feat-list li{padding:8px 0 8px 22px;position:relative;font-size:14px;color:#858fa8;border-bottom:1px solid rgba(30,36,54,.7)}
+    .feat-list li:last-child{border:none}
+    .feat-list li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+
+    /* ══ COMPARE ══ */
+    .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+    .cmp-bad{background:rgba(248,113,113,.05);border:1px solid rgba(248,113,113,.18);border-radius:8px;padding:13px 16px}
+    .cmp-good{background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.18);border-radius:8px;padding:13px 16px}
+    .cmp-lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;font-family:var(--font-mono)}
+    .cmp-bad .cmp-lbl{color:var(--red)}.cmp-good .cmp-lbl{color:var(--green)}
+    .cmp-text{font-size:13px;color:var(--muted2)}
+    .cmp-text strong{color:var(--text)}
+
+    /* ══ STEPS ══ */
+    .steps{margin:16px 0}
+    .step{display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+    .step-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-dk));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;color:#fff;font-family:var(--font-mono);box-shadow:0 4px 14px rgba(249,115,22,.25)}
+    .step-title{font-weight:600;color:var(--text);margin-bottom:3px;font-size:14px}
+    .step-desc{font-size:13px;color:var(--muted2);line-height:1.6}
+
+    /* ══ DAILY PLAN ══ */
+    .plan-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}
+    .plan-day{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 8px;text-align:center}
+    .plan-day-name{font-size:10px;font-family:var(--font-mono);color:var(--muted);margin-bottom:6px}
+    .plan-day-ico{font-size:18px;margin-bottom:4px}
+    .plan-day-task{font-size:11px;color:var(--muted2);line-height:1.4}
+
+    /* ══ TOP NAV ══ */
+    #topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      height: 48px; background: rgba(7,8,12,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border2);
+      display: flex; align-items: center; gap: 6px;
+      padding: 0 20px;
+    }
+    .tn-logo { font-family: var(--font-head); font-weight: 800; font-size: 14px; color: var(--text); letter-spacing: -.02em; margin-right: 10px; white-space: nowrap }
+    .tn-logo span { color: var(--accent-lt) }
+    .tn-sep { width: 1px; height: 20px; background: var(--border2); margin: 0 4px }
+    .tn-link {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 7px;
+      text-decoration: none; font-size: 13px; font-weight: 500;
+      color: var(--muted2); transition: all .18s; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tn-link:hover { background: var(--surface); color: var(--text); border-color: var(--border) }
+    .tn-link.active { background: rgba(249,115,22,.1); color: var(--accent-lt); border-color: rgba(249,115,22,.25) }
+    .tn-badge { font-size: 10px; font-family: var(--font-mono); padding: 1px 6px; border-radius: 99px; background: rgba(249,115,22,.15); color: var(--accent-lt) }
+
+    /* ══ MOBILE ══ */
+    .hamburger{display:none;position:fixed;top:62px;left:14px;z-index:300;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--text);font-size:16px}
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150}
+    .overlay.open{display:block}
+    #sidebar{top:48px}
+    @media(max-width:900px){
+      #sidebar{transform:translateX(-100%)}
+      #sidebar.open{transform:translateX(0)}
+      main{margin-left:0;margin-top:48px}.section{padding:38px 20px}
+      .hamburger{display:flex}
+      .cards,.cards.col3,.pron-grid,.cmp,.pbox-opts{grid-template-columns:1fr}
+      .plan-grid{grid-template-columns:repeat(4,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ TOP NAV ══ -->
+<nav id="topnav">
+  <div class="tn-logo">🎓 Learning <span>English</span></div>
+  <div class="tn-sep"></div>
+  <a class="tn-link" href="english_learning_roadmap.html">🗺️ Lộ trình</a>
+  <a class="tn-link" href="english_grammar_roadmap.html">📝 Ngữ pháp</a>
+  <a class="tn-link" href="listening_speaking_roadmap.html">🎤 Nghe &amp; Nói</a>
+  <div class="tn-sep"></div>
+  <a class="tn-link" href="english-vocab-guide.html">📚 Từ vựng <span class="tn-badge">Level 1</span></a>
+  <a class="tn-link active" href="english-level2-guide.html">🗣️ Level 2</a>
+  <a class="tn-link" href="english-week1.html">📅 Tuần 1</a>
+  <a class="tn-link" href="1500-english.html">🎯 1500 từ</a>
+</nav>
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- ══ SIDEBAR ══ -->
+<nav id="sidebar">
+  <div class="sb-header">
+    <div class="sb-brand">
+      <div class="sb-orb">🗣️</div>
+      <div>
+        <div class="sb-title">English Level 2</div>
+        <div class="sb-sub">Ngữ pháp · Hội thoại · Phát âm</div>
+      </div>
+    </div>
+    <div class="sb-ver"><span class="dot"></span> Giao tiếp hàng ngày · A2→B1</div>
+  </div>
+  <div class="sb-progress">
+    <div class="sb-progress-label"><span>Tiến độ đọc</span><span id="pct">0%</span></div>
+    <div class="sb-progress-bar"><div class="sb-progress-fill" id="pfill"></div></div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Chuyển trang</div>
+    <a class="sb-link" href="english-vocab-guide.html"><span class="sb-icon">📚</span>Từ vựng A1–B1</a>
+    <a class="sb-link active" href="english-level2-guide.html"><span class="sb-icon">🗣️</span>Level 2 · Ngữ pháp</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Ngữ pháp</div>
+    <a class="sb-link active" href="#intro" onclick="setActive(this)"><span class="sb-icon">🎯</span>Lộ trình tiếp theo</a>
+    <a class="sb-link" href="#sentence" onclick="setActive(this)"><span class="sb-icon">📐</span>Cấu trúc câu cơ bản</a>
+    <a class="sb-link" href="#tenses" onclick="setActive(this)"><span class="sb-icon">⏱️</span>Thì (Tenses) <span class="sb-badge o">5 thì</span></a>
+    <a class="sb-link" href="#questions" onclick="setActive(this)"><span class="sb-icon">❓</span>Đặt câu hỏi</a>
+    <a class="sb-link" href="#negation" onclick="setActive(this)"><span class="sb-icon">🚫</span>Phủ định</a>
+    <a class="sb-link" href="#adjectives" onclick="setActive(this)"><span class="sb-icon">✨</span>Tính từ & So sánh</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Hội thoại</div>
+    <a class="sb-link" href="#convo" onclick="setActive(this)"><span class="sb-icon">💬</span>8 Tình huống thực tế <span class="sb-badge g">new</span></a>
+    <a class="sb-link" href="#smalltalk" onclick="setActive(this)"><span class="sb-icon">☕</span>Small Talk</a>
+    <a class="sb-link" href="#connectors" onclick="setActive(this)"><span class="sb-icon">🔗</span>Từ nối câu</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Phát âm nâng cao</div>
+    <a class="sb-link" href="#stress" onclick="setActive(this)"><span class="sb-icon">🔊</span>Trọng âm từ <span class="sb-badge v">key</span></a>
+    <a class="sb-link" href="#intonation" onclick="setActive(this)"><span class="sb-icon">〰️</span>Ngữ điệu câu</a>
+    <a class="sb-link" href="#linking" onclick="setActive(this)"><span class="sb-icon">🔀</span>Nối âm & Nuốt âm</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Luyện tập</div>
+    <a class="sb-link" href="#grammar-quiz" onclick="setActive(this)"><span class="sb-icon">🧠</span>Grammar Quiz <span class="sb-badge v">interactive</span></a>
+    <a class="sb-link" href="#daily" onclick="setActive(this)"><span class="sb-icon">📅</span>Lịch học 7 ngày</a>
+  </div>
+
+  <div class="sb-footer">Level 2 · Giao tiếp hàng ngày · A2→B1</div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+<!-- ── INTRO ── -->
+<section class="section" id="intro">
+  <div class="section-tag">Bước tiếp theo</div>
+  <h1>Sau từ vựng,<br><span class="grad">học gì tiếp?</span></h1>
+  <p style="font-size:16px;color:#9aa3bc;max-width:580px">Bạn đã có từ vựng A1–B1. Bước tiếp theo là <strong style="color:var(--text)">ghép từ thành câu đúng ngữ pháp</strong>, <strong style="color:var(--text)">nói tự nhiên trong hội thoại thực tế</strong>, và <strong style="color:var(--text)">phát âm chuẩn để người bản ngữ hiểu</strong>.</p>
+  <div class="cards col3" style="margin-top:22px">
+    <div class="card"><div class="card-ico">📐</div><div class="card-title">Ngữ pháp thực dụng</div><div class="card-desc">5 thì quan trọng nhất, cấu trúc câu S-V-O, câu hỏi, phủ định, so sánh.</div></div>
+    <div class="card"><div class="card-ico">💬</div><div class="card-title">Hội thoại 8 tình huống</div><div class="card-desc">Mua sắm, nhà hàng, hỏi đường, y tế, công việc, điện thoại... Script thực tế.</div></div>
+    <div class="card"><div class="card-ico">🔊</div><div class="card-title">Phát âm nâng cao</div><div class="card-desc">Trọng âm từ, ngữ điệu câu, nối âm, nuốt âm — nghe tự nhiên hơn hẳn.</div></div>
+  </div>
+  <div class="callout" style="margin-top:18px">
+    <div class="callout-label">🗺️ Bạn đang ở đâu trong lộ trình?</div>
+    <strong style="color:var(--text)">✅ Level 1 (Hoàn thành):</strong> Từ vựng A1–B1, 500+ từ, 8 chủ đề, bảng chữ cái<br>
+    <strong style="color:var(--accent-lt)">▶ Level 2 (Đang học):</strong> Ngữ pháp · Hội thoại · Phát âm nâng cao<br>
+    <span style="color:var(--muted)">⬜ Level 3 (Sắp tới):</span> Đọc hiểu, viết đoạn văn, từ vựng nâng cao B1→B2
+  </div>
+</section>
+
+<!-- ── CẤU TRÚC CÂU ── -->
+<section class="section" id="sentence">
+  <div class="section-tag">01 · Ngữ pháp</div>
+  <h2>📐 Cấu trúc câu tiếng Anh</h2>
+  <p>Tiếng Anh có trật tự từ cố định: <strong style="color:var(--amber)">S + V + O/C</strong> (Chủ ngữ + Động từ + Tân ngữ/Bổ ngữ). Khác tiếng Việt, <em>không thể đảo lộn tùy tiện</em>.</p>
+
+  <div class="rule-box">
+    <div style="font-size:13px;color:var(--muted2);margin-bottom:6px">Công thức câu khẳng định cơ bản:</div>
+    <div class="rule-formula">
+      <span class="s">[Subject]</span> + <span class="v">[Verb]</span> + <span class="o">[Object/Complement]</span> + <span class="c">[Time/Place]</span>
+    </div>
+    <div style="font-size:13px;color:var(--muted2)">Ví dụ: <strong style="color:var(--sky)">I</strong> <strong style="color:var(--accent-lt)">drink</strong> <strong style="color:var(--green)">coffee</strong> <strong style="color:var(--muted2)">every morning.</strong></div>
+  </div>
+
+  <h3>📝 Các mẫu câu cơ bản nhất</h3>
+  <div class="sb-demo">
+    <div class="sb-row">
+      <div class="sb-tag">S + be</div>
+      <div class="sb-col">
+        <div class="sb-en">I <strong style="color:var(--accent-lt)">am</strong> a developer. / She <strong style="color:var(--accent-lt)">is</strong> tired. / They <strong style="color:var(--accent-lt)">are</strong> happy.</div>
+        <div class="sb-vi">Tôi là lập trình viên. / Cô ấy mệt. / Họ vui.</div>
+        <div class="sb-note">Động từ "be" thay đổi theo chủ ngữ: I→am, He/She/It→is, You/We/They→are</div>
+      </div>
+    </div>
+    <div class="sb-row">
+      <div class="sb-tag">S + V</div>
+      <div class="sb-col">
+        <div class="sb-en">I <strong style="color:var(--accent-lt)">work</strong> in Hanoi. / She <strong style="color:var(--accent-lt)">lives</strong> near here.</div>
+        <div class="sb-vi">Tôi làm việc ở Hà Nội. / Cô ấy sống gần đây.</div>
+        <div class="sb-note">⚠️ He/She/It: thêm -s/-es vào động từ (works, lives, goes)</div>
+      </div>
+    </div>
+    <div class="sb-row">
+      <div class="sb-tag">S + V + O</div>
+      <div class="sb-col">
+        <div class="sb-en">I <strong style="color:var(--accent-lt)">like</strong> <strong style="color:var(--green)">Vietnamese food</strong>. / She <strong style="color:var(--accent-lt)">speaks</strong> <strong style="color:var(--green)">English</strong> well.</div>
+        <div class="sb-vi">Tôi thích đồ ăn Việt Nam. / Cô ấy nói tiếng Anh giỏi.</div>
+        <div class="sb-note">Tân ngữ (Object) đứng SAU động từ — không giống tiếng Việt</div>
+      </div>
+    </div>
+    <div class="sb-row">
+      <div class="sb-tag">There is/are</div>
+      <div class="sb-col">
+        <div class="sb-en"><strong style="color:var(--accent-lt)">There is</strong> a coffee shop near here. / <strong style="color:var(--accent-lt)">There are</strong> many students.</div>
+        <div class="sb-vi">Có một quán cà phê gần đây. / Có nhiều học sinh.</div>
+        <div class="sb-note">Dùng để nói "có cái gì đó ở đâu đó" — rất hay dùng khi hỏi đường</div>
+      </div>
+    </div>
+    <div class="sb-row">
+      <div class="sb-tag">I want to...</div>
+      <div class="sb-col">
+        <div class="sb-en">I <strong style="color:var(--accent-lt)">want to</strong> learn English. / I <strong style="color:var(--accent-lt)">need to</strong> go now. / I <strong style="color:var(--accent-lt)">have to</strong> work.</div>
+        <div class="sb-vi">Tôi muốn học tiếng Anh. / Tôi cần đi ngay. / Tôi phải làm việc.</div>
+        <div class="sb-note">want/need/have to + động từ nguyên thể (infinitive)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TENSES ── -->
+<section class="section" id="tenses">
+  <div class="section-tag">02 · Ngữ pháp</div>
+  <h2>⏱️ 5 Thì quan trọng nhất</h2>
+  <p>Tiếng Anh có 12 thì nhưng giao tiếp hàng ngày chỉ cần <strong style="color:var(--text)">5 thì này</strong>. Học chắc 5 thì trước khi học thêm.</p>
+
+  <!-- Present Simple -->
+  <div class="rule-box" style="border-color:rgba(56,189,248,.3)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <span style="background:rgba(56,189,248,.15);color:var(--sky);padding:3px 10px;border-radius:5px;font-size:12px;font-family:var(--font-mono)">01</span>
+      <strong style="color:var(--text);font-size:15px">Hiện tại đơn — Present Simple</strong>
+    </div>
+    <div class="rule-formula">
+      (+) <span class="s">S</span> + <span class="v">V(s/es)</span> &nbsp;|&nbsp; (-) <span class="s">S</span> + <span class="c">don't/doesn't</span> + <span class="v">V</span> &nbsp;|&nbsp; (?) <span class="c">Do/Does</span> + <span class="s">S</span> + <span class="v">V</span>?
+    </div>
+    <div style="font-size:13px;color:var(--muted2);margin-bottom:8px">🎯 Dùng cho: thói quen, sự thật, lịch trình cố định</div>
+    <div class="sb-demo" style="margin:0">
+      <div style="font-size:13.5px;color:var(--text);padding:4px 0">✅ I <strong style="color:var(--accent-lt)">work</strong> in Hanoi. &nbsp;|&nbsp; She <strong style="color:var(--accent-lt)">doesn't eat</strong> meat. &nbsp;|&nbsp; <strong style="color:var(--sky)">Do</strong> you <strong style="color:var(--accent-lt)">speak</strong> English?</div>
+    </div>
+    <div class="callout warn" style="margin:10px 0 0"><div class="callout-label">⚠️ Quy tắc thêm -s/-es</div>He/She/It + works, goes, watches, studies (y→ies khi trước y là phụ âm)</div>
+  </div>
+
+  <!-- Present Continuous -->
+  <div class="rule-box" style="border-color:rgba(34,197,94,.3);margin-top:12px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <span style="background:rgba(34,197,94,.15);color:var(--green);padding:3px 10px;border-radius:5px;font-size:12px;font-family:var(--font-mono)">02</span>
+      <strong style="color:var(--text);font-size:15px">Hiện tại tiếp diễn — Present Continuous</strong>
+    </div>
+    <div class="rule-formula">
+      (+) <span class="s">S</span> + <span class="v">am/is/are</span> + <span class="v">V-ing</span> &nbsp;|&nbsp; (-) <span class="s">S</span> + <span class="c">am/is/are not</span> + <span class="v">V-ing</span>
+    </div>
+    <div style="font-size:13px;color:var(--muted2);margin-bottom:8px">🎯 Dùng cho: đang xảy ra ngay lúc nói, kế hoạch trong tương lai gần</div>
+    <div style="font-size:13.5px;color:var(--text);padding:4px 0">✅ I <strong style="color:var(--accent-lt)">am working</strong> from home. &nbsp;|&nbsp; She <strong style="color:var(--accent-lt)">is studying</strong> now. &nbsp;|&nbsp; We <strong style="color:var(--accent-lt)">are meeting</strong> tomorrow.</div>
+  </div>
+
+  <!-- Past Simple -->
+  <div class="rule-box" style="border-color:rgba(249,115,22,.3);margin-top:12px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <span style="background:rgba(249,115,22,.15);color:var(--accent-lt);padding:3px 10px;border-radius:5px;font-size:12px;font-family:var(--font-mono)">03</span>
+      <strong style="color:var(--text);font-size:15px">Quá khứ đơn — Past Simple</strong>
+    </div>
+    <div class="rule-formula">
+      (+) <span class="s">S</span> + <span class="v">V-ed / V2</span> &nbsp;|&nbsp; (-) <span class="s">S</span> + <span class="c">didn't</span> + <span class="v">V</span> &nbsp;|&nbsp; (?) <span class="c">Did</span> + <span class="s">S</span> + <span class="v">V</span>?
+    </div>
+    <div style="font-size:13px;color:var(--muted2);margin-bottom:8px">🎯 Dùng cho: hành động đã xảy ra và kết thúc trong quá khứ</div>
+    <div style="font-size:13.5px;color:var(--text);padding:4px 0">✅ I <strong style="color:var(--accent-lt)">worked</strong> late yesterday. &nbsp;|&nbsp; She <strong style="color:var(--accent-lt)">didn't come</strong>. &nbsp;|&nbsp; <strong style="color:var(--sky)">Did</strong> you <strong style="color:var(--accent-lt)">see</strong> that?</div>
+    <div class="tbl-wrap" style="margin-top:10px">
+      <table><thead><tr><th>Động từ thường</th><th>Quá khứ bất quy tắc (phải học thuộc)</th></tr></thead>
+      <tbody>
+        <tr><td>work → <strong>worked</strong></td><td>go → <strong style="color:var(--accent-lt)">went</strong> &nbsp;|&nbsp; come → <strong style="color:var(--accent-lt)">came</strong> &nbsp;|&nbsp; see → <strong style="color:var(--accent-lt)">saw</strong></td></tr>
+        <tr><td>study → <strong>studied</strong></td><td>eat → <strong style="color:var(--accent-lt)">ate</strong> &nbsp;|&nbsp; drink → <strong style="color:var(--accent-lt)">drank</strong> &nbsp;|&nbsp; give → <strong style="color:var(--accent-lt)">gave</strong></td></tr>
+        <tr><td>stop → <strong>stopped</strong></td><td>have → <strong style="color:var(--accent-lt)">had</strong> &nbsp;|&nbsp; do → <strong style="color:var(--accent-lt)">did</strong> &nbsp;|&nbsp; say → <strong style="color:var(--accent-lt)">said</strong></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- Future will -->
+  <div class="rule-box" style="border-color:rgba(167,139,250,.3);margin-top:12px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <span style="background:rgba(167,139,250,.15);color:var(--violet);padding:3px 10px;border-radius:5px;font-size:12px;font-family:var(--font-mono)">04</span>
+      <strong style="color:var(--text);font-size:15px">Tương lai — Will & Be going to</strong>
+    </div>
+    <div class="rule-formula">
+      <span class="s">S</span> + <span class="v">will</span> + <span class="v">V</span> &nbsp;&nbsp;<span class="c">(quyết định tức thì, dự đoán)</span><br>
+      <span class="s">S</span> + <span class="v">am/is/are going to</span> + <span class="v">V</span> &nbsp;&nbsp;<span class="c">(kế hoạch đã định trước)</span>
+    </div>
+    <div style="font-size:13.5px;color:var(--text);padding:4px 0;margin-top:6px">✅ I <strong style="color:var(--accent-lt)">will call</strong> you later. &nbsp;|&nbsp; I <strong style="color:var(--accent-lt)">am going to visit</strong> my parents this weekend.</div>
+  </div>
+
+  <!-- Present Perfect -->
+  <div class="rule-box" style="border-color:rgba(251,191,36,.3);margin-top:12px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <span style="background:rgba(251,191,36,.15);color:var(--amber);padding:3px 10px;border-radius:5px;font-size:12px;font-family:var(--font-mono)">05</span>
+      <strong style="color:var(--text);font-size:15px">Hiện tại hoàn thành — Present Perfect</strong>
+    </div>
+    <div class="rule-formula">
+      <span class="s">S</span> + <span class="v">have/has</span> + <span class="v">V3 (past participle)</span>
+    </div>
+    <div style="font-size:13px;color:var(--muted2);margin-bottom:8px">🎯 Dùng cho: kinh nghiệm trong cuộc đời, hành động vừa xong có liên quan đến hiện tại</div>
+    <div style="font-size:13.5px;color:var(--text);padding:4px 0">✅ I <strong style="color:var(--accent-lt)">have been</strong> to Da Nang. &nbsp;|&nbsp; She <strong style="color:var(--accent-lt)">has finished</strong> her work. &nbsp;|&nbsp; <strong style="color:var(--sky)">Have</strong> you <strong style="color:var(--accent-lt)">eaten</strong> yet?</div>
+  </div>
+</section>
+
+<!-- ── CÂU HỎI ── -->
+<section class="section" id="questions">
+  <div class="section-tag">03 · Ngữ pháp</div>
+  <h2>❓ Đặt câu hỏi</h2>
+  <p>Có 2 loại câu hỏi chính. Học chắc cấu trúc này để hỏi trong mọi tình huống:</p>
+
+  <h3>Yes/No Questions — Câu hỏi có/không</h3>
+  <div class="rule-box">
+    <div class="rule-formula"><span class="c">Do/Does/Did/Is/Are/Was/Were/Will/Have</span> + <span class="s">S</span> + <span class="v">V</span>...?</div>
+    <div class="sb-demo" style="margin:8px 0 0">
+      <div style="color:#a0aabb;font-size:13.5px">🗣 <strong style="color:var(--sky)">Do</strong> you speak English? → Yes, I do. / No, I don't.</div>
+      <div style="color:#a0aabb;font-size:13.5px">🗣 <strong style="color:var(--sky)">Is</strong> she at home? → Yes, she is. / No, she isn't.</div>
+      <div style="color:#a0aabb;font-size:13.5px">🗣 <strong style="color:var(--sky)">Did</strong> you eat breakfast? → Yes, I did. / No, I didn't.</div>
+    </div>
+  </div>
+
+  <h3>Wh- Questions — Câu hỏi thông tin</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Từ hỏi</th><th>Ý nghĩa</th><th>Ví dụ</th><th>Trả lời</th></tr></thead>
+      <tbody>
+        <tr><td><strong>What</strong></td><td>Cái gì</td><td><em>What is your job?</em></td><td>I'm a developer.</td></tr>
+        <tr><td><strong>Who</strong></td><td>Ai</td><td><em>Who is that?</em></td><td>That's my boss.</td></tr>
+        <tr><td><strong>Where</strong></td><td>Ở đâu</td><td><em>Where do you live?</em></td><td>I live in Hanoi.</td></tr>
+        <tr><td><strong>When</strong></td><td>Khi nào</td><td><em>When does it start?</em></td><td>At 9 AM.</td></tr>
+        <tr><td><strong>Why</strong></td><td>Tại sao</td><td><em>Why are you late?</em></td><td>Because of traffic.</td></tr>
+        <tr><td><strong>How</strong></td><td>Như thế nào</td><td><em>How are you?</em></td><td>I'm fine, thanks!</td></tr>
+        <tr><td><strong>How much/many</strong></td><td>Bao nhiêu</td><td><em>How much is this?</em></td><td>It's 50,000 VND.</td></tr>
+        <tr><td><strong>How long</strong></td><td>Bao lâu</td><td><em>How long does it take?</em></td><td>About 30 minutes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── PHỦ ĐỊNH ── -->
+<section class="section" id="negation">
+  <div class="section-tag">04 · Ngữ pháp</div>
+  <h2>🚫 Câu phủ định</h2>
+  <div class="sb-demo">
+    <div class="sb-row"><div class="sb-tag">be + not</div><div class="sb-col"><div class="sb-en">I <strong style="color:var(--red)">am not</strong> hungry. / She <strong style="color:var(--red)">isn't</strong> here. / They <strong style="color:var(--red)">aren't</strong> ready.</div><div class="sb-vi">Tôi không đói. / Cô ấy không ở đây. / Họ chưa sẵn sàng.</div></div></div>
+    <div class="sb-row"><div class="sb-tag">don't / doesn't</div><div class="sb-col"><div class="sb-en">I <strong style="color:var(--red)">don't</strong> eat meat. / He <strong style="color:var(--red)">doesn't</strong> like coffee.</div><div class="sb-vi">Tôi không ăn thịt. / Anh ấy không thích cà phê.</div><div class="sb-note">Hiện tại đơn: I/You/We/They → don't | He/She/It → doesn't</div></div></div>
+    <div class="sb-row"><div class="sb-tag">didn't</div><div class="sb-col"><div class="sb-en">I <strong style="color:var(--red)">didn't</strong> go to work yesterday. / She <strong style="color:var(--red)">didn't</strong> call me.</div><div class="sb-vi">Tôi không đi làm hôm qua. / Cô ấy không gọi cho tôi.</div></div></div>
+    <div class="sb-row"><div class="sb-tag">won't</div><div class="sb-col"><div class="sb-en">I <strong style="color:var(--red)">won't</strong> be late. / They <strong style="color:var(--red)">won't</strong> come.</div><div class="sb-vi">Tôi sẽ không trễ. / Họ sẽ không đến.</div></div></div>
+    <div class="sb-row"><div class="sb-tag">never / no</div><div class="sb-col"><div class="sb-en">I <strong style="color:var(--red)">never</strong> drink alcohol. / There is <strong style="color:var(--red)">no</strong> time.</div><div class="sb-vi">Tôi không bao giờ uống rượu. / Không còn thời gian nữa.</div></div></div>
+  </div>
+  <div class="callout warn"><div class="callout-label">⚠️ Lỗi hay gặp</div>
+    <div class="cmp" style="margin-top:8px">
+      <div class="cmp-bad"><div class="cmp-lbl">❌ Sai</div><div class="cmp-text">I <strong>don't know nothing</strong>.<br>She <strong>doesn't has</strong> a car.</div></div>
+      <div class="cmp-good"><div class="cmp-lbl">✅ Đúng</div><div class="cmp-text">I <strong>don't know anything</strong>.<br>She <strong>doesn't have</strong> a car.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TÍNH TỪ ── -->
+<section class="section" id="adjectives">
+  <div class="section-tag">05 · Ngữ pháp</div>
+  <h2>✨ Tính từ & So sánh</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Dạng</th><th>Cấu trúc</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bằng nhau</strong></td><td>as + adj + as</td><td>He is <strong style="color:var(--accent-lt)">as tall as</strong> me. (Cao bằng tôi)</td></tr>
+        <tr><td><strong>So sánh hơn</strong> (ngắn)</td><td>adj + -er + than</td><td>She is <strong style="color:var(--accent-lt)">taller than</strong> him. (Cao hơn anh ấy)</td></tr>
+        <tr><td><strong>So sánh hơn</strong> (dài)</td><td>more + adj + than</td><td>This is <strong style="color:var(--accent-lt)">more expensive than</strong> that.</td></tr>
+        <tr><td><strong>So sánh nhất</strong> (ngắn)</td><td>the + adj + -est</td><td>She is <strong style="color:var(--accent-lt)">the tallest</strong> in the class.</td></tr>
+        <tr><td><strong>So sánh nhất</strong> (dài)</td><td>the most + adj</td><td>This is <strong style="color:var(--accent-lt)">the most beautiful</strong> place.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout sky"><div class="callout-label">📌 Quy tắc adj ngắn hay dài?</div>
+  1 âm tiết (tall, big, fast) → thêm <strong style="color:var(--text)">-er / -est</strong><br>
+  2+ âm tiết (expensive, beautiful) → dùng <strong style="color:var(--text)">more / most</strong><br>
+  Ngoại lệ: good→<strong style="color:var(--accent-lt)">better/best</strong> | bad→<strong style="color:var(--accent-lt)">worse/worst</strong> | far→<strong style="color:var(--accent-lt)">farther/farthest</strong>
+  </div>
+</section>
+
+<!-- ── HỘI THOẠI ── -->
+<section class="section" id="convo">
+  <div class="section-tag">06 · Hội thoại</div>
+  <h2>💬 8 Tình huống giao tiếp thực tế</h2>
+  <p>Script hội thoại đầy đủ cho các tình huống thường gặp nhất. Học thuộc từng script:</p>
+  <div class="convo-tabs" id="convo-tabs"></div>
+  <div id="convo-panels"></div>
+</section>
+
+<!-- ── SMALL TALK ── -->
+<section class="section" id="smalltalk">
+  <div class="section-tag">07 · Hội thoại</div>
+  <h2>☕ Small Talk — Nói chuyện xã giao</h2>
+  <p>Small talk là kỹ năng "nói chuyện nhỏ" về các chủ đề trung tính để làm quen và duy trì mối quan hệ. Người Việt thường bỏ qua nhưng rất quan trọng trong văn hóa phương Tây.</p>
+  <div class="sb-demo">
+    <div class="sb-row"><div class="sb-tag">Thời tiết</div><div class="sb-col"><div class="sb-en">"Nice weather today, isn't it?" / "It's really hot outside!"</div><div class="sb-vi">Hôm nay thời tiết đẹp nhỉ? / Bên ngoài nóng thật!</div></div></div>
+    <div class="sb-row"><div class="sb-tag">Cuối tuần</div><div class="sb-col"><div class="sb-en">"Did you have a good weekend?" / "What did you do over the weekend?"</div><div class="sb-vi">Cuối tuần bạn có vui không? / Bạn làm gì cuối tuần?</div></div></div>
+    <div class="sb-row"><div class="sb-tag">Kế hoạch</div><div class="sb-col"><div class="sb-en">"Any plans for the holidays?" / "Are you going anywhere this weekend?"</div><div class="sb-vi">Kỳ nghỉ bạn có kế hoạch gì không? / Cuối tuần bạn đi đâu không?</div></div></div>
+    <div class="sb-row"><div class="sb-tag">Phản hồi</div><div class="sb-col"><div class="sb-en">"Oh really?" / "That sounds fun!" / "I know what you mean." / "Same here!"</div><div class="sb-vi">Thật sao? / Nghe có vẻ vui đấy! / Tôi hiểu ý bạn. / Tôi cũng vậy!</div></div></div>
+  </div>
+</section>
+
+<!-- ── TỪ NỐI ── -->
+<section class="section" id="connectors">
+  <div class="section-tag">08 · Hội thoại</div>
+  <h2>🔗 Từ nối câu — Connectors</h2>
+  <p>Dùng từ nối để câu nói tự nhiên hơn, không bị rời rạc. Đây là điểm phân biệt người nói ở level A2 và B1:</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Loại</th><th>Từ nối</th><th>Ví dụ thực tế</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Thêm ý</strong></td><td><span class="tag tense">and · also · too · as well</span></td><td>I like coffee <strong style="color:var(--accent-lt)">and</strong> tea. / I'm tired. I'm hungry <strong style="color:var(--accent-lt)">too</strong>.</td></tr>
+        <tr><td><strong>Tương phản</strong></td><td><span class="tag tense">but · however · although</span></td><td>I want to go, <strong style="color:var(--accent-lt)">but</strong> I'm busy. / <strong style="color:var(--accent-lt)">However</strong>, it's not easy.</td></tr>
+        <tr><td><strong>Nguyên nhân</strong></td><td><span class="tag tense">because · so · therefore</span></td><td>I was late <strong style="color:var(--accent-lt)">because</strong> of traffic. / It rained, <strong style="color:var(--accent-lt)">so</strong> I stayed home.</td></tr>
+        <tr><td><strong>Thứ tự</strong></td><td><span class="tag tense">first · then · after that · finally</span></td><td><strong style="color:var(--accent-lt)">First</strong>, I woke up. <strong style="color:var(--accent-lt)">Then</strong> I had breakfast.</td></tr>
+        <tr><td><strong>Ví dụ</strong></td><td><span class="tag tense">for example · like · such as</span></td><td>I enjoy outdoor activities, <strong style="color:var(--accent-lt)">like</strong> hiking and cycling.</td></tr>
+        <tr><td><strong>Kết luận</strong></td><td><span class="tag tense">so · in summary · overall</span></td><td><strong style="color:var(--accent-lt)">Overall</strong>, it was a great trip!</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── TRỌNG ÂM ── -->
+<section class="section" id="stress">
+  <div class="section-tag">09 · Phát âm</div>
+  <h2>🔊 Trọng âm từ — Word Stress</h2>
+  <p>Trọng âm (stress) là âm tiết được phát âm <strong style="color:var(--text)">to hơn, dài hơn, rõ hơn</strong>. Nhấn sai trọng âm → người nghe không hiểu dù phát âm từng âm đúng.</p>
+
+  <div class="callout green">
+    <div class="callout-label">📌 Quy tắc trọng âm cơ bản</div>
+    Từ 2 âm tiết: đa số nhấn âm <strong style="color:var(--text)">1</strong> (HEL-lo, MOR-ning, WA-ter)<br>
+    Danh từ 2 âm tiết: nhấn âm <strong style="color:var(--text)">1</strong> (TAble, WINdow, TEAcher)<br>
+    Động từ 2 âm tiết: thường nhấn âm <strong style="color:var(--text)">2</strong> (beLIEVE, rePEAT, reLAX)<br>
+    Từ -tion/-sion/-ic: nhấn âm tiết <strong style="color:var(--text)">TRƯỚC</strong> đuôi (inforMAtion, eleCTric)
+  </div>
+
+  <h3>📍 Luyện tập trọng âm</h3>
+  <div class="pron-grid">
+    <div class="stress-box"><div class="stress-label">Danh từ 2 âm tiết → nhấn âm 1</div>
+      <div class="stress-word"><span class="stress">TA</span>-ble</div><div class="stress-vi">cái bàn</div>
+      <div class="stress-word"><span class="stress">WIN</span>-dow</div><div class="stress-vi">cửa sổ</div>
+      <div class="stress-word"><span class="stress">TEA</span>-cher</div><div class="stress-vi">giáo viên</div>
+      <div class="stress-word"><span class="stress">MON</span>-ey</div><div class="stress-vi">tiền</div>
+    </div>
+    <div class="stress-box"><div class="stress-label">Động từ 2 âm tiết → nhấn âm 2</div>
+      <div class="stress-word">be-<span class="stress">LIEVE</span></div><div class="stress-vi">tin tưởng</div>
+      <div class="stress-word">re-<span class="stress">PEAT</span></div><div class="stress-vi">lặp lại</div>
+      <div class="stress-word">for-<span class="stress">GET</span></div><div class="stress-vi">quên</div>
+      <div class="stress-word">re-<span class="stress">LAX</span></div><div class="stress-vi">thư giãn</div>
+    </div>
+    <div class="stress-box"><div class="stress-label">Đuôi -tion → nhấn trước đuôi</div>
+      <div class="stress-word">in-for-<span class="stress">MA</span>-tion</div><div class="stress-vi">thông tin</div>
+      <div class="stress-word">ed-u-<span class="stress">CA</span>-tion</div><div class="stress-vi">giáo dục</div>
+      <div class="stress-word">con-ver-<span class="stress">SA</span>-tion</div><div class="stress-vi">cuộc trò chuyện</div>
+    </div>
+    <div class="stress-box"><div class="stress-label">Cùng chính tả, khác trọng âm</div>
+      <div class="stress-word"><span class="stress">RE</span>-cord (n)</div><div class="stress-vi">hồ sơ (danh từ)</div>
+      <div class="stress-word">re-<span class="stress">CORD</span> (v)</div><div class="stress-vi">ghi lại (động từ)</div>
+      <div class="stress-word" style="margin-top:8px"><span class="stress">PRE</span>-sent (n)</div><div class="stress-vi">quà tặng (danh từ)</div>
+      <div class="stress-word">pre-<span class="stress">SENT</span> (v)</div><div class="stress-vi">trình bày (động từ)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NGỮ ĐIỆU ── -->
+<section class="section" id="intonation">
+  <div class="section-tag">10 · Phát âm</div>
+  <h2>〰️ Ngữ điệu câu — Intonation</h2>
+  <p>Ngữ điệu là <strong style="color:var(--text)">cao thấp của giọng nói</strong> theo câu. Cùng một câu chữ nhưng ngữ điệu khác nhau → ý nghĩa hoàn toàn khác.</p>
+  <div class="inton-row">
+    <div class="inton-item"><div class="inton-arrow">↘️</div><div class="inton-body"><div class="inton-en">I am fine. &nbsp; She works here.</div><div class="inton-vi">Tôi ổn. / Cô ấy làm việc ở đây.</div><div class="inton-note"><strong style="color:var(--amber)">Giọng xuống ↘</strong> — Câu khẳng định, câu trả lời, câu Wh-question: bắt đầu cao, kết thúc thấp</div></div></div>
+    <div class="inton-item"><div class="inton-arrow">↗️</div><div class="inton-body"><div class="inton-en">Are you okay? &nbsp; Is this yours?</div><div class="inton-vi">Bạn ổn không? / Cái này của bạn à?</div><div class="inton-note"><strong style="color:var(--sky)">Giọng lên ↗</strong> — Câu hỏi Yes/No: cuối câu lên giọng</div></div></div>
+    <div class="inton-item"><div class="inton-arrow">↗️↘️</div><div class="inton-body"><div class="inton-en">I want coffee, tea, <em>or juice</em>?</div><div class="inton-vi">Bạn muốn cà phê, trà, hay nước ép?</div><div class="inton-note"><strong style="color:var(--green)">Liệt kê:</strong> Lên ở các lựa chọn đầu, xuống ở lựa chọn cuối cùng</div></div></div>
+    <div class="inton-item"><div class="inton-arrow">⚡</div><div class="inton-body"><div class="inton-en">I said I DIDN'T do it! &nbsp; It was HER fault!</div><div class="inton-vi">Tôi nói tôi KHÔNG làm! / Lỗi là của CÔ ẤY!</div><div class="inton-note"><strong style="color:var(--red)">Nhấn mạnh:</strong> Từ muốn nhấn mạnh được nói to và cao hơn hẳn các từ xung quanh</div></div></div>
+  </div>
+</section>
+
+<!-- ── NỐI ÂM ── -->
+<section class="section" id="linking">
+  <div class="section-tag">11 · Phát âm</div>
+  <h2>🔀 Nối âm & Nuốt âm</h2>
+  <p>Người bản ngữ không nói từng từ riêng biệt — họ <strong style="color:var(--text)">nối các từ lại thành chuỗi âm</strong>. Đây là lý do bạn nghe không hiểu dù biết từng từ riêng lẻ.</p>
+
+  <h3>🔗 Nối âm (Linking Sounds)</h3>
+  <div class="pron-grid">
+    <div class="pron-card">
+      <div class="pc-sound">CV linking</div>
+      <div class="pc-label">Phụ âm cuối + Nguyên âm đầu</div>
+      <div class="pc-tip">Âm cuối từ trước nối với âm đầu từ sau thành 1 âm tiết</div>
+      <div class="pc-words">
+        <span class="pc-word">pick it up</span><span class="pc-word">→ "pi-ki-tup"</span>
+      </div>
+      <div class="pc-words" style="margin-top:4px">
+        <span class="pc-word">an apple</span><span class="pc-word">→ "a-nap-ple"</span>
+      </div>
+      <div class="pc-words" style="margin-top:4px">
+        <span class="pc-word">not at all</span><span class="pc-word">→ "no-ta-tall"</span>
+      </div>
+    </div>
+    <div class="pron-card">
+      <div class="pc-sound">Nuốt âm /t/ /d/</div>
+      <div class="pc-label">Âm /t/ /d/ giữa câu thường bị nuốt</div>
+      <div class="pc-tip">Trong lời nói nhanh, /t/ và /d/ ở giữa hoặc cuối từ thường bị làm mờ đi</div>
+      <div class="pc-words">
+        <span class="pc-word">Internet</span><span class="pc-word">→ "In-er-net"</span>
+      </div>
+      <div class="pc-words" style="margin-top:4px">
+        <span class="pc-word">butter</span><span class="pc-word">→ "bu-er"</span>
+      </div>
+      <div class="pc-words" style="margin-top:4px">
+        <span class="pc-word">didn't</span><span class="pc-word">→ "dinn't"</span>
+      </div>
+    </div>
+    <div class="pron-card">
+      <div class="pc-sound">Từ rút ngắn</div>
+      <div class="pc-label">Contractions — Nói nhanh tự nhiên</div>
+      <div class="pc-tip">Người bản ngữ luôn dùng dạng rút gọn khi nói — đừng nói dạng đầy đủ sẽ nghe cứng</div>
+      <div class="pc-words"><span class="pc-word">I am → I'm</span></div>
+      <div class="pc-words" style="margin-top:4px"><span class="pc-word">do not → don't</span></div>
+      <div class="pc-words" style="margin-top:4px"><span class="pc-word">going to → gonna</span></div>
+      <div class="pc-words" style="margin-top:4px"><span class="pc-word">want to → wanna</span></div>
+    </div>
+    <div class="pron-card">
+      <div class="pc-sound">Giảm âm /ə/</div>
+      <div class="pc-label">Weak forms — Từ hư từ bị giảm</div>
+      <div class="pc-tip">Các từ chức năng (a, the, and, to, of, for) thường được phát âm rất nhẹ và ngắn</div>
+      <div class="pc-words"><span class="pc-word">a → /ə/ "uh"</span></div>
+      <div class="pc-words" style="margin-top:4px"><span class="pc-word">and → "ən"</span></div>
+      <div class="pc-words" style="margin-top:4px"><span class="pc-word">for → "fər"</span></div>
+      <div class="pc-words" style="margin-top:4px"><span class="pc-word">to → "tə"</span></div>
+    </div>
+  </div>
+
+  <div class="callout violet">
+    <div class="callout-label">🎧 Cách luyện nối âm</div>
+    Nghe nhạc tiếng Anh và đọc lyrics → chú ý xem từ nào bị nối/nuốt. Bắt chước (shadowing) từng đoạn ngắn 3–5 giây từ podcast/phim cho đến khi nghe giống. Đây là cách nhanh nhất để có accent tự nhiên.
+  </div>
+</section>
+
+<!-- ── GRAMMAR QUIZ ── -->
+<section class="section" id="grammar-quiz">
+  <div class="section-tag">12 · Luyện tập</div>
+  <h2>🧠 Grammar Quiz</h2>
+  <p>Kiểm tra ngữ pháp đã học. Mỗi lần làm là bộ câu hỏi khác nhau:</p>
+  <div class="practice-box">
+    <div class="qpbar"><div class="qpfill" id="gpfill" style="width:0%"></div></div>
+    <div class="pbox-q" id="gq-q">Đang tải...</div>
+    <div class="pbox-sub" id="gq-sub"></div>
+    <div class="pbox-opts" id="gq-opts"></div>
+    <div class="pbox-result" id="gq-result"></div>
+    <button class="pbox-next" id="gq-next" onclick="nextGQ()">Câu tiếp theo →</button>
+  </div>
+</section>
+
+<!-- ── LỊCH HỌC ── -->
+<section class="section" id="daily">
+  <div class="section-tag">13 · Lộ trình</div>
+  <h2>📅 Lịch học 7 ngày — 20 phút/ngày</h2>
+  <p>Học đều đặn 20 phút/ngày hiệu quả hơn học 2 tiếng một lần mỗi tuần. Đây là lịch gợi ý:</p>
+  <div class="plan-grid">
+    <div class="plan-day"><div class="plan-day-name">MON</div><div class="plan-day-ico">📐</div><div class="plan-day-task">Ôn ngữ pháp<br>5 mẫu câu cơ bản</div></div>
+    <div class="plan-day"><div class="plan-day-name">TUE</div><div class="plan-day-ico">🃏</div><div class="plan-day-task">Flashcard<br>20 từ mới theo chủ đề</div></div>
+    <div class="plan-day"><div class="plan-day-name">WED</div><div class="plan-day-ico">🔊</div><div class="plan-day-task">Phát âm<br>Luyện trọng âm + nối âm</div></div>
+    <div class="plan-day"><div class="plan-day-name">THU</div><div class="plan-day-ico">💬</div><div class="plan-day-task">Hội thoại<br>Học 1 script thực tế</div></div>
+    <div class="plan-day"><div class="plan-day-name">FRI</div><div class="plan-day-ico">✍️</div><div class="plan-day-task">Viết nhật ký<br>3–5 câu tiếng Anh</div></div>
+    <div class="plan-day"><div class="plan-day-name">SAT</div><div class="plan-day-ico">🎬</div><div class="plan-day-task">Xem phim/video<br>15 phút shadowing</div></div>
+    <div class="plan-day"><div class="plan-day-name">SUN</div><div class="plan-day-ico">🧠</div><div class="plan-day-task">Quiz tổng hợp<br>Ôn lại tuần</div></div>
+  </div>
+  <div class="callout green" style="margin-top:10px">
+    <div class="callout-label">✅ Công thức học mỗi ngày (20 phút)</div>
+    <strong style="color:var(--text)">5 phút</strong> — Ôn flashcard từ vựng hôm qua<br>
+    <strong style="color:var(--text)">10 phút</strong> — Học nội dung mới (ngữ pháp / hội thoại / phát âm)<br>
+    <strong style="color:var(--text)">5 phút</strong> — Viết 2–3 câu dùng kiến thức vừa học
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ══ CONVERSATION DATA ══ */
+const convos = [
+  { id:'shop', label:'🛒 Mua sắm', dialogues:[
+    {who:'a',name:'Staff',msg:'Good morning! Can I help you?',vi:'Chào buổi sáng! Tôi có thể giúp gì cho bạn?'},
+    {who:'b',name:'You',msg:"Hi, I'm looking for a T-shirt. Do you have it in blue?",vi:'Chào, tôi đang tìm áo T-shirt. Bạn có màu xanh không?'},
+    {who:'a',name:'Staff',msg:'Yes, we do! What size are you?',vi:'Có ạ! Bạn mặc size mấy?'},
+    {who:'b',name:'You',msg:"I'm a medium. How much is this one?",vi:'Tôi mặc size M. Cái này bao nhiêu tiền?'},
+    {who:'a',name:'Staff',msg:"It's 250,000 VND. Would you like to try it on?",vi:'250,000 đồng ạ. Bạn có muốn thử không?'},
+    {who:'b',name:'You',msg:'Yes, please. Where is the fitting room?',vi:'Có, làm ơn. Phòng thử đồ ở đâu vậy?'},
+  ], note:'💡 <strong>Từ khóa:</strong> Can I help you? · looking for · What size · How much · try it on · fitting room'},
+  { id:'restaurant', label:'🍜 Nhà hàng', dialogues:[
+    {who:'a',name:'Waiter',msg:'Welcome! A table for how many people?',vi:'Xin chào! Bàn cho bao nhiêu người ạ?'},
+    {who:'b',name:'You',msg:'Two people, please.',vi:'Hai người, làm ơn.'},
+    {who:'a',name:'Waiter',msg:'Please follow me. Are you ready to order?',vi:'Mời đi theo tôi ạ. Quý khách đã sẵn sàng gọi món chưa?'},
+    {who:'b',name:'You',msg:"I'll have the pho and a glass of iced tea, please.",vi:'Tôi sẽ gọi phở và một ly trà đá, làm ơn.'},
+    {who:'a',name:'Waiter',msg:'Anything else?',vi:'Quý khách cần thêm gì không?'},
+    {who:'b',name:'You',msg:"That's all for now. Could I also have the bill when you're ready?",vi:'Tạm thời vậy thôi. Khi nào tiện bạn cho tôi xin hóa đơn nhé?'},
+  ], note:'💡 <strong>Từ khóa:</strong> A table for · ready to order · I\'ll have · Anything else · bill / check'},
+  { id:'direction', label:'🗺️ Hỏi đường', dialogues:[
+    {who:'b',name:'You',msg:'Excuse me, could you help me? I\'m lost.',vi:'Xin lỗi, bạn có thể giúp tôi không? Tôi bị lạc đường.'},
+    {who:'a',name:'Local',msg:"Of course! Where are you trying to go?",vi:'Được chứ! Bạn đang muốn đến đâu?'},
+    {who:'b',name:'You',msg:"I'm looking for the nearest metro station.",vi:'Tôi đang tìm ga tàu điện ngầm gần nhất.'},
+    {who:'a',name:'Local',msg:"Go straight for two blocks, then turn left. It's on your right.",vi:'Đi thẳng hai dãy nhà, rồi rẽ trái. Nó ở bên phải bạn.'},
+    {who:'b',name:'You',msg:"How far is it? Can I walk there?",vi:'Bao xa vậy? Tôi đi bộ được không?'},
+    {who:'a',name:'Local',msg:"About 5 minutes on foot. You can't miss it!",vi:'Khoảng 5 phút đi bộ. Dễ thấy lắm!'},
+  ], note:'💡 <strong>Từ khóa:</strong> Excuse me · I\'m lost · looking for · Go straight · turn left/right · on your right · on foot'},
+  { id:'doctor', label:'🏥 Bác sĩ', dialogues:[
+    {who:'a',name:'Doctor',msg:"What seems to be the problem?",vi:'Bạn có vấn đề gì vậy?'},
+    {who:'b',name:'You',msg:"I've had a headache and a sore throat for two days.",vi:'Tôi bị đau đầu và đau họng hai ngày rồi.'},
+    {who:'a',name:'Doctor',msg:"Do you have a fever? Any other symptoms?",vi:'Bạn có bị sốt không? Có triệu chứng nào khác không?'},
+    {who:'b',name:'You',msg:"Yes, I have a slight fever. I also feel very tired.",vi:'Có, tôi bị sốt nhẹ. Tôi cũng cảm thấy rất mệt.'},
+    {who:'a',name:'Doctor',msg:"I see. I'll prescribe some medicine. Rest well and drink plenty of water.",vi:'Tôi hiểu rồi. Tôi sẽ kê thuốc cho bạn. Nghỉ ngơi và uống nhiều nước nhé.'},
+    {who:'b',name:'You',msg:"Thank you, doctor. How often should I take the medicine?",vi:'Cảm ơn bác sĩ. Tôi nên uống thuốc bao nhiêu lần một ngày?'},
+  ], note:'💡 <strong>Từ khóa:</strong> headache · sore throat · fever · symptoms · prescribe · How often · take medicine'},
+  { id:'phone', label:'📞 Điện thoại', dialogues:[
+    {who:'a',name:'Receptionist',msg:"Good afternoon, ABC Company. How can I help you?",vi:'Chiều tốt, Công ty ABC. Tôi có thể giúp gì ạ?'},
+    {who:'b',name:'You',msg:"Hello, I'd like to speak with Mr. John, please.",vi:'Xin chào, tôi muốn nói chuyện với ông John, làm ơn.'},
+    {who:'a',name:'Receptionist',msg:"I'm sorry, he's in a meeting right now. Can I take a message?",vi:'Xin lỗi, ông ấy đang trong cuộc họp. Tôi có thể nhắn lại được không?'},
+    {who:'b',name:'You',msg:"Yes, please. Could you tell him that Anh called? My number is 0912-345-678.",vi:'Vâng, được. Bạn có thể nói với ông ấy là Anh đã gọi không? Số của tôi là 0912-345-678.'},
+    {who:'a',name:'Receptionist',msg:"Of course. I'll pass on the message.",vi:'Được ạ. Tôi sẽ chuyển lời.'},
+    {who:'b',name:'You',msg:"Thank you very much. Goodbye.",vi:'Cảm ơn nhiều lắm. Tạm biệt.'},
+  ], note:'💡 <strong>Từ khóa:</strong> I\'d like to speak with · in a meeting · take a message · pass on the message'},
+  { id:'hotel', label:'🏨 Khách sạn', dialogues:[
+    {who:'b',name:'You',msg:"Hi, I have a reservation under the name Anh Nguyen.",vi:'Chào, tôi có đặt phòng dưới tên Anh Nguyễn.'},
+    {who:'a',name:'Staff',msg:"Welcome! Let me check... Yes, a double room for 2 nights. May I see your passport?",vi:'Xin chào! Để tôi kiểm tra... Vâng, phòng đôi 2 đêm. Cho tôi xem hộ chiếu được không?'},
+    {who:'b',name:'You',msg:"Sure, here you go. Does the room include breakfast?",vi:'Được, đây ạ. Phòng có bao gồm bữa sáng không?'},
+    {who:'a',name:'Staff',msg:"Yes, breakfast is from 7 to 10 AM. Check-out is at noon.",vi:'Có ạ, bữa sáng từ 7 đến 10 giờ sáng. Check-out lúc 12 giờ trưa.'},
+    {who:'b',name:'You',msg:"Great. Is there free Wi-Fi in the room?",vi:'Tuyệt. Phòng có Wi-Fi miễn phí không?'},
+    {who:'a',name:'Staff',msg:"Yes, the password is on the key card. Enjoy your stay!",vi:'Có ạ, mật khẩu ở trên thẻ phòng. Chúc bạn nghỉ ngơi vui vẻ!'},
+  ], note:'💡 <strong>Từ khóa:</strong> reservation · double room · passport · include breakfast · check-out · Wi-Fi password'},
+  { id:'job', label:'💼 Phỏng vấn', dialogues:[
+    {who:'a',name:'Interviewer',msg:"Tell me a little about yourself.",vi:'Hãy cho tôi biết một chút về bản thân bạn.'},
+    {who:'b',name:'You',msg:"I'm a software developer with 3 years of experience in Java and Spring Boot.",vi:'Tôi là lập trình viên Java với 3 năm kinh nghiệm trong Java và Spring Boot.'},
+    {who:'a',name:'Interviewer',msg:"Why do you want to work here?",vi:'Tại sao bạn muốn làm việc ở đây?'},
+    {who:'b',name:'You',msg:"I'm interested in your company's projects and I believe I can contribute effectively to the team.",vi:'Tôi quan tâm đến các dự án của công ty và tin rằng tôi có thể đóng góp hiệu quả cho nhóm.'},
+    {who:'a',name:'Interviewer',msg:"What are your strengths?",vi:'Điểm mạnh của bạn là gì?'},
+    {who:'b',name:'You',msg:"I'm a quick learner and I work well under pressure. I'm also a good team player.",vi:'Tôi học nhanh và làm việc tốt dưới áp lực. Tôi cũng là người làm việc nhóm tốt.'},
+  ], note:'💡 <strong>Từ khóa:</strong> Tell me about yourself · experience · contribute · strengths · quick learner · team player'},
+  { id:'transport', label:'🚌 Giao thông', dialogues:[
+    {who:'b',name:'You',msg:"Excuse me, does this bus go to Hoan Kiem Lake?",vi:'Xin lỗi, xe buýt này có đi đến Hồ Hoàn Kiếm không?'},
+    {who:'a',name:'Local',msg:"No, you need bus number 36. It stops right across the street.",vi:'Không, bạn cần xe 36. Nó dừng ngay bên kia đường.'},
+    {who:'b',name:'You',msg:"How many stops is it from here?",vi:'Từ đây đến đó mấy trạm vậy?'},
+    {who:'a',name:'Local',msg:"About 5 stops. It takes around 15 minutes.",vi:'Khoảng 5 trạm. Đi khoảng 15 phút.'},
+    {who:'b',name:'You',msg:"How much is the fare?",vi:'Vé bao nhiêu tiền?'},
+    {who:'a',name:'Local',msg:"9,000 VND. You pay the driver when you board.",vi:'9,000 đồng. Bạn trả cho tài xế khi lên xe.'},
+  ], note:'💡 <strong>Từ khóa:</strong> Does this bus go to · stops · How many stops · How long · fare · board'},
+];
+
+/* Build conversation tabs */
+const tabsEl = document.getElementById('convo-tabs');
+const panelsEl = document.getElementById('convo-panels');
+convos.forEach((c, i) => {
+  tabsEl.innerHTML += `<div class="convo-tab${i===0?' active':''}" onclick="switchConvo(this,'${c.id}')">${c.label}</div>`;
+  const bubbles = c.dialogues.map(d => `
+    <div class="bubble ${d.who}">
+      <div class="bub-avatar ${d.who}">${d.who==='a'?'👤':'🙋'}</div>
+      <div class="bub-body">
+        <div class="bub-who">${d.name}</div>
+        <div class="bub-msg">${d.msg}</div>
+        <div class="bub-vi">${d.vi}</div>
+      </div>
+    </div>`).join('');
+  panelsEl.innerHTML += `<div class="convo-panel${i===0?' active':''}" id="convo-${c.id}">
+    <div class="dialogue">${bubbles}</div>
+    <div class="convo-note">${c.note}</div>
+  </div>`;
+});
+
+function switchConvo(el, id) {
+  document.querySelectorAll('.convo-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.convo-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('convo-'+id).classList.add('active');
+}
+
+/* ══ GRAMMAR QUIZ ══ */
+const gqData = [
+  {q:'She ___ to work every day.',s:'go',opts:['go','goes','going','went'],ans:'goes',note:'He/She/It + động từ + s/es trong Present Simple'},
+  {q:'I ___ watching TV right now.',s:'be',opts:['am','is','are','was'],ans:'am',note:'I + am + V-ing trong Present Continuous'},
+  {q:'___ you go to school yesterday?',s:'question',opts:['Do','Does','Did','Will'],ans:'Did',note:'Câu hỏi quá khứ đơn dùng Did + S + V nguyên thể'},
+  {q:'She ___ eat meat. She\'s vegetarian.',s:'negative',opts:["don't","doesn't","didn't","won't"],ans:"doesn't",note:'She (He/It) + doesn\'t trong phủ định hiện tại'},
+  {q:'I ___ to Hoi An last summer.',s:'past',opts:['go','goes','going','went'],ans:'went',note:'go → went là động từ bất quy tắc quá khứ'},
+  {q:'This phone is ___ than my old one.',s:'comparative',opts:['more expensive','most expensive','expensiver','expensive'],ans:'more expensive',note:'Từ dài (expensive) → more + adj để so sánh hơn'},
+  {q:'___ there a supermarket near here?',s:'there is',opts:['Is','Are','Do','Has'],ans:'Is',note:'Is there + danh từ số ít | Are there + danh từ số nhiều'},
+  {q:'I ___ finish this project by tomorrow.',s:'modal',opts:['have to','has to','had','will have'],ans:'have to',note:'have to + V nguyên thể = phải làm gì'},
+  {q:'We ___ seen that movie before.',s:'present perfect',opts:['have','has','had','are'],ans:'have',note:'We/I/They/You + have + V3 trong Present Perfect'},
+  {q:'She is ___ student in the class.',s:'superlative',opts:['the smartest','smartest','the most smart','more smart'],ans:'the smartest',note:'So sánh nhất của từ ngắn: the + adj + est'},
+  {q:'I enjoy ___ music in the evening.',s:'gerund',opts:['listen','listens','listening','to listen'],ans:'listening',note:'enjoy + V-ing (gerund), không dùng to + V sau enjoy'},
+  {q:'___ the report? I need it now.',s:'question 2',opts:['Have you finished','Did you finish','Do you finish','Are you finish'],ans:'Have you finished',note:'Have you + V3? dùng khi hỏi về kết quả đến hiện tại'},
+];
+
+let gqPool = [], gqIdx = 0, gqScore = 0, gqAnswered = false;
+
+function buildGQ() {
+  gqPool = [...gqData].sort(()=>Math.random()-.5).slice(0,8);
+  gqIdx = 0; gqScore = 0; showGQ();
+}
+
+function showGQ() {
+  if(gqIdx >= gqPool.length) { showGQFinal(); return; }
+  const q = gqPool[gqIdx];
+  document.getElementById('gq-q').textContent = q.q;
+  document.getElementById('gq-sub').textContent = `Câu ${gqIdx+1}/${gqPool.length} · Chọn đáp án đúng`;
+  document.getElementById('gpfill').style.width = (gqIdx/gqPool.length*100)+'%';
+  const opts = [...q.opts].sort(()=>Math.random()-.5);
+  document.getElementById('gq-opts').innerHTML = opts.map(o =>
+    `<button class="pbox-opt" onclick="checkGQ(this,'${o}','${q.ans}','${q.note.replace(/'/g,"&#39;")}')">${o}</button>`
+  ).join('');
+  document.getElementById('gq-result').classList.remove('show','ok','bad');
+  document.getElementById('gq-next').classList.remove('show');
+  gqAnswered = false; gqIdx++;
+}
+
+function checkGQ(btn, chosen, correct, note) {
+  if(gqAnswered) return; gqAnswered = true;
+  document.querySelectorAll('.pbox-opt').forEach(b => {
+    b.classList.add('disabled');
+    if(b.textContent === correct) b.classList.add('correct');
+  });
+  const res = document.getElementById('gq-result');
+  if(chosen === correct) {
+    gqScore++; btn.classList.add('correct');
+    res.innerHTML = `✅ Đúng! &nbsp;<span style="color:var(--muted2);font-size:13px">${note}</span>`;
+    res.className = 'pbox-result show ok';
+  } else {
+    btn.classList.add('wrong');
+    res.innerHTML = `❌ Sai. Đáp án đúng: <strong>${correct}</strong><br><span style="font-size:13px;color:var(--muted2)">${note}</span>`;
+    res.className = 'pbox-result show bad';
+  }
+  document.getElementById('gq-next').classList.add('show');
+}
+
+function nextGQ() {
+  if(gqIdx >= gqPool.length) { showGQFinal(); return; }
+  showGQ();
+}
+
+function showGQFinal() {
+  const pct = Math.round(gqScore/gqPool.length*100);
+  document.getElementById('gq-q').textContent = '🏁 Hoàn thành!';
+  document.getElementById('gq-sub').textContent = '';
+  document.getElementById('gq-opts').innerHTML = '';
+  document.getElementById('gpfill').style.width = '100%';
+  const res = document.getElementById('gq-result');
+  res.innerHTML = `Kết quả: <strong>${gqScore}/${gqPool.length} (${pct}%)</strong><br>${pct>=80?'🌟 Xuất sắc! Ngữ pháp của bạn rất tốt!':pct>=60?'👍 Khá! Ôn lại phần sai nhé.':'📚 Cần học lại phần ngữ pháp cơ bản.'}`;
+  res.className = `pbox-result show ${pct>=60?'ok':'bad'}`;
+  const nb = document.getElementById('gq-next');
+  nb.textContent = '🔄 Làm lại'; nb.classList.add('show');
+  nb.onclick = () => { nb.textContent='Câu tiếp theo →'; nb.onclick=nextGQ; buildGQ(); };
+}
+
+buildGQ();
+
+/* ══ SCROLL PROGRESS ══ */
+function setActive(el) {
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  el.classList.add('active');
+}
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const pct = Math.round(doc.scrollTop/(doc.scrollHeight-doc.clientHeight)*100);
+  document.getElementById('pfill').style.width = pct+'%';
+  document.getElementById('pct').textContent = pct+'%';
+  document.querySelectorAll('.section').forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if(top < 160 && top > -500) {
+      const link = document.querySelector(`.sb-link[href="#${sec.id}"]`);
+      if(link) { document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active')); link.classList.add('active'); }
+    }
+  });
+});
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+</script>
+</body>
+</html>

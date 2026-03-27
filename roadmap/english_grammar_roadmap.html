@@ -1,0 +1,367 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --gap: 16px;
+  --border-radius-lg: 16px;
+  --border-radius-md: 12px;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-border-tertiary: #e2e8f0;
+  --color-border-secondary: #cbd5e1;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --blue-500: #3b82f6; --green-500: #10b981; --orange-500: #f59e0b; --rose-500: #f43f5e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-primary: #0f172a; --color-background-secondary: #1e293b;
+    --color-border-tertiary: #334155; --color-border-secondary: #475569;
+    --color-text-primary: #f8fafc; --color-text-secondary: #cbd5e1;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); background: var(--color-background-primary); color: var(--color-text-primary); }
+.wrap { padding: 2rem; max-width: 900px; margin: 0 auto; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab {
+  padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--color-border-tertiary); background: var(--color-background-primary);
+  color: var(--color-text-secondary); transition: all 0.2s ease; box-shadow: var(--shadow-sm);
+}
+.tab:hover { border-color: var(--color-border-secondary); background: var(--color-background-secondary); }
+.tab.active { background: var(--blue-500); color: #fff; border-color: var(--blue-500); box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3); }
+
+.panel { display: none; animation: fadeIn 0.4s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.level-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+.level-badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.05em; }
+.level-title { font-size: 18px; font-weight: 600; color: var(--color-text-primary); }
+.level-time { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-left: auto; background: var(--color-background-secondary); padding: 4px 12px; border-radius: 99px; }
+
+.topics-grid { display: grid; gap: 12px; margin-bottom: 1.5rem; }
+@media(min-width: 640px){ .topics-grid { grid-template-columns: 1fr 1fr; } }
+
+.topic-card {
+  border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg);
+  padding: 1.25rem; background: var(--color-background-primary); cursor: pointer; 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+}
+.topic-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--blue-500); }
+.topic-name { font-size: 15px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
+.topic-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; flex-grow: 1; }
+.topic-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 99px; margin-top: 12px; align-self: flex-start; }
+
+.example-box {
+  border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg);
+  padding: 1.25rem; background: var(--color-background-secondary); margin-bottom: 1.5rem;
+}
+.example-label { font-size: 12px; color: var(--color-text-secondary); font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.example-row { font-size: 14px; color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 8px; }
+.example-row:last-child { margin-bottom: 0; }
+.example-row code { font-family: var(--font-mono); font-size: 13px; background: var(--color-background-primary); border: 1px solid var(--color-border-tertiary); padding: 2px 6px; border-radius: 6px; color: var(--blue-500); font-weight: 500; display: inline-block; margin: 0 4px; box-shadow: var(--shadow-sm); }
+
+.tip-box { 
+  border: 1px solid var(--color-border-secondary); border-left: 4px solid var(--green-500);
+  padding: 1rem 1.25rem; font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; 
+  border-radius: var(--border-radius-md); background: var(--color-background-primary); box-shadow: var(--shadow-sm);
+}
+.tip-box strong { color: var(--color-text-primary); font-weight: 600; }
+
+.b1, .t1 { background: #dbeafe; color: #1e3a8a; }
+.b2, .t2 { background: #d1fae5; color: #064e3b; }
+.b3, .t3 { background: #fef3c7; color: #78350f; }
+.b4, .t4 { background: #ffe4e6; color: #881337; }
+
+@media (prefers-color-scheme: dark) {
+  .b1, .t1 { background: rgba(59,130,246,0.2); color: #bfdbfe; }
+  .b2, .t2 { background: rgba(16,185,129,0.2); color: #a7f3d0; }
+  .b3, .t3 { background: rgba(245,158,11,0.2); color: #fde68a; }
+  .b4, .t4 { background: rgba(225,29,72,0.2); color: #fecdd3; }
+}
+
+.progress-row { display: flex; gap: 6px; margin-bottom: 1.5rem; }
+.progress-seg { height: 6px; border-radius: 3px; flex: 1; background: var(--color-border-tertiary); transition: background 0.4s ease, box-shadow 0.4s ease; }
+.ps1.done { background: var(--blue-500); box-shadow: 0 0 10px rgba(59,130,246,0.5); }
+.ps2.done { background: var(--green-500); box-shadow: 0 0 10px rgba(16,185,129,0.5); }
+.ps3.done { background: var(--orange-500); box-shadow: 0 0 10px rgba(245,158,11,0.5); }
+.ps4.done { background: var(--rose-500); box-shadow: 0 0 10px rgba(225,29,72,0.5); }
+.top-nav {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  margin: 1.5rem auto 0; max-width: 900px; padding: 0 1rem;
+}
+.nav-link {
+  text-decoration: none; font-size: 14px; font-weight: 600;
+  color: var(--color-text-secondary); padding: 8px 18px; 
+  border-radius: 99px; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-tertiary);
+  box-shadow: var(--shadow-sm);
+}
+.nav-link:hover {
+  color: var(--blue-500); border-color: var(--blue-500);
+  background: var(--color-background-secondary);
+  transform: translateY(-2px); box-shadow: var(--shadow-md);
+}
+.nav-link.active {
+  background: var(--blue-500); color: #fff; border-color: var(--blue-500);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3); pointer-events: none;
+}
+</style>
+
+<nav class="top-nav">
+  <a href="english_learning_roadmap.html" class="nav-link">🗺️ Lộ trình chung</a>
+  <a href="english_grammar_roadmap.html" class="nav-link active">📝 Ngữ pháp</a>
+  <a href="listening_speaking_roadmap.html" class="nav-link">🎤 Nghe &amp; Nói</a>
+  <a href="english-vocab-guide.html" class="nav-link">📚 Từ vựng</a>
+  <a href="english-level2-guide.html" class="nav-link">🗣️ Level 2</a>
+  <a href="english-week1.html" class="nav-link">📅 Tuần 1</a>
+  <a href="1500-english.html" class="nav-link">🎯 1500 từ</a>
+</nav>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab(0)">① Cơ bản (A1–A2)</div>
+    <div class="tab" onclick="showTab(1)">② Trung cấp (B1)</div>
+    <div class="tab" onclick="showTab(2)">③ Nâng cao (B2)</div>
+    <div class="tab" onclick="showTab(3)">④ Thành thạo (C1)</div>
+  </div>
+
+  <!-- Panel 0: A1-A2 -->
+  <div class="panel active" id="p0">
+    <div class="progress-row">
+      <div class="progress-seg ps1 done"></div>
+      <div class="progress-seg ps2"></div>
+      <div class="progress-seg ps3"></div>
+      <div class="progress-seg ps4"></div>
+    </div>
+    <div class="level-header">
+      <span class="level-badge b1">Giai đoạn 1</span>
+      <span class="level-title">Nền tảng ngữ pháp</span>
+      <span class="level-time">1–3 tháng</span>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card" onclick="sendPrompt('Giải thích các thì cơ bản trong tiếng Anh: hiện tại đơn, hiện tại tiếp diễn với ví dụ thực tế')">
+        <div class="topic-name">Thì hiện tại</div>
+        <div class="topic-desc">Hiện tại đơn, hiện tại tiếp diễn — thói quen và hành động đang xảy ra</div>
+        <span class="topic-tag t1">Ưu tiên #1</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Danh từ số ít số nhiều, mạo từ a/an/the trong tiếng Anh — quy tắc và ngoại lệ')">
+        <div class="topic-name">Danh từ &amp; mạo từ</div>
+        <div class="topic-desc">Số ít/số nhiều, a/an/the — nền tảng của mọi câu tiếng Anh</div>
+        <span class="topic-tag t1">Ưu tiên #1</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Đại từ nhân xưng và tính từ sở hữu trong tiếng Anh: I/my, he/his, she/her...')">
+        <div class="topic-name">Đại từ nhân xưng</div>
+        <div class="topic-desc">I / you / he / she / it / we / they và dạng sở hữu</div>
+        <span class="topic-tag t1">Cơ bản</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Động từ to be và have got trong tiếng Anh — cách dùng với ví dụ')">
+        <div class="topic-name">To be &amp; have got</div>
+        <div class="topic-desc">Khẳng định, phủ định, câu hỏi với am/is/are</div>
+        <span class="topic-tag t1">Cơ bản</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Câu hỏi Yes/No và câu hỏi Wh- trong tiếng Anh cho người mới bắt đầu')">
+        <div class="topic-name">Câu hỏi cơ bản</div>
+        <div class="topic-desc">Yes/No questions và Wh- questions: What, Where, When, Who</div>
+        <span class="topic-tag t1">Thực hành ngay</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Tính từ và trạng từ cơ bản trong tiếng Anh — vị trí trong câu')">
+        <div class="topic-name">Tính từ &amp; trạng từ</div>
+        <div class="topic-desc">Mô tả sự vật (big, fast) và bổ nghĩa cho động từ (quickly, always)</div>
+        <span class="topic-tag t1">Cơ bản</span>
+      </div>
+    </div>
+    <div class="example-box">
+      <div class="example-label">Ví dụ thực tế giai đoạn này</div>
+      <div class="example-row">• <code>She works at a bank.</code> → Hiện tại đơn (thói quen)</div>
+      <div class="example-row">• <code>I am studying English now.</code> → Hiện tại tiếp diễn</div>
+      <div class="example-row">• <code>Do you have a pen?</code> → Câu hỏi Yes/No</div>
+    </div>
+    <div class="tip-box"><strong>Mẹo:</strong> Học ngữ pháp qua câu hoàn chỉnh, không học quy tắc rời rạc. Mỗi cấu trúc hãy tự đặt 3 câu ví dụ về cuộc sống của bạn.</div>
+  </div>
+
+  <!-- Panel 1: B1 -->
+  <div class="panel" id="p1">
+    <div class="progress-row">
+      <div class="progress-seg ps1 done"></div>
+      <div class="progress-seg ps2 done"></div>
+      <div class="progress-seg ps3"></div>
+      <div class="progress-seg ps4"></div>
+    </div>
+    <div class="level-header">
+      <span class="level-badge b2">Giai đoạn 2</span>
+      <span class="level-title">Ngữ pháp trung cấp</span>
+      <span class="level-time">3–8 tháng</span>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card" onclick="sendPrompt('Thì quá khứ đơn và quá khứ tiếp diễn trong tiếng Anh — cách phân biệt và dùng đúng')">
+        <div class="topic-name">Thì quá khứ</div>
+        <div class="topic-desc">Quá khứ đơn (V2/ed) và quá khứ tiếp diễn — kể chuyện, mô tả sự kiện</div>
+        <span class="topic-tag t2">Ưu tiên #2</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Thì tương lai trong tiếng Anh: will, going to, present continuous — phân biệt cách dùng')">
+        <div class="topic-name">Tương lai</div>
+        <div class="topic-desc">Will vs going to vs Present continuous — kế hoạch, dự đoán, quyết định</div>
+        <span class="topic-tag t2">Ưu tiên #2</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Modal verbs trong tiếng Anh: can, could, must, should, may, might — cách dùng đầy đủ')">
+        <div class="topic-name">Động từ khiếm khuyết</div>
+        <div class="topic-desc">Can, could, must, should, may, might — khả năng, lời khuyên, nghĩa vụ</div>
+        <span class="topic-tag t2">Quan trọng</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Câu điều kiện loại 1 và loại 2 trong tiếng Anh với ví dụ thực tế')">
+        <div class="topic-name">Câu điều kiện</div>
+        <div class="topic-desc">Type 1 (real future) và Type 2 (unreal/hypothetical)</div>
+        <span class="topic-tag t2">Thực hành</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Câu bị động trong tiếng Anh — cách chuyển từ chủ động sang bị động')">
+        <div class="topic-name">Câu bị động</div>
+        <div class="topic-desc">Passive voice: be + V3 — rất phổ biến trong văn viết và nói trang trọng</div>
+        <span class="topic-tag t2">Văn viết</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Mệnh đề quan hệ trong tiếng Anh: who, which, that, where — cách dùng đúng')">
+        <div class="topic-name">Mệnh đề quan hệ</div>
+        <div class="topic-desc">Who, which, that, where — nối câu và thêm thông tin bổ sung</div>
+        <span class="topic-tag t2">Câu phức</span>
+      </div>
+    </div>
+    <div class="example-box">
+      <div class="example-label">Ví dụ thực tế giai đoạn này</div>
+      <div class="example-row">• <code>If it rains, I will stay home.</code> → Điều kiện loại 1</div>
+      <div class="example-row">• <code>The report was written by my manager.</code> → Câu bị động</div>
+      <div class="example-row">• <code>She is the person who helped me.</code> → Mệnh đề quan hệ</div>
+    </div>
+    <div class="tip-box"><strong>Mẹo:</strong> Ở giai đoạn này, hãy đọc email tiếng Anh thực tế hằng ngày và chú ý cấu trúc câu. Gặp mẫu câu lạ → tra ngay, đừng bỏ qua.</div>
+  </div>
+
+  <!-- Panel 2: B2 -->
+  <div class="panel" id="p2">
+    <div class="progress-row">
+      <div class="progress-seg ps1 done"></div>
+      <div class="progress-seg ps2 done"></div>
+      <div class="progress-seg ps3 done"></div>
+      <div class="progress-seg ps4"></div>
+    </div>
+    <div class="level-header">
+      <span class="level-badge b3">Giai đoạn 3</span>
+      <span class="level-title">Ngữ pháp nâng cao</span>
+      <span class="level-time">8–14 tháng</span>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card" onclick="sendPrompt('Thì hiện tại hoàn thành và quá khứ hoàn thành trong tiếng Anh — phân biệt và cách dùng')">
+        <div class="topic-name">Thì hoàn thành</div>
+        <div class="topic-desc">Present perfect & Past perfect — liên kết thời gian, trải nghiệm, kết quả</div>
+        <span class="topic-tag t3">Nâng cao</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Câu điều kiện loại 3 và mixed conditionals trong tiếng Anh')">
+        <div class="topic-name">Điều kiện loại 3</div>
+        <div class="topic-desc">Type 3 (past unreal) và Mixed conditionals — hối tiếc, giả định phức tạp</div>
+        <span class="topic-tag t3">Nâng cao</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Câu tường thuật (Reported speech) trong tiếng Anh — cách chuyển đổi thì và đại từ')">
+        <div class="topic-name">Câu tường thuật</div>
+        <div class="topic-desc">Reported speech — kể lại lời người khác nói, hỏi, yêu cầu</div>
+        <span class="topic-tag t3">Giao tiếp</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Gerund và infinitive trong tiếng Anh — khi nào dùng V-ing, khi nào dùng to V')">
+        <div class="topic-name">Gerund &amp; Infinitive</div>
+        <div class="topic-desc">V-ing vs to V — một trong những điểm khó nhất với người Việt</div>
+        <span class="topic-tag t3">Hay nhầm</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Cụm động từ (phrasal verbs) phổ biến nhất trong tiếng Anh với ví dụ')">
+        <div class="topic-name">Phrasal verbs</div>
+        <div class="topic-desc">Cụm động từ thông dụng: give up, look after, come up with...</div>
+        <span class="topic-tag t3">Tự nhiên hơn</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Inversion và emphatic structures trong tiếng Anh nâng cao')">
+        <div class="topic-name">Đảo ngữ &amp; nhấn mạnh</div>
+        <div class="topic-desc">Inversion (Not only..., Rarely...), cleft sentences — văn viết học thuật</div>
+        <span class="topic-tag t3">Văn viết</span>
+      </div>
+    </div>
+    <div class="example-box">
+      <div class="example-label">Ví dụ thực tế giai đoạn này</div>
+      <div class="example-row">• <code>If I had studied harder, I would have passed.</code> → Điều kiện loại 3</div>
+      <div class="example-row">• <code>She suggested going to the beach.</code> → Gerund sau suggest</div>
+      <div class="example-row">• <code>Not only did he apologize, but he also sent flowers.</code> → Đảo ngữ</div>
+    </div>
+    <div class="tip-box"><strong>Mẹo:</strong> Đọc bài báo tiếng Anh (BBC, Reuters) và để ý cách nhà báo dùng thì hoàn thành, câu bị động, và phrasal verbs trong bối cảnh thực.</div>
+  </div>
+
+  <!-- Panel 3: C1 -->
+  <div class="panel" id="p3">
+    <div class="progress-row">
+      <div class="progress-seg ps1 done"></div>
+      <div class="progress-seg ps2 done"></div>
+      <div class="progress-seg ps3 done"></div>
+      <div class="progress-seg ps4 done"></div>
+    </div>
+    <div class="level-header">
+      <span class="level-badge b4">Giai đoạn 4</span>
+      <span class="level-title">Thành thạo ngữ pháp</span>
+      <span class="level-time">14–24 tháng</span>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-card" onclick="sendPrompt('Subjunctive mood trong tiếng Anh — cách dùng và ví dụ trong văn viết trang trọng')">
+        <div class="topic-name">Subjunctive mood</div>
+        <div class="topic-desc">Câu giả định: I suggest that he be present — phổ biến trong tiếng Anh trang trọng</div>
+        <span class="topic-tag t4">C1</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Mệnh đề phân từ (participial clauses) trong tiếng Anh — cách dùng và ví dụ')">
+        <div class="topic-name">Participial clauses</div>
+        <div class="topic-desc">Having finished / Being tired — rút gọn mệnh đề, câu súc tích hơn</div>
+        <span class="topic-tag t4">C1</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Nominalisation trong tiếng Anh học thuật — chuyển động từ thành danh từ')">
+        <div class="topic-name">Nominalisation</div>
+        <div class="topic-desc">Biến động từ/tính từ thành danh từ — đặc trưng của tiếng Anh học thuật &amp; công việc</div>
+        <span class="topic-tag t4">Học thuật</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Cohesion và coherence trong câu tiếng Anh — cách nối câu tự nhiên với discourse markers')">
+        <div class="topic-name">Discourse markers</div>
+        <div class="topic-desc">However, Nevertheless, In contrast, As a result — nối ý mạch lạc, chuyên nghiệp</div>
+        <span class="topic-tag t4">Văn viết</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Hedging language trong tiếng Anh học thuật và công việc — cách nói không chắc chắn lịch sự')">
+        <div class="topic-name">Hedging language</div>
+        <div class="topic-desc">Might, tend to, appear to, seemingly — diễn đạt thận trọng, lịch sự trong công việc</div>
+        <span class="topic-tag t4">Công việc</span>
+      </div>
+      <div class="topic-card" onclick="sendPrompt('Các lỗi ngữ pháp người Việt hay mắc nhất khi nói tiếng Anh và cách sửa')">
+        <div class="topic-name">Lỗi hay gặp của người Việt</div>
+        <div class="topic-desc">Thiếu mạo từ, nhầm thì, dịch thẳng từ tiếng Việt — nhận diện &amp; sửa triệt để</div>
+        <span class="topic-tag t4">Đặc biệt quan trọng</span>
+      </div>
+    </div>
+    <div class="example-box">
+      <div class="example-label">Ví dụ thực tế giai đoạn này</div>
+      <div class="example-row">• <code>Having reviewed the data, we concluded that...</code> → Participial clause</div>
+      <div class="example-row">• <code>The implementation of the system was delayed.</code> → Nominalisation</div>
+      <div class="example-row">• <code>This may suggest that the results tend to vary.</code> → Hedging</div>
+    </div>
+    <div class="tip-box"><strong>Mẹo:</strong> Ở cấp độ này, viết nhật ký hoặc email bằng tiếng Anh mỗi ngày và nhờ AI (như Claude) phân tích lỗi ngữ pháp cụ thể cho bạn.</div>
+  </div>
+</div>
+
+<script>
+function showTab(i) {
+  document.querySelectorAll('.tab').forEach((t,j) => t.classList.toggle('active', i===j));
+  document.querySelectorAll('.panel').forEach((p,j) => p.classList.toggle('active', i===j));
+}
+</script>

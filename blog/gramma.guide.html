@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngữ Pháp Tiếng Anh — Hướng dẫn toàn diện</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════ TOKENS ═════════════════════════════ */
+    :root {
+      --bg: #08090d;
+      --bg2: #0e1018;
+      --surface: #131520;
+      --surface2: #1a1d2e;
+      --surface3: #21253a;
+      --border: #252840;
+      --border2: #2f3350;
+      --accent: #7c6af8;
+      --accent-lt: #a99dfa;
+      --amber: #f5a623;
+      --green: #3ecf8e;
+      --red: #f06b6b;
+      --blue: #60a5fa;
+      --pink: #f0abfc;
+      --text: #dde1f5;
+      --muted: #6b7094;
+      --muted2: #8b90b8;
+      --nav-w: 272px;
+      --radius: 10px;
+      --font-body: 'Instrument Sans', sans-serif;
+      --font-head: 'Syne', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 15px; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); display: flex; min-height: 100vh; line-height: 1.75; }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+    /* ══════════════════════ SIDEBAR ══════════════════════ */
+    #sidebar {
+      width: var(--nav-w); min-height: 100vh; background: var(--bg2);
+      border-right: 1px solid var(--border); position: fixed;
+      top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 200;
+      display: flex; flex-direction: column; transition: transform .3s ease;
+    }
+    .sb-header {
+      padding: 24px 20px 18px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(124,106,248,.06) 0%, transparent 100%);
+    }
+    .sb-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .sb-orb {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent) 0%, #a55af4 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; box-shadow: 0 4px 18px rgba(124,106,248,.35);
+    }
+    .sb-title { font-family: var(--font-head); font-size: 16px; font-weight: 800; color: var(--text); letter-spacing: -.02em; }
+    .sb-ver {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px;
+      color: var(--muted); font-family: var(--font-mono); background: var(--surface2);
+      padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border);
+    }
+    .sb-ver .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .sb-progress { padding: 14px 20px 10px; border-bottom: 1px solid var(--border); }
+    .sb-progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .sb-progress-bar { height: 3px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .sb-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a55af4); border-radius: 99px; width: 0%; transition: width .4s ease; }
+
+    .sb-section { padding: 18px 14px 6px; }
+    .sb-section-label { font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; padding: 0 6px; margin-bottom: 5px; }
+    .sb-link {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px;
+      border-radius: 8px; text-decoration: none; color: var(--muted2);
+      font-size: 13px; transition: all .18s; cursor: pointer; margin-bottom: 1px; position: relative;
+    }
+    .sb-link:hover { background: var(--surface); color: var(--text); }
+    .sb-link.active { background: rgba(124,106,248,.12); color: var(--accent-lt); }
+    .sb-link.active::before {
+      content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 2px; background: var(--accent); border-radius: 1px;
+    }
+    .sb-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+    .sb-badge {
+      margin-left: auto; font-size: 10px; background: rgba(124,106,248,.18);
+      color: var(--accent-lt); padding: 1px 7px; border-radius: 99px; font-family: var(--font-mono);
+    }
+    .sb-footer { margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+    /* ══════════════════════ MAIN ══════════════════════ */
+    main { margin-left: var(--nav-w); flex: 1; padding: 0; max-width: 900px; }
+    .section { padding: 60px 64px; border-bottom: 1px solid var(--border); scroll-margin-top: 20px; animation: fadeUp .5s ease both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 11px;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--accent-lt);
+      font-weight: 600; font-family: var(--font-mono); margin-bottom: 14px;
+    }
+    .section-tag::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+
+    h1 { font-family: var(--font-head); font-size: 48px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 20px; }
+    h1 .grad { background: linear-gradient(135deg,#fff 0%,var(--accent-lt) 60%,#a55af4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    h2 { font-family: var(--font-head); font-size: 30px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; color: var(--text); }
+    h3 { font-size: 15px; font-weight: 600; color: var(--text); margin: 28px 0 10px; display: flex; align-items: center; gap: 8px; }
+    p { color: #9fa3c4; margin-bottom: 14px; }
+
+    /* ══════════════════════ COMPONENTS ══════════════════════ */
+    .callout { border-left: 3px solid var(--accent); padding: 14px 18px; background: rgba(124,106,248,.07); border-radius: 0 8px 8px 0; margin: 18px 0; font-size: 13.5px; color: #bfc3e0; }
+    .callout-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-lt); margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+    .callout.warn { border-color: var(--amber); background: rgba(245,166,35,.07); }
+    .callout.warn .callout-label { color: var(--amber); }
+    .callout.good { border-color: var(--green); background: rgba(62,207,142,.07); }
+    .callout.good .callout-label { color: var(--green); }
+    .callout.err { border-color: var(--red); background: rgba(240,107,107,.07); }
+    .callout.err .callout-label { color: var(--red); }
+    .callout.info { border-color: var(--blue); background: rgba(96,165,250,.07); }
+    .callout.info .callout-label { color: var(--blue); }
+
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+    .cards.col3 { grid-template-columns: 1fr 1fr 1fr; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: border-color .2s, transform .2s, box-shadow .2s; cursor: default; }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(124,106,248,.12); }
+    .card-ico { font-size: 22px; margin-bottom: 10px; }
+    .card-title { font-weight: 600; font-size: 14px; margin-bottom: 5px; color: var(--text); }
+    .card-desc { font-size: 13px; color: var(--muted2); line-height: 1.55; }
+
+    .tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: var(--radius); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { text-align: left; padding: 11px 16px; background: var(--surface2); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; border-bottom: 1px solid var(--border); }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: #bbbdd6; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    td strong { color: var(--text); }
+
+    .feat-list { list-style: none; margin: 10px 0; }
+    .feat-list li { padding: 9px 0 9px 22px; position: relative; font-size: 14px; color: #9fa3c4; border-bottom: 1px solid rgba(37,40,64,.6); }
+    .feat-list li:last-child { border: none; }
+    .feat-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+    .feat-list li strong { color: var(--text); }
+
+    /* Tags */
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-family: var(--font-mono); margin: 2px; }
+    .tag-purple { background: rgba(124,106,248,.18); color: var(--accent-lt); border: 1px solid rgba(124,106,248,.25); }
+    .tag-green { background: rgba(62,207,142,.15); color: var(--green); border: 1px solid rgba(62,207,142,.2); }
+    .tag-amber { background: rgba(245,166,35,.15); color: var(--amber); border: 1px solid rgba(245,166,35,.2); }
+    .tag-red { background: rgba(240,107,107,.15); color: var(--red); border: 1px solid rgba(240,107,107,.2); }
+    .tag-blue { background: rgba(96,165,250,.15); color: var(--blue); border: 1px solid rgba(96,165,250,.2); }
+
+    /* ══════════════════════ GRAMMAR COMPONENTS ══════════════════════ */
+
+    /* Formula block */
+    .formula {
+      background: #07080d; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 22px; margin: 16px 0; font-family: var(--font-mono); font-size: 14px;
+      color: var(--text); line-height: 2;
+    }
+    .formula .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+    .formula .f-s { color: var(--accent-lt); } /* Subject */
+    .formula .f-v { color: var(--green); }     /* Verb */
+    .formula .f-o { color: var(--amber); }     /* Object */
+    .formula .f-c { color: var(--pink); }      /* Complement */
+    .formula .f-t { color: var(--blue); }      /* Time */
+    .formula .f-sep { color: var(--muted); margin: 0 6px; }
+
+    /* Example sentence */
+    .ex-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; margin: 14px 0; }
+    .ex-block .ex-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-family: var(--font-mono); margin-bottom: 10px; }
+    .ex-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .ex-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .ex-en { font-size: 15px; color: var(--text); font-weight: 500; }
+    .ex-vi { font-size: 13px; color: var(--muted2); }
+    .ex-note { font-size: 12px; color: var(--accent-lt); font-style: italic; margin-top: 3px; }
+
+    /* Highlight parts of speech in examples */
+    .hl-s { color: var(--accent-lt); font-weight: 600; border-bottom: 1px solid var(--accent-lt); }
+    .hl-v { color: var(--green); font-weight: 600; border-bottom: 1px solid var(--green); }
+    .hl-o { color: var(--amber); font-weight: 600; }
+    .hl-t { color: var(--blue); font-weight: 600; }
+    .hl-neg { color: var(--red); font-weight: 600; }
+    .hl-mod { color: var(--pink); font-weight: 600; }
+
+    /* Comparison good/bad */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .cmp-box { border-radius: var(--radius); padding: 16px 18px; font-size: 13.5px; }
+    .cmp-good { background: rgba(62,207,142,.07); border: 1px solid rgba(62,207,142,.2); }
+    .cmp-bad { background: rgba(240,107,107,.07); border: 1px solid rgba(240,107,107,.2); }
+    .cmp-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+    .cmp-good .cmp-label { color: var(--green); }
+    .cmp-bad .cmp-label { color: var(--red); }
+    .cmp-text { color: #bbbdd6; line-height: 1.7; }
+
+    /* Timeline tense visual */
+    .timeline { margin: 20px 0; position: relative; padding: 20px 0; }
+    .tl-line { position: relative; height: 4px; background: var(--border2); border-radius: 2px; margin: 40px 16px; }
+    .tl-arrow { position: absolute; right: -10px; top: -6px; color: var(--muted2); font-size: 16px; }
+    .tl-points { display: flex; justify-content: space-between; position: relative; }
+    .tl-point { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: default; }
+    .tl-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; position: relative; z-index: 1; transition: transform .2s; }
+    .tl-dot:hover { transform: scale(1.3); }
+    .tl-dot.past { background: rgba(240,107,107,.3); border-color: var(--red); box-shadow: 0 0 10px rgba(240,107,107,.3); }
+    .tl-dot.now { background: var(--accent); border-color: var(--accent-lt); box-shadow: 0 0 14px rgba(124,106,248,.5); }
+    .tl-dot.future { background: rgba(62,207,142,.3); border-color: var(--green); box-shadow: 0 0 10px rgba(62,207,142,.3); }
+    .tl-label { font-size: 11px; font-family: var(--font-mono); text-align: center; }
+    .tl-label.past { color: var(--red); }
+    .tl-label.now { color: var(--accent-lt); }
+    .tl-label.future { color: var(--green); }
+    .tl-tense { font-size: 12px; color: var(--muted2); text-align: center; max-width: 80px; }
+
+    /* Quiz component */
+    .quiz-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 20px 0; }
+    .quiz-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .quiz-title { font-size: 13px; font-weight: 600; color: var(--muted2); display: flex; align-items: center; gap: 8px; }
+    .quiz-body { padding: 22px 24px; }
+    .quiz-q { font-size: 15px; color: var(--text); font-weight: 500; margin-bottom: 16px; line-height: 1.6; }
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; cursor: pointer; transition: all .18s; font-size: 14px; color: #bbbdd6;
+    }
+    .quiz-opt:hover { border-color: var(--accent); background: rgba(124,106,248,.08); color: var(--text); }
+    .quiz-opt.correct { border-color: var(--green); background: rgba(62,207,142,.1); color: var(--green); pointer-events: none; }
+    .quiz-opt.wrong { border-color: var(--red); background: rgba(240,107,107,.1); color: var(--red); pointer-events: none; }
+    .quiz-opt.disabled { pointer-events: none; opacity: .5; }
+    .quiz-opt-key { width: 24px; height: 24px; border-radius: 6px; background: var(--surface3); border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 11px; font-family: var(--font-mono); flex-shrink: 0; }
+    .quiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: rgba(62,207,142,.1); border: 1px solid rgba(62,207,142,.2); color: var(--green); }
+    .quiz-feedback.wrong { background: rgba(240,107,107,.1); border: 1px solid rgba(240,107,107,.2); color: #f0aeae; }
+    .quiz-next { margin-top: 14px; display: none; padding: 8px 18px; background: linear-gradient(135deg,var(--accent),#a55af4); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; font-family: var(--font-body); transition: opacity .18s; }
+    .quiz-next:hover { opacity: .85; }
+    .quiz-next.show { display: inline-flex; align-items: center; gap: 6px; }
+    .quiz-score { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+    /* Demo box (interactive) */
+    .demo-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 20px 0; }
+    .demo-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .demo-title { font-size: 12px; font-weight: 600; color: var(--muted2); letter-spacing: .05em; display: flex; align-items: center; gap: 7px; }
+    .demo-tag { font-family: var(--font-mono); font-size: 10px; padding: 2px 8px; border-radius: 99px; background: rgba(124,106,248,.15); color: var(--accent-lt); border: 1px solid rgba(124,106,248,.2); }
+    .prompt-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px 8px; }
+    .prompt-chip { font-size: 12.5px; padding: 6px 13px; background: var(--surface3); border: 1px solid var(--border); border-radius: 8px; color: var(--muted2); cursor: pointer; transition: all .18s; }
+    .prompt-chip:hover { border-color: var(--accent); color: var(--text); background: rgba(124,106,248,.08); }
+    .prompt-chip.selected { border-color: var(--accent); color: var(--accent-lt); background: rgba(124,106,248,.12); }
+    .demo-content { padding: 18px 20px; }
+
+    /* ══════════════════════ HERO ══════════════════════ */
+    .hero-stats { display: flex; gap: 28px; margin: 28px 0; flex-wrap: wrap; }
+    .hero-stat { display: flex; flex-direction: column; }
+    .hero-stat-n { font-family: var(--font-head); font-size: 30px; font-weight: 800; background: linear-gradient(135deg, var(--accent-lt), #a55af4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-stat-l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* topic cards */
+    .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+    .topic-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 16px; text-decoration: none; color: var(--text); transition: all .2s; cursor: pointer;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .topic-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,106,248,.15); }
+    .topic-card .tc-ico { font-size: 24px; }
+    .topic-card .tc-name { font-weight: 600; font-size: 14px; }
+    .topic-card .tc-count { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+    .topic-card .tc-bar { height: 2px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .topic-card .tc-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a55af4); border-radius: 99px; }
+
+    /* Tense accordion */
+    .tense-list { margin: 16px 0; }
+    .tense-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; }
+    .tense-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; cursor: pointer; transition: background .18s; user-select: none;
+    }
+    .tense-head:hover { background: var(--surface2); }
+    .tense-head-left { display: flex; align-items: center; gap: 12px; }
+    .tense-ico { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .tense-name { font-weight: 600; font-size: 14px; color: var(--text); }
+    .tense-sub { font-size: 12px; color: var(--muted2); }
+    .tense-arrow { color: var(--muted); transition: transform .25s; font-size: 12px; }
+    .tense-item.open .tense-arrow { transform: rotate(90deg); }
+    .tense-body { display: none; padding: 0 18px 18px; border-top: 1px solid var(--border); }
+    .tense-item.open .tense-body { display: block; }
+
+    /* Pill row */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .pill { padding: 4px 12px; border-radius: 99px; font-size: 12.5px; border: 1px solid; }
+    .pill-accent { background: rgba(124,106,248,.12); color: var(--accent-lt); border-color: rgba(124,106,248,.25); }
+    .pill-green { background: rgba(62,207,142,.1); color: var(--green); border-color: rgba(62,207,142,.2); }
+    .pill-amber { background: rgba(245,166,35,.1); color: var(--amber); border-color: rgba(245,166,35,.2); }
+    .pill-red { background: rgba(240,107,107,.1); color: var(--red); border-color: rgba(240,107,107,.2); }
+
+    /* Conjugation grid */
+    .conj-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin: 14px 0; }
+    .conj-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
+    .conj-pronoun { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; font-family: var(--font-mono); }
+    .conj-form { font-size: 15px; font-weight: 600; color: var(--accent-lt); }
+    .conj-example { font-size: 12px; color: var(--muted2); margin-top: 3px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      main { margin-left: 0; }
+      .section { padding: 40px 24px; }
+      .cards, .topic-grid, .compare, .conj-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero-stats { gap: 20px; }
+      #menu-btn { display: flex; }
+    }
+    #menu-btn {
+      display: none; position: fixed; top: 14px; left: 14px; z-index: 300;
+      width: 36px; height: 36px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px;
+    }
+    #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 199; }
+    #overlay.open { display: block; }
+  </style>
+</head>
+
+<body>
+
+<button id="menu-btn" onclick="toggleMenu()">☰</button>
+<div id="overlay" onclick="toggleMenu()"></div>
+
+<!-- ════════════════════ SIDEBAR ════════════════════ -->
+<nav id="sidebar">
+  <div class="sb-header">
+    <div class="sb-brand">
+      <div class="sb-orb">📚</div>
+      <div class="sb-title">English Grammar</div>
+    </div>
+    <div class="sb-ver"><span class="dot"></span> Toàn diện · v2.0</div>
+  </div>
+
+  <div class="sb-section" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+    <div class="sb-section-label">Trang khác</div>
+    <a class="sb-link active" href="gramma.guide.html" style="cursor:default;pointer-events:none;"><span class="sb-icon">📚</span>Ngữ Pháp<span class="sb-badge">Đây</span></a>
+    <a class="sb-link" href="vocab-guide.html"><span class="sb-icon">📖</span>Từ Vựng</a>
+  </div>
+
+  <div class="sb-progress">
+    <div class="sb-progress-label"><span>Tiến độ học</span><span id="progress-pct">0%</span></div>
+    <div class="sb-progress-bar"><div class="sb-progress-fill" id="progress-bar"></div></div>
+  </div>
+
+  <div style="flex:1;overflow-y:auto">
+    <div class="sb-section">
+      <div class="sb-section-label">Bắt đầu</div>
+      <a class="sb-link active" onclick="nav(this,'overview')"><span class="sb-icon">🏠</span>Tổng quan</a>
+      <a class="sb-link" onclick="nav(this,'parts')"><span class="sb-icon">🔤</span>Từ loại (Parts of Speech)<span class="sb-badge">8</span></a>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Câu & Cấu trúc</div>
+      <a class="sb-link" onclick="nav(this,'sentence')"><span class="sb-icon">📝</span>Cấu trúc câu</a>
+      <a class="sb-link" onclick="nav(this,'tenses')"><span class="sb-icon">⏱️</span>Thì (Tenses)<span class="sb-badge">12</span></a>
+      <a class="sb-link" onclick="nav(this,'modal')"><span class="sb-icon">🎯</span>Modal Verbs</a>
+      <a class="sb-link" onclick="nav(this,'passive')"><span class="sb-icon">🔄</span>Câu bị động</a>
+      <a class="sb-link" onclick="nav(this,'conditional')"><span class="sb-icon">❓</span>Câu điều kiện</a>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Nâng cao</div>
+      <a class="sb-link" onclick="nav(this,'reported')"><span class="sb-icon">💬</span>Câu tường thuật</a>
+      <a class="sb-link" onclick="nav(this,'relative')"><span class="sb-icon">🔗</span>Mệnh đề quan hệ</a>
+      <a class="sb-link" onclick="nav(this,'articles')"><span class="sb-icon">📌</span>Mạo từ (a/an/the)</a>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Luyện tập</div>
+      <a class="sb-link" onclick="nav(this,'quiz')"><span class="sb-icon">🧠</span>Quiz tổng hợp</a>
+    </div>
+
+  </div>
+
+  <div class="sb-footer">© 2025 · English Grammar Guide · vi</div>
+</nav>
+
+<!-- ════════════════════ MAIN ════════════════════ -->
+<main>
+
+  <!-- ══ OVERVIEW ══ -->
+  <section class="section" id="sec-overview">
+    <div class="section-tag">Giới thiệu</div>
+    <h1><span class="grad">Ngữ Pháp Tiếng Anh</span><br>Hướng Dẫn Toàn Diện</h1>
+    <p>Học ngữ pháp từ cơ bản đến nâng cao với ví dụ minh họa rõ ràng, bài tập tương tác và giải thích bằng tiếng Việt dễ hiểu nhất.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-n">12</span><span class="hero-stat-l">Thì động từ</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">8</span><span class="hero-stat-l">Từ loại</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">5</span><span class="hero-stat-l">Loại câu điều kiện</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">50+</span><span class="hero-stat-l">Ví dụ minh họa</span></div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-label">💡 Cách học hiệu quả</div>
+      Đọc <strong>công thức</strong> → xem <strong>ví dụ minh họa</strong> → làm <strong>quiz</strong> → ôn lại phần sai. Mỗi chủ đề có màu highlight riêng cho chủ ngữ <span class="hl-s">(tím)</span>, động từ <span class="hl-v">(xanh lá)</span>, tân ngữ <span class="hl-o">(cam)</span>.
+    </div>
+
+    <h3>📋 Chủ đề chính</h3>
+    <div class="topic-grid">
+      <div class="topic-card" onclick="nav(document.querySelector('[onclick*=parts]'),'parts')">
+        <div class="tc-ico">🔤</div>
+        <div class="tc-name">Từ loại</div>
+        <div class="tc-count">8 loại · Cơ bản</div>
+        <div class="tc-bar"><div class="tc-fill" style="width:100%"></div></div>
+      </div>
+      <div class="topic-card" onclick="nav(document.querySelector('[onclick*=tenses]'),'tenses')">
+        <div class="tc-ico">⏱️</div>
+        <div class="tc-name">Thì (Tenses)</div>
+        <div class="tc-count">12 thì · Quan trọng nhất</div>
+        <div class="tc-bar"><div class="tc-fill" style="width:90%"></div></div>
+      </div>
+      <div class="topic-card" onclick="nav(document.querySelector('[onclick*=modal]'),'modal')">
+        <div class="tc-ico">🎯</div>
+        <div class="tc-name">Modal Verbs</div>
+        <div class="tc-count">can/could/must... · Trung cấp</div>
+        <div class="tc-bar"><div class="tc-fill" style="width:70%"></div></div>
+      </div>
+      <div class="topic-card" onclick="nav(document.querySelector('[onclick*=passive]'),'passive')">
+        <div class="tc-ico">🔄</div>
+        <div class="tc-name">Câu bị động</div>
+        <div class="tc-count">Passive voice · Trung cấp</div>
+        <div class="tc-bar"><div class="tc-fill" style="width:65%"></div></div>
+      </div>
+      <div class="topic-card" onclick="nav(document.querySelector('[onclick*=conditional]'),'conditional')">
+        <div class="tc-ico">❓</div>
+        <div class="tc-name">Câu điều kiện</div>
+        <div class="tc-count">4 loại · Nâng cao</div>
+        <div class="tc-bar"><div class="tc-fill" style="width:80%"></div></div>
+      </div>
+      <div class="topic-card" onclick="nav(document.querySelector('[onclick*=quiz]'),'quiz')">
+        <div class="tc-ico">🧠</div>
+        <div class="tc-name">Quiz Tổng Hợp</div>
+        <div class="tc-count">20 câu · Tất cả chủ đề</div>
+        <div class="tc-bar"><div class="tc-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PARTS OF SPEECH ══ -->
+  <section class="section" id="sec-parts">
+    <div class="section-tag">Chủ đề 01</div>
+    <h2>🔤 Từ Loại — Parts of Speech</h2>
+    <p>Tiếng Anh có <strong>8 từ loại</strong> cơ bản. Hiểu từ loại giúp bạn xây dựng câu đúng cấu trúc và chọn đúng từ.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-ico">👤</div>
+        <div class="card-title">Noun — Danh từ</div>
+        <div class="card-desc">Chỉ người, vật, địa điểm, ý tưởng.<br><em style="color:var(--accent-lt)">dog, city, love, freedom</em></div>
+      </div>
+      <div class="card">
+        <div class="card-ico">⚡</div>
+        <div class="card-title">Verb — Động từ</div>
+        <div class="card-desc">Chỉ hành động hoặc trạng thái.<br><em style="color:var(--green)">run, is, think, become</em></div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🎨</div>
+        <div class="card-title">Adjective — Tính từ</div>
+        <div class="card-desc">Bổ nghĩa cho danh từ.<br><em style="color:var(--amber)">beautiful, tall, fast, blue</em></div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🏃</div>
+        <div class="card-title">Adverb — Trạng từ</div>
+        <div class="card-desc">Bổ nghĩa cho động từ, tính từ hoặc trạng từ khác.<br><em style="color:var(--blue)">quickly, very, yesterday</em></div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🔁</div>
+        <div class="card-title">Pronoun — Đại từ</div>
+        <div class="card-desc">Thay thế danh từ.<br><em style="color:var(--pink)">I, he, they, it, who</em></div>
+      </div>
+      <div class="card">
+        <div class="card-ico">📍</div>
+        <div class="card-title">Preposition — Giới từ</div>
+        <div class="card-desc">Chỉ mối quan hệ về vị trí, thời gian.<br><em style="color:var(--accent-lt)">in, on, at, under, before</em></div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🔗</div>
+        <div class="card-title">Conjunction — Liên từ</div>
+        <div class="card-desc">Nối từ, cụm từ, mệnh đề.<br><em style="color:var(--amber)">and, but, or, because, although</em></div>
+      </div>
+      <div class="card">
+        <div class="card-ico">😮</div>
+        <div class="card-title">Interjection — Thán từ</div>
+        <div class="card-desc">Biểu thị cảm xúc, thường đứng đầu câu.<br><em style="color:var(--red)">Oh! Wow! Oops! Hey!</em></div>
+      </div>
+    </div>
+
+    <h3>📊 Bảng phân biệt chi tiết</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Từ loại</th><th>Vai trò trong câu</th><th>Ví dụ từ</th><th>Ví dụ câu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Noun</strong></td><td>Chủ ngữ, Tân ngữ</td><td>student, book</td><td>The <span class="hl-s">student</span> reads a <span class="hl-o">book</span>.</td></tr>
+          <tr><td><strong>Verb</strong></td><td>Vị ngữ</td><td>reads, is</td><td>She <span class="hl-v">reads</span> every day.</td></tr>
+          <tr><td><strong>Adjective</strong></td><td>Bổ nghĩa danh từ</td><td>smart, red</td><td>The <span class="hl-o">smart</span> student passed.</td></tr>
+          <tr><td><strong>Adverb</strong></td><td>Bổ nghĩa động từ/tính từ</td><td>quickly, very</td><td>She reads <span class="hl-t">quickly</span>.</td></tr>
+          <tr><td><strong>Pronoun</strong></td><td>Thay thế danh từ</td><td>she, it, they</td><td><span class="hl-s">She</span> is my friend.</td></tr>
+          <tr><td><strong>Preposition</strong></td><td>Chỉ quan hệ</td><td>in, on, at</td><td>The book is <span class="hl-mod">on</span> the table.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout good">
+      <div class="callout-label">✅ Mẹo nhớ</div>
+      Một từ có thể đóng nhiều vai trò khác nhau. Ví dụ: <strong>"fast"</strong> có thể là tính từ (<em>a fast car</em>) hoặc trạng từ (<em>drive fast</em>). Vai trò phụ thuộc vào vị trí trong câu!
+    </div>
+  </section>
+
+  <!-- ══ SENTENCE STRUCTURE ══ -->
+  <section class="section" id="sec-sentence">
+    <div class="section-tag">Chủ đề 02</div>
+    <h2>📝 Cấu Trúc Câu Tiếng Anh</h2>
+    <p>Câu tiếng Anh cơ bản luôn có <strong>Chủ ngữ (S) + Vị ngữ (V)</strong>. Ngoài ra còn có tân ngữ, bổ ngữ và trạng ngữ.</p>
+
+    <h3>🔑 Các mẫu câu cơ bản</h3>
+
+    <div class="formula">
+      <div class="label">Mẫu 1 — S + V (Chủ ngữ + Động từ)</div>
+      <span class="f-s">Subject</span> <span class="f-sep">+</span> <span class="f-v">Verb</span>
+    </div>
+    <div class="ex-block">
+      <div class="ex-label">Ví dụ</div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">She</span> <span class="hl-v">sleeps</span>.</div>
+        <div class="ex-vi">Cô ấy ngủ.</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">The birds</span> <span class="hl-v">fly</span>.</div>
+        <div class="ex-vi">Những con chim bay.</div>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Mẫu 2 — S + V + O (Có tân ngữ)</div>
+      <span class="f-s">Subject</span> <span class="f-sep">+</span> <span class="f-v">Verb</span> <span class="f-sep">+</span> <span class="f-o">Object</span>
+    </div>
+    <div class="ex-block">
+      <div class="ex-label">Ví dụ</div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">I</span> <span class="hl-v">love</span> <span class="hl-o">coffee</span>.</div>
+        <div class="ex-vi">Tôi yêu cà phê.</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">She</span> <span class="hl-v">reads</span> <span class="hl-o">books</span> <span class="hl-t">every day</span>.</div>
+        <div class="ex-vi">Cô ấy đọc sách mỗi ngày.</div>
+        <div class="ex-note">📍 "every day" là trạng ngữ thời gian (Time adverb) — không bắt buộc</div>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Mẫu 3 — S + V + O + O (Hai tân ngữ)</div>
+      <span class="f-s">Subject</span> <span class="f-sep">+</span> <span class="f-v">Verb</span> <span class="f-sep">+</span> <span class="f-o">Indirect Object</span> <span class="f-sep">+</span> <span class="f-c">Direct Object</span>
+    </div>
+    <div class="ex-block">
+      <div class="ex-label">Ví dụ</div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">He</span> <span class="hl-v">gave</span> <span class="hl-o">me</span> <span class="hl-mod">a gift</span>.</div>
+        <div class="ex-vi">Anh ấy tặng tôi một món quà.</div>
+        <div class="ex-note">me = Indirect Object (tân ngữ gián tiếp) · a gift = Direct Object (tân ngữ trực tiếp)</div>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Mẫu 4 — S + V + C (Bổ ngữ)</div>
+      <span class="f-s">Subject</span> <span class="f-sep">+</span> <span class="f-v">Linking Verb</span> <span class="f-sep">+</span> <span class="f-c">Complement</span>
+    </div>
+    <div class="ex-block">
+      <div class="ex-label">Ví dụ — Linking verbs: be, seem, feel, look, become, taste...</div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">She</span> <span class="hl-v">is</span> <span class="hl-mod">a teacher</span>.</div>
+        <div class="ex-vi">Cô ấy là giáo viên.</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">The soup</span> <span class="hl-v">tastes</span> <span class="hl-mod">delicious</span>.</div>
+        <div class="ex-vi">Canh này ngon.</div>
+      </div>
+    </div>
+
+    <h3>❓ Câu hỏi (Interrogative)</h3>
+    <div class="formula">
+      <div class="label">Yes/No Question</div>
+      <span class="f-v">Auxiliary Verb</span> <span class="f-sep">+</span> <span class="f-s">Subject</span> <span class="f-sep">+</span> <span class="f-v">Main Verb</span> <span class="f-sep">+</span> <span class="f-o">Object</span> <span class="f-sep">?</span>
+    </div>
+    <div class="compare">
+      <div class="cmp-box cmp-good">
+        <div class="cmp-label">✅ Đúng</div>
+        <div class="cmp-text"><strong>Do</strong> you like coffee?<br><strong>Did</strong> she call you?<br><strong>Can</strong> he swim?</div>
+      </div>
+      <div class="cmp-box cmp-bad">
+        <div class="cmp-label">❌ Sai</div>
+        <div class="cmp-text">You like coffee?<br>She called you?<br>He can swim?</div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-label">⚠️ Lưu ý</div>
+      Câu hỏi trong văn nói (informal) có thể bỏ trợ động từ nhưng trong văn viết và thi cử phải dùng đúng cấu trúc với auxiliary verb.
+    </div>
+  </section>
+
+  <!-- ══ TENSES ══ -->
+  <section class="section" id="sec-tenses">
+    <div class="section-tag">Chủ đề 03</div>
+    <h2>⏱️ Các Thì (Tenses) Trong Tiếng Anh</h2>
+    <p>Tiếng Anh có <strong>12 thì</strong> chính, được chia thành 3 nhóm: <span class="pill pill-red">Quá khứ</span> <span class="pill pill-accent">Hiện tại</span> <span class="pill pill-green">Tương lai</span>, mỗi nhóm có 4 dạng: Simple, Continuous, Perfect, Perfect Continuous.</p>
+
+    <!-- Timeline visual -->
+    <div class="timeline">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;padding:0 16px">
+        <span style="font-size:11px;color:var(--red);font-family:var(--font-mono)">QUÁ KHỨ</span>
+        <span style="font-size:11px;color:var(--accent-lt);font-family:var(--font-mono)">HIỆN TẠI</span>
+        <span style="font-size:11px;color:var(--green);font-family:var(--font-mono)">TƯƠNG LAI</span>
+      </div>
+      <div class="tl-line">
+        <div style="position:absolute;left:10%;top:-1px;height:6px;width:3px;background:var(--border2)"></div>
+        <div style="position:absolute;left:30%;top:-1px;height:6px;width:3px;background:var(--border2)"></div>
+        <div style="position:absolute;left:50%;top:-2px;width:8px;height:8px;border-radius:50%;background:var(--accent);top:-2px;box-shadow:0 0 12px rgba(124,106,248,.6)"></div>
+        <div style="position:absolute;right:-6px;top:-8px;color:var(--muted2);font-size:18px">→</div>
+      </div>
+    </div>
+
+    <!-- Accordion -->
+    <div class="tense-list">
+
+      <!-- Simple Present -->
+      <div class="tense-item open" id="t-spres">
+        <div class="tense-head" onclick="toggleTense(this)">
+          <div class="tense-head-left">
+            <div class="tense-ico" style="background:rgba(124,106,248,.15)">🔵</div>
+            <div><div class="tense-name">Present Simple — Hiện Tại Đơn</div><div class="tense-sub">Thói quen · Sự thật hiển nhiên</div></div>
+          </div>
+          <span class="tense-arrow">▶</span>
+        </div>
+        <div class="tense-body">
+          <div class="formula">
+            <div class="label">Công thức</div>
+            (+) <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-v">V(s/es)</span> <span class="f-sep">—</span>
+            (-) <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-neg">don't / doesn't</span> <span class="f-sep">+</span> <span class="f-v">V</span> <span class="f-sep">—</span>
+            (?) <span class="f-v">Do / Does</span> <span class="f-sep">+</span> <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-v">V</span> <span class="f-sep">?</span>
+          </div>
+          <div style="margin:10px 0 6px"><span class="pill pill-accent">every day</span><span class="pill pill-accent">always</span><span class="pill pill-accent">usually</span><span class="pill pill-accent">often</span><span class="pill pill-accent">sometimes</span><span class="pill pill-accent">never</span></div>
+          <div class="ex-block">
+            <div class="ex-label">Ví dụ minh họa</div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">She</span> <span class="hl-v">drinks</span> <span class="hl-o">coffee</span> <span class="hl-t">every morning</span>.</div>
+              <div class="ex-vi">Cô ấy uống cà phê mỗi sáng. → <strong>Thói quen</strong></div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">The sun</span> <span class="hl-v">rises</span> <span class="hl-t">in the east</span>.</div>
+              <div class="ex-vi">Mặt trời mọc ở phía đông. → <strong>Sự thật hiển nhiên</strong></div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">I</span> <span class="hl-neg">don't</span> <span class="hl-v">eat</span> <span class="hl-o">meat</span>.</div>
+              <div class="ex-vi">Tôi không ăn thịt. → <strong>Câu phủ định</strong></div>
+            </div>
+          </div>
+          <div class="callout warn">
+            <div class="callout-label">⚠️ He/She/It → thêm -s hoặc -es</div>
+            I/You/We/They work → <strong>He works</strong> · She goes · It runs. Với "have": <strong>he has</strong> (không phải "haves")
+          </div>
+        </div>
+      </div>
+
+      <!-- Present Continuous -->
+      <div class="tense-item" id="t-pcont">
+        <div class="tense-head" onclick="toggleTense(this)">
+          <div class="tense-head-left">
+            <div class="tense-ico" style="background:rgba(124,106,248,.15)">🔵</div>
+            <div><div class="tense-name">Present Continuous — Hiện Tại Tiếp Diễn</div><div class="tense-sub">Đang xảy ra · Tạm thời</div></div>
+          </div>
+          <span class="tense-arrow">▶</span>
+        </div>
+        <div class="tense-body">
+          <div class="formula">
+            <div class="label">Công thức</div>
+            (+) <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-v">am/is/are</span> <span class="f-sep">+</span> <span class="f-v">V-ing</span>
+          </div>
+          <div style="margin:10px 0 6px"><span class="pill pill-accent">now</span><span class="pill pill-accent">at the moment</span><span class="pill pill-accent">right now</span><span class="pill pill-accent">currently</span><span class="pill pill-amber">Look!</span><span class="pill pill-amber">Listen!</span></div>
+          <div class="ex-block">
+            <div class="ex-label">Ví dụ</div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">I</span> <span class="hl-v">am working</span> <span class="hl-t">right now</span>.</div>
+              <div class="ex-vi">Tôi đang làm việc ngay lúc này.</div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">She</span> <span class="hl-v">is studying</span> for her exam.</div>
+              <div class="ex-vi">Cô ấy đang ôn thi. → <strong>Tạm thời trong giai đoạn này</strong></div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">We</span> <span class="hl-v">are meeting</span> <span class="hl-t">tomorrow</span>.</div>
+              <div class="ex-vi">Chúng tôi sẽ gặp nhau vào ngày mai. → <strong>Kế hoạch đã lên trong tương lai gần</strong></div>
+            </div>
+          </div>
+          <div class="callout err">
+            <div class="callout-label">❌ Không dùng với stative verbs</div>
+            <strong>Stative verbs</strong> (động từ trạng thái) không dùng thì tiếp diễn: know, love, hate, want, need, have (sở hữu), believe, understand.
+            <br>❌ <em>I am knowing the answer.</em> → ✅ <em>I know the answer.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Present Perfect -->
+      <div class="tense-item" id="t-pperf">
+        <div class="tense-head" onclick="toggleTense(this)">
+          <div class="tense-head-left">
+            <div class="tense-ico" style="background:rgba(124,106,248,.15)">🔵</div>
+            <div><div class="tense-name">Present Perfect — Hiện Tại Hoàn Thành</div><div class="tense-sub">Kinh nghiệm · Vừa xảy ra · Ảnh hưởng đến hiện tại</div></div>
+          </div>
+          <span class="tense-arrow">▶</span>
+        </div>
+        <div class="tense-body">
+          <div class="formula">
+            <div class="label">Công thức</div>
+            (+) <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-v">have/has</span> <span class="f-sep">+</span> <span class="f-v">V3 (past participle)</span>
+          </div>
+          <div style="margin:10px 0 6px"><span class="pill pill-accent">already</span><span class="pill pill-accent">yet</span><span class="pill pill-accent">ever</span><span class="pill pill-accent">never</span><span class="pill pill-accent">just</span><span class="pill pill-accent">since / for</span></div>
+          <div class="ex-block">
+            <div class="ex-label">Ví dụ</div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">I</span> <span class="hl-v">have visited</span> <span class="hl-o">Japan</span>.</div>
+              <div class="ex-vi">Tôi đã từng đến Nhật Bản. → <strong>Kinh nghiệm</strong> (không rõ thời điểm)</div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">She</span> <span class="hl-v">has just finished</span> <span class="hl-o">her report</span>.</div>
+              <div class="ex-vi">Cô ấy vừa hoàn thành báo cáo. → <strong>Vừa mới xảy ra</strong></div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">I</span> <span class="hl-v">have lived</span> here <span class="hl-t">for 5 years</span>.</div>
+              <div class="ex-vi">Tôi đã sống ở đây được 5 năm (và vẫn đang sống). → <strong>Kéo dài đến hiện tại</strong></div>
+            </div>
+          </div>
+          <div class="compare">
+            <div class="cmp-box cmp-good">
+              <div class="cmp-label">✅ Present Perfect</div>
+              <div class="cmp-text">I <strong>have lost</strong> my keys. (vẫn chưa tìm được — ảnh hưởng đến bây giờ)</div>
+            </div>
+            <div class="cmp-box cmp-bad">
+              <div class="cmp-label">⚠️ Past Simple</div>
+              <div class="cmp-text">I <strong>lost</strong> my keys yesterday. (đã xong — có thời điểm cụ thể)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Simple -->
+      <div class="tense-item" id="t-psimple">
+        <div class="tense-head" onclick="toggleTense(this)">
+          <div class="tense-head-left">
+            <div class="tense-ico" style="background:rgba(240,107,107,.12)">🔴</div>
+            <div><div class="tense-name">Past Simple — Quá Khứ Đơn</div><div class="tense-sub">Hành động hoàn thành trong quá khứ</div></div>
+          </div>
+          <span class="tense-arrow">▶</span>
+        </div>
+        <div class="tense-body">
+          <div class="formula">
+            <div class="label">Công thức</div>
+            (+) <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-v">V2 (past form)</span> <span class="f-sep">—</span>
+            (-) <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-neg">didn't</span> <span class="f-sep">+</span> <span class="f-v">V1</span>
+          </div>
+          <div style="margin:10px 0 6px"><span class="pill pill-red">yesterday</span><span class="pill pill-red">last night/week/year</span><span class="pill pill-red">ago</span><span class="pill pill-red">in 2020</span></div>
+          <div class="ex-block">
+            <div class="ex-label">Ví dụ</div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">I</span> <span class="hl-v">watched</span> a movie <span class="hl-t">last night</span>.</div>
+              <div class="ex-vi">Tôi đã xem phim tối qua.</div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">She</span> <span class="hl-neg">didn't</span> <span class="hl-v">come</span> to the party.</div>
+              <div class="ex-vi">Cô ấy đã không đến bữa tiệc.</div>
+            </div>
+          </div>
+          <div class="callout info">
+            <div class="callout-label">📌 Regular vs Irregular Verbs</div>
+            <strong>Regular:</strong> thêm -ed → work → <em>worked</em>, call → <em>called</em><br>
+            <strong>Irregular:</strong> thay đổi hình dạng → go → <em>went</em>, buy → <em>bought</em>, see → <em>saw</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Future Simple -->
+      <div class="tense-item" id="t-fsimple">
+        <div class="tense-head" onclick="toggleTense(this)">
+          <div class="tense-head-left">
+            <div class="tense-ico" style="background:rgba(62,207,142,.1)">🟢</div>
+            <div><div class="tense-name">Future Simple — Tương Lai Đơn</div><div class="tense-sub">Quyết định tức thời · Dự đoán · Lời hứa</div></div>
+          </div>
+          <span class="tense-arrow">▶</span>
+        </div>
+        <div class="tense-body">
+          <div class="formula">
+            <div class="label">Công thức — 2 cách dùng phổ biến</div>
+            will: <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-v">will</span> <span class="f-sep">+</span> <span class="f-v">V1</span>
+            <br>going to: <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-v">am/is/are going to</span> <span class="f-sep">+</span> <span class="f-v">V1</span>
+          </div>
+          <div style="margin:10px 0 6px"><span class="pill pill-green">tomorrow</span><span class="pill pill-green">next week/month</span><span class="pill pill-green">in the future</span><span class="pill pill-green">soon</span></div>
+          <div class="ex-block">
+            <div class="ex-label">Phân biệt will vs going to</div>
+            <div class="ex-row">
+              <div class="ex-en">A: The phone is ringing. — B: I'<span class="hl-v">ll</span> <span class="hl-v">answer</span> it.</div>
+              <div class="ex-vi"><strong>will</strong> → Quyết định ngay lúc nói (spontaneous decision)</div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en"><span class="hl-s">I</span>'m <span class="hl-v">going to visit</span> my parents <span class="hl-t">next week</span>.</div>
+              <div class="ex-vi"><strong>going to</strong> → Kế hoạch đã chuẩn bị trước (prior intention)</div>
+            </div>
+            <div class="ex-row">
+              <div class="ex-en">Look at those clouds! It's <span class="hl-v">going to rain</span>.</div>
+              <div class="ex-vi"><strong>going to</strong> → Dự đoán có bằng chứng ngay trước mắt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end tense-list -->
+
+    <div class="callout">
+      <div class="callout-label">📌 Còn thêm 7 thì nữa</div>
+      Past Continuous, Past Perfect, Past Perfect Continuous, Future Continuous, Future Perfect, Future Perfect Continuous, Present Perfect Continuous. Mỗi thì dùng cho tình huống cụ thể — nắm 5 thì trên trước, sau đó mở rộng dần.
+    </div>
+  </section>
+
+  <!-- ══ MODAL VERBS ══ -->
+  <section class="section" id="sec-modal">
+    <div class="section-tag">Chủ đề 04</div>
+    <h2>🎯 Modal Verbs — Động Từ Khuyết Thiếu</h2>
+    <p>Modal verbs đứng trước động từ nguyên mẫu (infinitive) để bày tỏ <strong>khả năng, sự cho phép, nghĩa vụ hoặc khả năng có thể xảy ra</strong>.</p>
+
+    <div class="formula">
+      <div class="label">Công thức chung</div>
+      <span class="f-s">S</span> <span class="f-sep">+</span> <span class="f-mod">Modal</span> <span class="f-sep">+</span> <span class="f-v">V (bare infinitive)</span>
+      <br><small style="color:var(--muted)">Modal không chia theo ngôi: I can / She can (không phải "she cans")</small>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Modal</th><th>Nghĩa chính</th><th>Ví dụ</th><th>Dịch</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag tag-purple">can</span></td><td>Khả năng · Cho phép (informal)</td><td><span class="hl-s">I</span> <span class="hl-mod">can</span> <span class="hl-v">swim</span>.</td><td>Tôi biết bơi.</td></tr>
+          <tr><td><span class="tag tag-purple">could</span></td><td>Khả năng trong quá khứ · Yêu cầu lịch sự</td><td><span class="hl-mod">Could</span> you help me?</td><td>Bạn có thể giúp tôi không?</td></tr>
+          <tr><td><span class="tag tag-amber">must</span></td><td>Bắt buộc · Suy luận chắc chắn</td><td>You <span class="hl-mod">must</span> wear a seatbelt.</td><td>Bạn phải thắt dây an toàn.</td></tr>
+          <tr><td><span class="tag tag-amber">have to</span></td><td>Bắt buộc từ bên ngoài</td><td><span class="hl-s">I</span> <span class="hl-mod">have to</span> work tomorrow.</td><td>Tôi phải đi làm ngày mai.</td></tr>
+          <tr><td><span class="tag tag-green">should</span></td><td>Lời khuyên · Nên làm</td><td>You <span class="hl-mod">should</span> see a doctor.</td><td>Bạn nên đi khám bác sĩ.</td></tr>
+          <tr><td><span class="tag tag-green">may</span></td><td>Cho phép (formal) · Có thể xảy ra</td><td>It <span class="hl-mod">may</span> rain today.</td><td>Hôm nay có thể sẽ mưa.</td></tr>
+          <tr><td><span class="tag tag-blue">might</span></td><td>Khả năng thấp hơn "may"</td><td>She <span class="hl-mod">might</span> be late.</td><td>Cô ấy có lẽ bị trễ.</td></tr>
+          <tr><td><span class="tag tag-blue">would</span></td><td>Giả định · Yêu cầu lịch sự · Thói quen quá khứ</td><td><span class="hl-mod">Would</span> you like coffee?</td><td>Bạn có muốn uống cà phê không?</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🔍 Phân biệt must vs have to</h3>
+    <div class="compare">
+      <div class="cmp-box cmp-good">
+        <div class="cmp-label">🔒 must — quy tắc nội tâm</div>
+        <div class="cmp-text">I <strong>must</strong> study harder.<br>(Tôi tự thấy cần phải học chăm hơn — tự đặt ra cho bản thân)</div>
+      </div>
+      <div class="cmp-box" style="background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.2)">
+        <div class="cmp-label" style="color:var(--blue)">📋 have to — quy tắc bên ngoài</div>
+        <div class="cmp-text">I <strong>have to</strong> wear a uniform.<br>(Công ty / trường quy định — bắt buộc từ bên ngoài)</div>
+      </div>
+    </div>
+
+    <h3>🔍 Mức độ khả năng</h3>
+    <div class="ex-block">
+      <div class="ex-label">Từ chắc chắn nhất → ít chắc nhất</div>
+      <div class="ex-row"><div class="ex-en">She <span class="hl-mod">must</span> be tired. (90%+)</div><div class="ex-vi">Cô ấy chắc chắn là mệt.</div></div>
+      <div class="ex-row"><div class="ex-en">She <span class="hl-mod">should</span> be home by now. (~70%)</div><div class="ex-vi">Cô ấy có lẽ đã về nhà rồi.</div></div>
+      <div class="ex-row"><div class="ex-en">She <span class="hl-mod">may</span> be at work. (~50%)</div><div class="ex-vi">Cô ấy có thể đang ở chỗ làm.</div></div>
+      <div class="ex-row"><div class="ex-en">She <span class="hl-mod">might</span> be sick. (~30%)</div><div class="ex-vi">Cô ấy có lẽ bị ốm.</div></div>
+    </div>
+  </section>
+
+  <!-- ══ PASSIVE ══ -->
+  <section class="section" id="sec-passive">
+    <div class="section-tag">Chủ đề 05</div>
+    <h2>🔄 Câu Bị Động — Passive Voice</h2>
+    <p>Câu bị động dùng khi <strong>hành động quan trọng hơn chủ thể thực hiện</strong>, hoặc khi không biết/không cần biết ai thực hiện.</p>
+
+    <div class="formula">
+      <div class="label">Công thức tổng quát</div>
+      <span class="f-s">Object (→ trở thành Subject)</span> <span class="f-sep">+</span> <span class="f-v">be (chia theo thì)</span> <span class="f-sep">+</span> <span class="f-v">V3 (past participle)</span> <span class="f-sep">+</span> <span class="f-c">(by + agent)</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Thì</th><th>Câu chủ động</th><th>Câu bị động</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Present Simple</strong></td>
+            <td>They <span class="hl-v">clean</span> the office daily.</td>
+            <td>The office <span class="hl-v">is cleaned</span> daily.</td>
+          </tr>
+          <tr>
+            <td><strong>Past Simple</strong></td>
+            <td>Someone <span class="hl-v">stole</span> my bike.</td>
+            <td>My bike <span class="hl-v">was stolen</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Present Perfect</strong></td>
+            <td>They <span class="hl-v">have built</span> a new bridge.</td>
+            <td>A new bridge <span class="hl-v">has been built</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Future Simple</strong></td>
+            <td>They <span class="hl-v">will deliver</span> the package.</td>
+            <td>The package <span class="hl-v">will be delivered</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Modal</strong></td>
+            <td>You <span class="hl-v">must submit</span> the form.</td>
+            <td>The form <span class="hl-v">must be submitted</span>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-label">Ví dụ thực tế — khi nào dùng by</div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">The Mona Lisa</span> <span class="hl-v">was painted</span> <span class="hl-mod">by Leonardo da Vinci</span>.</div>
+        <div class="ex-vi">→ "by" khi biết rõ chủ thể và muốn đề cập.</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="hl-s">My car</span> <span class="hl-v">was stolen</span> last night.</div>
+        <div class="ex-vi">→ Bỏ "by" khi không biết ai thực hiện.</div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-label">⚠️ Chú ý — Stative verbs trong passive</div>
+      Một số động từ như <strong>resemble, have (sở hữu), lack, fit</strong> không dùng được ở dạng bị động vì chúng không biểu thị hành động thực sự.
+    </div>
+  </section>
+
+  <!-- ══ CONDITIONAL ══ -->
+  <section class="section" id="sec-conditional">
+    <div class="section-tag">Chủ đề 06</div>
+    <h2>❓ Câu Điều Kiện — Conditionals</h2>
+    <p>Câu điều kiện diễn tả mối quan hệ <strong>nhân quả</strong>: "Nếu ... thì ...". Có <strong>4 loại</strong> chính tùy theo tính thực tế.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Loại</th><th>Ý nghĩa</th><th>If clause</th><th>Main clause</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">Type 0</span></td>
+            <td>Sự thật hiển nhiên</td>
+            <td>If + <strong>V (Simple Pres.)</strong></td>
+            <td><strong>V (Simple Pres.)</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">Type 1</span></td>
+            <td>Có thể xảy ra (thực tế)</td>
+            <td>If + <strong>V (Simple Pres.)</strong></td>
+            <td><strong>will + V</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-amber">Type 2</span></td>
+            <td>Không thực ở hiện tại</td>
+            <td>If + <strong>V (Simple Past)</strong></td>
+            <td><strong>would + V</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-red">Type 3</span></td>
+            <td>Không thực trong quá khứ</td>
+            <td>If + <strong>had + V3</strong></td>
+            <td><strong>would have + V3</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-label">Ví dụ từng loại</div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="tag tag-green" style="font-size:11px">Type 0</span> If you <span class="hl-v">heat</span> water to 100°C, it <span class="hl-v">boils</span>.</div>
+        <div class="ex-vi">Nếu đun nước đến 100°C, nó sôi. → Quy luật tự nhiên, luôn đúng.</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="tag tag-blue" style="font-size:11px">Type 1</span> If it <span class="hl-v">rains</span> tomorrow, I <span class="hl-v">will stay</span> home.</div>
+        <div class="ex-vi">Nếu ngày mai trời mưa, tôi sẽ ở nhà. → Có khả năng thực sự xảy ra.</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="tag tag-amber" style="font-size:11px">Type 2</span> If I <span class="hl-v">were</span> rich, I <span class="hl-v">would travel</span> the world.</div>
+        <div class="ex-vi">Nếu tôi giàu (nhưng thực tế không giàu), tôi sẽ đi du lịch vòng quanh thế giới.</div>
+        <div class="ex-note">📌 Dùng "were" cho tất cả ngôi (kể cả I/he/she/it) trong Type 2 — đây là subjunctive mood</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en"><span class="tag tag-red" style="font-size:11px">Type 3</span> If she <span class="hl-v">had studied</span> harder, she <span class="hl-v">would have passed</span>.</div>
+        <div class="ex-vi">Nếu cô ấy học chăm hơn (nhưng đã không học), cô ấy đã đỗ. → Hối tiếc về quá khứ.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">💡 Unless = If...not</div>
+      <strong>Unless</strong> you study, you <strong>won't</strong> pass. = <strong>If</strong> you <strong>don't</strong> study, you won't pass.<br>
+      Không dùng "unless" khi đã có "not" trong mệnh đề.
+    </div>
+  </section>
+
+  <!-- ══ REPORTED SPEECH ══ -->
+  <section class="section" id="sec-reported">
+    <div class="section-tag">Chủ đề 07</div>
+    <h2>💬 Câu Tường Thuật — Reported Speech</h2>
+    <p>Câu tường thuật dùng để kể lại lời nói của người khác. Khi đổi sang reported speech, <strong>thì thay đổi lùi về quá khứ</strong> một bậc.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Direct Speech (trực tiếp)</th><th>→</th><th>Reported Speech (tường thuật)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Present Simple: <em>work</em></td><td>→</td><td>Past Simple: <em>worked</em></td></tr>
+          <tr><td>Present Continuous: <em>is working</em></td><td>→</td><td>Past Continuous: <em>was working</em></td></tr>
+          <tr><td>Present Perfect: <em>have worked</em></td><td>→</td><td>Past Perfect: <em>had worked</em></td></tr>
+          <tr><td>Past Simple: <em>worked</em></td><td>→</td><td>Past Perfect: <em>had worked</em></td></tr>
+          <tr><td>will</td><td>→</td><td>would</td></tr>
+          <tr><td>can</td><td>→</td><td>could</td></tr>
+          <tr><td>must / have to</td><td>→</td><td>had to</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-label">Ví dụ chuyển đổi</div>
+      <div class="ex-row">
+        <div class="ex-en">Direct: "I <span class="hl-v">am</span> tired," she said.</div>
+        <div class="ex-en" style="margin-top:4px">Reported: She said (that) she <span class="hl-v">was</span> tired.</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en">Direct: "I <span class="hl-v">will call</span> you tomorrow," he said.</div>
+        <div class="ex-en" style="margin-top:4px">Reported: He said (that) he <span class="hl-v">would call</span> me the next day.</div>
+        <div class="ex-note">📌 "tomorrow" → "the next day" · "yesterday" → "the day before" · "here" → "there"</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en">Direct: "Can you help me?" she asked.</div>
+        <div class="ex-en" style="margin-top:4px">Reported: She asked if I <span class="hl-v">could</span> help her.</div>
+        <div class="ex-note">📌 Câu hỏi Yes/No → dùng "if/whether" để dẫn dắt</div>
+      </div>
+    </div>
+
+    <div class="callout good">
+      <div class="callout-label">✅ Khi KHÔNG cần lùi thì</div>
+      Nếu reporting verb ở thì <strong>hiện tại</strong> (says, tells) hoặc sự thật vẫn còn đúng đến nay:<br>
+      She says (that) she <strong>is</strong> tired. (vẫn mệt ngay lúc này)
+    </div>
+  </section>
+
+  <!-- ══ RELATIVE CLAUSES ══ -->
+  <section class="section" id="sec-relative">
+    <div class="section-tag">Chủ đề 08</div>
+    <h2>🔗 Mệnh Đề Quan Hệ — Relative Clauses</h2>
+    <p>Mệnh đề quan hệ bổ nghĩa cho danh từ, trả lời câu hỏi "danh từ nào?" hoặc "như thế nào?". Được dẫn dắt bởi <strong>relative pronouns</strong>.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Relative Pronoun</th><th>Dùng cho</th><th>Vai trò</th><th>Ví dụ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag tag-purple">who</span></td><td>Người</td><td>Subject / Object</td><td>The man <strong>who</strong> called you is my boss.</td></tr>
+          <tr><td><span class="tag tag-purple">whom</span></td><td>Người</td><td>Object (formal)</td><td>The person <strong>whom</strong> I met was kind.</td></tr>
+          <tr><td><span class="tag tag-blue">which</span></td><td>Vật / Sự việc</td><td>Subject / Object</td><td>The book <strong>which</strong> I read was great.</td></tr>
+          <tr><td><span class="tag tag-amber">that</span></td><td>Người hoặc Vật</td><td>Subject / Object</td><td>The car <strong>that</strong> she drives is red.</td></tr>
+          <tr><td><span class="tag tag-green">whose</span></td><td>Người / Vật (sở hữu)</td><td>Possessive</td><td>The girl <strong>whose</strong> bag I found is here.</td></tr>
+          <tr><td><span class="tag tag-green">where</span></td><td>Nơi chốn</td><td>Adverbial</td><td>The city <strong>where</strong> I was born is Hanoi.</td></tr>
+          <tr><td><span class="tag tag-green">when</span></td><td>Thời gian</td><td>Adverbial</td><td>I remember the day <strong>when</strong> we met.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Defining vs Non-defining</h3>
+    <div class="compare">
+      <div class="cmp-box cmp-good">
+        <div class="cmp-label">✅ Defining (không có dấu phẩy)</div>
+        <div class="cmp-text">The student <strong>who sits next to me</strong> is smart.<br><em>(chỉ rõ học sinh nào — bắt buộc)</em></div>
+      </div>
+      <div class="cmp-box" style="background:rgba(124,106,248,.07);border:1px solid rgba(124,106,248,.25)">
+        <div class="cmp-label" style="color:var(--accent-lt)">📌 Non-defining (có dấu phẩy)</div>
+        <div class="cmp-text">My sister, <strong>who lives in Hanoi</strong>, is a doctor.<br><em>(thêm thông tin — bỏ đi vẫn hiểu câu)</em></div>
+      </div>
+    </div>
+
+    <div class="callout err">
+      <div class="callout-label">❌ Không dùng "that" trong non-defining</div>
+      ❌ My car, <em>that</em> is red, is expensive. <br>
+      ✅ My car, <em>which</em> is red, is expensive.
+    </div>
+  </section>
+
+  <!-- ══ ARTICLES ══ -->
+  <section class="section" id="sec-articles">
+    <div class="section-tag">Chủ đề 09</div>
+    <h2>📌 Mạo Từ — Articles (a / an / the)</h2>
+    <p>Mạo từ là một trong những phần khó nhất với người Việt vì tiếng Việt không có khái niệm này. Nắm <strong>3 quy tắc</strong> sau là đủ dùng.</p>
+
+    <div class="cards col3">
+      <div class="card">
+        <div class="card-ico">🅰️</div>
+        <div class="card-title">a</div>
+        <div class="card-desc">Trước danh từ số ít, đếm được, bắt đầu bằng <strong>phụ âm</strong>.<br>Lần đầu đề cập.</div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🅰️</div>
+        <div class="card-title">an</div>
+        <div class="card-desc">Trước danh từ số ít, đếm được, bắt đầu bằng <strong>nguyên âm (a, e, i, o, u)</strong> hoặc âm nguyên âm.</div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🏷️</div>
+        <div class="card-title">the</div>
+        <div class="card-desc">Khi cả người nói và nghe đều biết đang nói về cái gì. Lần thứ 2 trở đi.</div>
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <div class="ex-label">Ví dụ so sánh a/an vs the</div>
+      <div class="ex-row">
+        <div class="ex-en">I saw <span class="hl-mod">a</span> dog in the park. <span class="hl-t">The</span> dog was brown.</div>
+        <div class="ex-vi">Tôi thấy một con chó trong công viên. Con chó đó màu nâu. → Lần 1: "a", lần 2: "the"</div>
+      </div>
+      <div class="ex-row">
+        <div class="ex-en">She is <span class="hl-mod">a</span> doctor. (= một bác sĩ, nghề nghiệp nói chung)</div>
+        <div class="ex-vi">vs. She is <span class="hl-mod">the</span> doctor (who treated you). (bác sĩ cụ thể đó)</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Dùng "the"</th><th>Không dùng mạo từ (zero article)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Duy nhất: the sun, the moon, the Earth</td><td>Tên riêng: Vietnam, London, John</td></tr>
+          <tr><td>Nhạc cụ: play <strong>the</strong> piano</td><td>Môn học: study <strong>math</strong></td></tr>
+          <tr><td>Tên biển/sông/dãy núi: the Pacific, the Mekong</td><td>Bữa ăn: have <strong>breakfast</strong></td></tr>
+          <tr><td>Hình thức so sánh: the best, the tallest</td><td>Thể thao: play <strong>football</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══ QUIZ ══ -->
+  <section class="section" id="sec-quiz">
+    <div class="section-tag">Luyện tập</div>
+    <h2>🧠 Quiz Tổng Hợp</h2>
+    <p>Kiểm tra kiến thức của bạn với 10 câu hỏi được thiết kế từ tất cả các chủ đề đã học.</p>
+
+    <div class="quiz-wrap" id="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-title">🎯 Quiz ngữ pháp tiếng Anh</div>
+        <div class="quiz-score" id="quiz-score-display">Câu 1 / 10</div>
+      </div>
+      <div class="quiz-body" id="quiz-body">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+
+    <div style="margin-top:16px" id="quiz-result" style="display:none"></div>
+  </section>
+
+</main>
+
+<script>
+  /* ═══════════════════════ NAV ═══════════════════════ */
+  const sections = ['overview','parts','sentence','tenses','modal','passive','conditional','reported','relative','articles','quiz'];
+  let visited = new Set();
+
+  function nav(linkEl, id) {
+    document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+    if (linkEl) linkEl.classList.add('active');
+    const el = document.getElementById('sec-' + id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    visited.add(id);
+    updateProgress();
+    if (window.innerWidth <= 900) toggleMenu(false);
+  }
+
+  function updateProgress() {
+    const pct = Math.round((visited.size / sections.length) * 100);
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+  }
+
+  // Track scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id.replace('sec-', '');
+        visited.add(id);
+        updateProgress();
+        const link = document.querySelector(`[onclick*="${id}"]`);
+        document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  sections.forEach(id => {
+    const el = document.getElementById('sec-' + id);
+    if (el) observer.observe(el);
+  });
+
+  /* ═══════════════════════ MOBILE ═══════════════════════ */
+  function toggleMenu(forceClose) {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('overlay');
+    const open = forceClose === false ? false : !sb.classList.contains('open');
+    sb.classList.toggle('open', open);
+    ov.classList.toggle('open', open);
+  }
+
+  /* ═══════════════════════ TENSE ACCORDION ═══════════════════════ */
+  function toggleTense(headEl) {
+    const item = headEl.closest('.tense-item');
+    item.classList.toggle('open');
+  }
+
+  /* ═══════════════════════ QUIZ ═══════════════════════ */
+  const quizData = [
+    {
+      q: 'Chọn thì đúng: "She _____ to work every day by bus."',
+      opts: ['go', 'goes', 'is going', 'went'],
+      ans: 1,
+      exp: '✅ <strong>goes</strong> — Thói quen hàng ngày dùng Present Simple. He/She/It → thêm -s/-es.'
+    },
+    {
+      q: 'Câu nào đúng về Present Continuous?',
+      opts: ['I am knowing the answer.', 'She is having a new car.', 'They are playing football now.', 'He is wanting a coffee.'],
+      ans: 2,
+      exp: '✅ <strong>They are playing football now.</strong> — know, have (sở hữu), want là stative verbs không dùng thì tiếp diễn.'
+    },
+    {
+      q: 'Điền từ đúng: "If I _____ rich, I would travel the world."',
+      opts: ['am', 'was', 'were', 'will be'],
+      ans: 2,
+      exp: '✅ <strong>were</strong> — Câu điều kiện Type 2 (không thực ở hiện tại). Tất cả ngôi đều dùng "were" (subjunctive mood).'
+    },
+    {
+      q: '"I have lived here for 5 years" — Câu này thuộc thì gì?',
+      opts: ['Past Simple', 'Present Simple', 'Present Perfect', 'Past Perfect'],
+      ans: 2,
+      exp: '✅ <strong>Present Perfect</strong> — "have + V3" với "for" chỉ khoảng thời gian kéo dài đến hiện tại.'
+    },
+    {
+      q: 'Chọn modal verb đúng: "You _____ wear a seatbelt. It\'s the law."',
+      opts: ['should', 'might', 'must', 'could'],
+      ans: 2,
+      exp: '✅ <strong>must</strong> — Bắt buộc theo luật pháp/quy tắc. "should" chỉ là lời khuyên (nên), "might" là khả năng.'
+    },
+    {
+      q: 'Câu bị động của "They built this bridge in 1990" là?',
+      opts: ['This bridge built in 1990.', 'This bridge was built in 1990.', 'This bridge has been built in 1990.', 'This bridge is built in 1990.'],
+      ans: 1,
+      exp: '✅ <strong>was built</strong> — Past Simple passive: was/were + V3. Built là V3 của build.'
+    },
+    {
+      q: 'Điền từ đúng: "The man _____ called you is my father."',
+      opts: ['which', 'whose', 'whom', 'who'],
+      ans: 3,
+      exp: '✅ <strong>who</strong> — Mệnh đề quan hệ chủ ngữ (subject relative clause) chỉ người → dùng "who".'
+    },
+    {
+      q: '"Will" khác "going to" ở điểm nào trong ví dụ sau?\n"The phone rings → I\'ll answer it."',
+      opts: ['Không có sự khác biệt', 'will = quyết định ngay lúc nói (spontaneous)', 'will = kế hoạch đã chuẩn bị trước', 'will = dự đoán có bằng chứng'],
+      ans: 1,
+      exp: '✅ <strong>will = quyết định ngay lúc nói</strong> — Spontaneous decision. "going to" dùng cho kế hoạch đã chuẩn bị trước hoặc dự đoán có bằng chứng.'
+    },
+    {
+      q: 'Chuyển sang Reported Speech: He said, "I am working now."',
+      opts: ['"He said he is working now."', '"He said he was working then."', '"He said he worked now."', '"He said he has been working."'],
+      ans: 1,
+      exp: '✅ <strong>was working then</strong> — Present Continuous → Past Continuous. "now" → "then".'
+    },
+    {
+      q: 'Chọn mạo từ đúng: "I play _____ guitar every evening."',
+      opts: ['a', 'an', 'the', 'Không cần mạo từ'],
+      ans: 2,
+      exp: '✅ <strong>the</strong> — Nhạc cụ luôn dùng "the": play the guitar, play the piano, play the violin.'
+    },
+  ];
+
+  let currentQ = 0, score = 0, answered = false;
+
+  function renderQuiz() {
+    const q = quizData[currentQ];
+    document.getElementById('quiz-score-display').textContent = `Câu ${currentQ + 1} / ${quizData.length}  •  Điểm: ${score}`;
+    document.getElementById('quiz-body').innerHTML = `
+      <div class="quiz-q">${q.q.replace(/\n/g,'<br>')}</div>
+      <div class="quiz-options">
+        ${q.opts.map((opt, i) => `
+          <div class="quiz-opt" onclick="selectOpt(this, ${i})">
+            <div class="quiz-opt-key">${String.fromCharCode(65+i)}</div>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-fb"></div>
+      <button class="quiz-next" id="quiz-next-btn" onclick="nextQuestion()">Câu tiếp theo →</button>
+    `;
+    answered = false;
+  }
+
+  function selectOpt(el, idx) {
+    if (answered) return;
+    answered = true;
+    const q = quizData[currentQ];
+    const opts = document.querySelectorAll('.quiz-opt');
+    opts.forEach(o => o.classList.add('disabled'));
+    const fb = document.getElementById('quiz-fb');
+    if (idx === q.ans) {
+      el.classList.add('correct');
+      score++;
+      fb.className = 'quiz-feedback show correct';
+      fb.innerHTML = '🎉 ' + q.exp;
+    } else {
+      el.classList.add('wrong');
+      opts[q.ans].classList.add('correct');
+      fb.className = 'quiz-feedback show wrong';
+      fb.innerHTML = '❌ Chưa đúng. ' + q.exp;
+    }
+    document.getElementById('quiz-score-display').textContent = `Câu ${currentQ + 1} / ${quizData.length}  •  Điểm: ${score}`;
+    const btn = document.getElementById('quiz-next-btn');
+    btn.classList.add('show');
+    btn.textContent = currentQ + 1 < quizData.length ? 'Câu tiếp theo →' : '🏆 Xem kết quả';
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    if (currentQ < quizData.length) {
+      renderQuiz();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    const pct = Math.round(score / quizData.length * 100);
+    let grade, color;
+    if (pct >= 90) { grade = '🏆 Xuất sắc!'; color = 'var(--green)'; }
+    else if (pct >= 70) { grade = '✅ Tốt!'; color = 'var(--accent-lt)'; }
+    else if (pct >= 50) { grade = '📚 Cần ôn thêm'; color = 'var(--amber)'; }
+    else { grade = '💪 Hãy ôn lại từ đầu'; color = 'var(--red)'; }
+
+    document.getElementById('quiz-container').innerHTML = `
+      <div class="quiz-header">
+        <div class="quiz-title">🎯 Kết quả</div>
+      </div>
+      <div class="quiz-body" style="text-align:center;padding:36px 24px">
+        <div style="font-size:64px;margin-bottom:16px">🎓</div>
+        <div style="font-family:var(--font-head);font-size:40px;font-weight:800;color:${color};margin-bottom:8px">${score} / ${quizData.length}</div>
+        <div style="font-size:22px;font-weight:700;color:${color};margin-bottom:20px">${grade}</div>
+        <div style="font-size:14px;color:var(--muted2);max-width:360px;margin:0 auto 28px">
+          ${pct < 70 ? 'Hãy quay lại đọc các chủ đề bạn chưa nắm chắc, rồi thử lại nhé!' : 'Bạn đã nắm tốt ngữ pháp tiếng Anh cơ bản và trung cấp!'}
+        </div>
+        <button onclick="restartQuiz()" style="padding:12px 28px;background:linear-gradient(135deg,var(--accent),#a55af4);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-body)">🔄 Làm lại Quiz</button>
+      </div>
+    `;
+  }
+
+  function restartQuiz() {
+    currentQ = 0; score = 0; answered = false;
+    document.getElementById('quiz-container').innerHTML = `
+      <div class="quiz-header">
+        <div class="quiz-title">🎯 Quiz ngữ pháp tiếng Anh</div>
+        <div class="quiz-score" id="quiz-score-display">Câu 1 / 10</div>
+      </div>
+      <div class="quiz-body" id="quiz-body"></div>
+    `;
+    renderQuiz();
+  }
+
+  // Init
+  renderQuiz();
+</script>
+</body>
+</html>

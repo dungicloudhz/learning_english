@@ -1,0 +1,544 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --gap: 16px;
+  --border-radius-lg: 16px;
+  --border-radius-md: 12px;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-border-tertiary: #e2e8f0;
+  --color-border-secondary: #cbd5e1;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --blue-500: #3b82f6; --green-500: #10b981; --orange-500: #f59e0b; --rose-500: #f43f5e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-primary: #0f172a; --color-background-secondary: #1e293b;
+    --color-border-tertiary: #334155; --color-border-secondary: #475569;
+    --color-text-primary: #f8fafc; --color-text-secondary: #cbd5e1;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); background: var(--color-background-primary); color: var(--color-text-primary); }
+.wrap { padding: 2rem; max-width: 900px; margin: 0 auto; }
+
+.skill-toggle { 
+  display: flex; background: var(--color-background-secondary); border-radius: 99px; 
+  padding: 4px; width: fit-content; margin-bottom: 2rem;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.05);
+}
+.sk-btn {
+  padding: 8px 24px; font-size: 14px; font-weight: 500; cursor: pointer; border: none;
+  background: transparent; color: var(--color-text-secondary); border-radius: 99px;
+  transition: all 0.3s ease; font-family: var(--font-sans);
+}
+.sk-btn.active {
+  background: var(--color-background-primary); color: var(--color-text-primary);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.view { display: none; animation: fadeIn 0.4s ease; }
+.view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab {
+  padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--color-border-tertiary); background: var(--color-background-primary);
+  color: var(--color-text-secondary); transition: all 0.2s ease; box-shadow: var(--shadow-sm);
+}
+.tab:hover { border-color: var(--color-border-secondary); background: var(--color-background-secondary); }
+.tab.active { background: var(--blue-500); color: #fff; border-color: var(--blue-500); box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3); }
+
+.panel { display: none; animation: fadeIn 0.4s ease; }
+.panel.active { display: block; }
+
+.level-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+.badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.05em; }
+.lvl-title { font-size: 18px; font-weight: 600; color: var(--color-text-primary); }
+.lvl-time { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-left: auto; background: var(--color-background-secondary); padding: 4px 12px; border-radius: 99px; }
+
+.method-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 1.5rem; }
+@media(min-width: 640px){ .method-grid { grid-template-columns: 1fr 1fr; } }
+
+.method-card {
+  border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg);
+  padding: 1.25rem; background: var(--color-background-primary); cursor: pointer; 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; height: 100%;
+}
+.method-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--blue-500); }
+.mc-name { font-size: 15px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
+.mc-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; flex-grow: 1; }
+.mc-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 99px; margin-top: 12px; align-self: flex-start; }
+
+.daily-box {
+  border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg);
+  padding: 1.25rem; background: var(--color-background-secondary); margin-bottom: 1.5rem;
+}
+.daily-label { font-size: 12px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+.schedule-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.slot {
+  display: flex; align-items: center; gap: 8px; background: var(--color-background-primary);
+  border: 1px solid var(--color-border-tertiary); border-radius: 8px; padding: 6px 12px;
+  font-size: 13px; font-weight: 500; color: var(--color-text-primary); box-shadow: var(--shadow-sm);
+}
+.slot-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 2px var(--color-background-primary); }
+
+.tip { 
+  border: 1px solid var(--color-border-secondary); border-left: 4px solid var(--orange-500);
+  padding: 1rem 1.25rem; font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; 
+  border-radius: var(--border-radius-md); background: var(--color-background-primary); box-shadow: var(--shadow-sm);
+}
+.tip strong { color: var(--color-text-primary); font-weight: 600; }
+
+.ba { background: #dbeafe; color: #1e3a8a; }
+.bb { background: #d1fae5; color: #064e3b; }
+.bc { background: #fef3c7; color: #78350f; }
+.bd { background: #ffe4e6; color: #881337; }
+.da1 { background: var(--blue-500); } .da2 { background: var(--green-500); }
+.da3 { background: var(--orange-500); } .da4 { background: var(--rose-500); }
+
+@media (prefers-color-scheme: dark) {
+  .ba { background: rgba(59,130,246,0.2); color: #bfdbfe; }
+  .bb { background: rgba(16,185,129,0.2); color: #a7f3d0; }
+  .bc { background: rgba(245,158,11,0.2); color: #fde68a; }
+  .bd { background: rgba(225,29,72,0.2); color: #fecdd3; }
+}
+
+.prog-row { display: flex; gap: 6px; margin-bottom: 1.5rem; }
+.ps { height: 6px; border-radius: 3px; flex: 1; background: var(--color-border-tertiary); overflow: hidden; }
+.ps.done.c1 { background: var(--blue-500); box-shadow: 0 0 10px rgba(59,130,246,0.5); }
+.ps.done.c2 { background: var(--green-500); box-shadow: 0 0 10px rgba(16,185,129,0.5); }
+.ps.done.c3 { background: var(--orange-500); box-shadow: 0 0 10px rgba(245,158,11,0.5); }
+.ps.done.c4 { background: var(--rose-500); box-shadow: 0 0 10px rgba(225,29,72,0.5); }
+.top-nav {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  margin: 1.5rem auto 0; max-width: 900px; padding: 0 1rem;
+}
+.nav-link {
+  text-decoration: none; font-size: 14px; font-weight: 600;
+  color: var(--color-text-secondary); padding: 8px 18px; 
+  border-radius: 99px; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-tertiary);
+  box-shadow: var(--shadow-sm);
+}
+.nav-link:hover {
+  color: var(--blue-500); border-color: var(--blue-500);
+  background: var(--color-background-secondary);
+  transform: translateY(-2px); box-shadow: var(--shadow-md);
+}
+.nav-link.active {
+  background: var(--blue-500); color: #fff; border-color: var(--blue-500);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3); pointer-events: none;
+}
+</style>
+
+<nav class="top-nav">
+  <a href="english_learning_roadmap.html" class="nav-link">🗺️ Lộ trình chung</a>
+  <a href="english_grammar_roadmap.html" class="nav-link">📝 Ngữ pháp</a>
+  <a href="listening_speaking_roadmap.html" class="nav-link active">🎤 Nghe &amp; Nói</a>
+  <a href="english-vocab-guide.html" class="nav-link">📚 Từ vựng</a>
+  <a href="english-level2-guide.html" class="nav-link">🗣️ Level 2</a>
+  <a href="english-week1.html" class="nav-link">📅 Tuần 1</a>
+  <a href="1500-english.html" class="nav-link">🎯 1500 từ</a>
+</nav>
+
+<div class="wrap">
+
+<!-- Skill toggle -->
+<div class="skill-toggle">
+  <button class="sk-btn active" onclick="showSkill('nghe')">Luyện nghe</button>
+  <button class="sk-btn" onclick="showSkill('noi')">Luyện nói</button>
+</div>
+
+<!-- ==================== LISTENING ==================== -->
+<div class="view active" id="v-nghe">
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('nghe',0)">① Sơ cấp</div>
+    <div class="tab" onclick="switchTab('nghe',1)">② Trung cấp</div>
+    <div class="tab" onclick="switchTab('nghe',2)">③ Nâng cao</div>
+    <div class="tab" onclick="switchTab('nghe',3)">④ Thành thạo</div>
+  </div>
+
+  <!-- Nghe - L1 -->
+  <div class="panel active" id="nghe-p0">
+    <div class="prog-row">
+      <div class="ps done c1"></div><div class="ps"></div><div class="ps"></div><div class="ps"></div>
+    </div>
+    <div class="level-header">
+      <span class="badge ba">A1–A2</span>
+      <span class="lvl-title">Làm quen với âm thanh tiếng Anh</span>
+      <span class="lvl-time">1–3 tháng</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" onclick="sendPrompt('Cách luyện nghe tiếng Anh cho người mới bắt đầu với BBC Learning English')">
+        <div class="mc-name">BBC Learning English</div>
+        <div class="mc-desc">6 Minute English, The English We Speak — tốc độ chậm, phát âm chuẩn, chủ đề đời thường</div>
+        <span class="mc-tag ba">Nghe có phụ đề</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('TED-Ed có phù hợp để luyện nghe tiếng Anh cho người mới không?')">
+        <div class="mc-name">TED-Ed</div>
+        <div class="mc-desc">Video ngắn 5–10 phút, có phụ đề tiếng Anh đầy đủ, chủ đề thú vị đa dạng</div>
+        <span class="mc-tag ba">Video phụ đề</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Kỹ thuật luyện nghe Shadowing là gì và cách thực hành đúng cho người mới')">
+        <div class="mc-name">Shadowing cơ bản</div>
+        <div class="mc-desc">Nghe từng câu → dừng → đọc lại thành tiếng. Luyện não quen với nhịp điệu tiếng Anh</div>
+        <span class="mc-tag ba">Kỹ thuật quan trọng</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Gợi ý kênh YouTube tiếng Anh chậm và rõ ràng cho người mới học nghe')">
+        <div class="mc-name">YouTube chậm &amp; rõ</div>
+        <div class="mc-desc">English with Lucy, Learn English with TV Series — tốc độ chậm, giọng rõ ràng</div>
+        <span class="mc-tag ba">Miễn phí</span>
+      </div>
+    </div>
+    <div class="daily-box">
+      <div class="daily-label">Lịch luyện nghe hằng ngày — 30 phút</div>
+      <div class="schedule-row">
+        <div class="slot"><span class="slot-dot da1"></span>10' Nghe có phụ đề tiếng Anh</div>
+        <div class="slot"><span class="slot-dot da1"></span>10' Shadowing câu ngắn</div>
+        <div class="slot"><span class="slot-dot da1"></span>10' Nghe lại không phụ đề</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Mẹo A1–A2:</strong> Bật phụ đề tiếng Anh (không dùng phụ đề tiếng Việt). Mục tiêu: nhận ra từ quen thuộc, không cần hiểu 100%.</div>
+  </div>
+
+  <!-- Nghe - L2 -->
+  <div class="panel" id="nghe-p1">
+    <div class="prog-row">
+      <div class="ps done c2"></div><div class="ps done c2"></div><div class="ps"></div><div class="ps"></div>
+    </div>
+    <div class="level-header">
+      <span class="badge bb">A2–B1</span>
+      <span class="lvl-title">Hiểu nội dung chính</span>
+      <span class="lvl-time">3–8 tháng</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" onclick="sendPrompt('Dictation luyện nghe tiếng Anh là gì và cách thực hành hiệu quả')">
+        <div class="mc-name">Dictation (chính tả)</div>
+        <div class="mc-desc">Nghe → ghi lại nguyên văn → đối chiếu. Rèn tai cực kỳ hiệu quả, phát hiện lỗ hổng ngay</div>
+        <span class="mc-tag bb">Rất hiệu quả</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Podcast tiếng Anh tốc độ trung bình phù hợp cho trình độ B1')">
+        <div class="mc-name">Podcast B1</div>
+        <div class="mc-desc">ESLPod, Culips — tốc độ bình thường, giải thích ngữ nghĩa, chủ đề cuộc sống thực</div>
+        <span class="mc-tag bb">Podcast</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách dùng Netflix để luyện nghe tiếng Anh hiệu quả nhất')">
+        <div class="mc-name">Phim &amp; Series</div>
+        <div class="mc-desc">Netflix + Language Reactor extension — bật phụ đề 2 ngôn ngữ, tra nghĩa từng câu</div>
+        <span class="mc-tag bb">Thú vị</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Extensive listening là gì và cách luyện nghe nhiều tiếng Anh mỗi ngày')">
+        <div class="mc-name">Extensive listening</div>
+        <div class="mc-desc">Nghe nhiều nội dung dễ hơn trình độ một chút — tăng khả năng nghe tự động</div>
+        <span class="mc-tag bb">Nghe nhiều</span>
+      </div>
+    </div>
+    <div class="daily-box">
+      <div class="daily-label">Lịch luyện nghe hằng ngày — 45 phút</div>
+      <div class="schedule-row">
+        <div class="slot"><span class="slot-dot da2"></span>15' Dictation đoạn ngắn</div>
+        <div class="slot"><span class="slot-dot da2"></span>15' Podcast / phim phụ đề Anh</div>
+        <div class="slot"><span class="slot-dot da2"></span>15' Nghe nền khi làm việc khác</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Mẹo A2–B1:</strong> Khi xem phim, tắt phụ đề xem được bao nhiêu, rồi bật lại kiểm tra. Mỗi ngày làm được 1 đoạn là đủ.</div>
+  </div>
+
+  <!-- Nghe - L3 -->
+  <div class="panel" id="nghe-p2">
+    <div class="prog-row">
+      <div class="ps done c3"></div><div class="ps done c3"></div><div class="ps done c3"></div><div class="ps"></div>
+    </div>
+    <div class="level-header">
+      <span class="badge bc">B1–B2</span>
+      <span class="lvl-title">Nghe không cần phụ đề</span>
+      <span class="lvl-time">8–14 tháng</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" onclick="sendPrompt('Podcast tiếng Anh nâng cao không có transcript dành cho B2')">
+        <div class="mc-name">Podcast tốc độ thực</div>
+        <div class="mc-desc">NPR, The Daily (NYT), Freakonomics — tốc độ người bản ngữ, không có hỗ trợ học</div>
+        <span class="mc-tag bc">Bản ngữ</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách phân biệt các giọng tiếng Anh: Mỹ, Anh, Úc, Ấn Độ khi luyện nghe')">
+        <div class="mc-name">Làm quen nhiều giọng</div>
+        <div class="mc-desc">Luyện nghe giọng Mỹ, Anh, Úc, Ấn — thực tế gặp đủ loại giọng trong công việc</div>
+        <span class="mc-tag bc">Đa giọng</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Note-taking khi nghe tiếng Anh — kỹ thuật ghi chép để cải thiện comprehension')">
+        <div class="mc-name">Note-taking</div>
+        <div class="mc-desc">Nghe podcast / talk → ghi ý chính → tóm tắt lại. Rèn comprehension chủ động</div>
+        <span class="mc-tag bc">Chủ động</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách luyện nghe trong môi trường ồn ào và nhận ra connected speech tiếng Anh')">
+        <div class="mc-name">Connected speech</div>
+        <div class="mc-desc">Linking, reduction, elision — tại sao người bản ngữ nói nghe "nuốt chữ"</div>
+        <span class="mc-tag bc">Kỹ thuật</span>
+      </div>
+    </div>
+    <div class="daily-box">
+      <div class="daily-label">Lịch luyện nghe hằng ngày — 60 phút</div>
+      <div class="schedule-row">
+        <div class="slot"><span class="slot-dot da3"></span>30' Podcast không phụ đề</div>
+        <div class="slot"><span class="slot-dot da3"></span>20' Phim không phụ đề 1 đoạn</div>
+        <div class="slot"><span class="slot-dot da3"></span>10' Ghi chú &amp; kiểm tra</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Mẹo B1–B2:</strong> Không hiểu một từ thì đoán từ ngữ cảnh, đừng dừng lại. Nghe lại lần 2 mới tra từ. Thói quen này giúp não xử lý nhanh hơn.</div>
+  </div>
+
+  <!-- Nghe - L4 -->
+  <div class="panel" id="nghe-p3">
+    <div class="prog-row">
+      <div class="ps done c4"></div><div class="ps done c4"></div><div class="ps done c4"></div><div class="ps done c4"></div>
+    </div>
+    <div class="level-header">
+      <span class="badge bd">B2–C1</span>
+      <span class="lvl-title">Nghe như người bản ngữ</span>
+      <span class="lvl-time">14–24 tháng</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" onclick="sendPrompt('Gợi ý kênh YouTube nói chuyện tự nhiên tốc độ nhanh cho C1 như Joe Rogan, Lex Fridman')">
+        <div class="mc-name">Talk show &amp; Interview</div>
+        <div class="mc-desc">Lex Fridman, Joe Rogan, Conan — nói chuyện tự nhiên, không chuẩn bị, đầy slang và humor</div>
+        <span class="mc-tag bd">Rất nhanh</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Audiobook tiếng Anh phù hợp để luyện nghe C1 — gợi ý sách và cách học')">
+        <div class="mc-name">Audiobook</div>
+        <div class="mc-desc">Nghe sách văn học, non-fiction — phát triển từ vựng học thuật và ngữ điệu phong phú</div>
+        <span class="mc-tag bd">Chuyên sâu</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách luyện nghe meeting và cuộc họp bằng tiếng Anh — phân biệt giọng và ý kiến khác nhau')">
+        <div class="mc-name">Nghe cuộc họp thực</div>
+        <div class="mc-desc">Meeting recording, YouTube panel discussion — nhiều người, giọng khác nhau, nói đồng thời</div>
+        <span class="mc-tag bd">Công việc</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách nghe và hiểu humor, sarcasm, indirect speech trong tiếng Anh bản ngữ')">
+        <div class="mc-name">Humor &amp; Sarcasm</div>
+        <div class="mc-desc">Sitcom (Friends, The Office) không phụ đề — hiểu ngụ ý, châm biếm, đùa giỡn tự nhiên</div>
+        <span class="mc-tag bd">Nâng cao</span>
+      </div>
+    </div>
+    <div class="daily-box">
+      <div class="daily-label">Lịch luyện nghe hằng ngày — immersion</div>
+      <div class="schedule-row">
+        <div class="slot"><span class="slot-dot da4"></span>Nghe nền cả ngày (podcast, radio)</div>
+        <div class="slot"><span class="slot-dot da4"></span>30' chủ động phân tích 1 đoạn</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Mẹo B2–C1:</strong> Ở cấp độ này, tiêu thụ nội dung tiếng Anh như giải trí thực sự — không phải "học". Khi bạn xem phim để thư giãn chứ không phải để học, đó là dấu hiệu bạn đã thành thạo.</div>
+  </div>
+</div>
+
+<!-- ==================== SPEAKING ==================== -->
+<div class="view" id="v-noi">
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('noi',0)">① Sơ cấp</div>
+    <div class="tab" onclick="switchTab('noi',1)">② Trung cấp</div>
+    <div class="tab" onclick="switchTab('noi',2)">③ Nâng cao</div>
+    <div class="tab" onclick="switchTab('noi',3)">④ Thành thạo</div>
+  </div>
+
+  <!-- Nói - L1 -->
+  <div class="panel active" id="noi-p0">
+    <div class="prog-row">
+      <div class="ps done c1"></div><div class="ps"></div><div class="ps"></div><div class="ps"></div>
+    </div>
+    <div class="level-header">
+      <span class="badge ba">A1–A2</span>
+      <span class="lvl-title">Mở miệng nói tiếng Anh</span>
+      <span class="lvl-time">1–3 tháng</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" onclick="sendPrompt('Ứng dụng ELSA Speak luyện phát âm tiếng Anh có thực sự hiệu quả không?')">
+        <div class="mc-name">ELSA Speak</div>
+        <div class="mc-desc">AI chấm điểm phát âm từng âm — sửa lỗi ngay lập tức, không ngại xấu hổ</div>
+        <span class="mc-tag ba">Phát âm</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Kỹ thuật Shadowing luyện nói tiếng Anh — cách thực hành đúng từng bước')">
+        <div class="mc-name">Shadowing</div>
+        <div class="mc-desc">Nghe câu → đọc theo ngay lập tức, bắt chước giọng điệu, nhịp điệu, âm nối</div>
+        <span class="mc-tag ba">Kỹ thuật #1</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách tự nói chuyện một mình bằng tiếng Anh để luyện nói — self-talk technique')">
+        <div class="mc-name">Tự nói một mình</div>
+        <div class="mc-desc">Mô tả những gì bạn đang làm bằng tiếng Anh — đơn giản, không cần đối tác</div>
+        <span class="mc-tag ba">Dễ bắt đầu</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách luyện nói tiếng Anh với AI như ChatGPT hoặc Claude hiệu quả nhất')">
+        <div class="mc-name">Nói chuyện với AI</div>
+        <div class="mc-desc">Chat bằng tiếng Anh với Claude/ChatGPT — không xấu hổ, có thể hỏi sửa lỗi ngay</div>
+        <span class="mc-tag ba">Không ngại sai</span>
+      </div>
+    </div>
+    <div class="daily-box">
+      <div class="daily-label">Lịch luyện nói hằng ngày — 20 phút</div>
+      <div class="schedule-row">
+        <div class="slot"><span class="slot-dot da1"></span>5' Shadowing 3–5 câu</div>
+        <div class="slot"><span class="slot-dot da1"></span>10' Tự mô tả ngày hôm nay</div>
+        <div class="slot"><span class="slot-dot da1"></span>5' Ghi âm và nghe lại</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Mẹo A1–A2:</strong> <strong>Ghi âm lại giọng mình</strong> và nghe lại — đây là cách nhanh nhất để nhận ra lỗi phát âm. Khó chịu lúc đầu nhưng cực kỳ hiệu quả.</div>
+  </div>
+
+  <!-- Nói - L2 -->
+  <div class="panel" id="noi-p1">
+    <div class="prog-row">
+      <div class="ps done c2"></div><div class="ps done c2"></div><div class="ps"></div><div class="ps"></div>
+    </div>
+    <div class="level-header">
+      <span class="badge bb">A2–B1</span>
+      <span class="lvl-title">Nói chuyện được với người khác</span>
+      <span class="lvl-time">3–8 tháng</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" onclick="sendPrompt('HelloTalk và Tandem để tìm language exchange partner luyện nói tiếng Anh như thế nào?')">
+        <div class="mc-name">Language Exchange</div>
+        <div class="mc-desc">HelloTalk, Tandem — nói chuyện với người bản ngữ, họ học tiếng Việt, bạn luyện tiếng Anh</div>
+        <span class="mc-tag bb">Nói thực</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Italki và Preply có đáng để thuê gia sư luyện nói tiếng Anh không?')">
+        <div class="mc-name">Gia sư online</div>
+        <div class="mc-desc">iTalki, Preply — 1:1 với gia sư người bản ngữ, phản hồi cá nhân hóa, sửa lỗi trực tiếp</div>
+        <span class="mc-tag bb">Hiệu quả nhất</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Fluency Circle và English speaking club online — cách tham gia và luyện nói nhóm')">
+        <div class="mc-name">Speaking club</div>
+        <div class="mc-desc">Nhóm luyện nói online miễn phí — áp lực thấp hơn 1:1, học thêm từ lỗi của người khác</div>
+        <span class="mc-tag bb">Miễn phí</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Phương pháp luyện nói tiếng Anh qua kể chuyện — storytelling practice')">
+        <div class="mc-name">Kể chuyện (storytelling)</div>
+        <div class="mc-desc">Kể lại phim đã xem, chuyện hôm nay — luyện fluency tự nhiên, dùng nhiều thì khác nhau</div>
+        <span class="mc-tag bb">Fluency</span>
+      </div>
+    </div>
+    <div class="daily-box">
+      <div class="daily-label">Lịch luyện nói hằng ngày — 30 phút</div>
+      <div class="schedule-row">
+        <div class="slot"><span class="slot-dot da2"></span>15' Nói với partner / gia sư</div>
+        <div class="slot"><span class="slot-dot da2"></span>10' Kể lại nội dung đã nghe hôm nay</div>
+        <div class="slot"><span class="slot-dot da2"></span>5' Shadowing nâng cao</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Mẹo A2–B1:</strong> Khi bí từ, đừng im lặng — dùng cách diễn đạt khác: <em>"the thing you use to..."</em>, <em>"it's like..."</em>. Đây là kỹ năng người nói tốt đều có.</div>
+  </div>
+
+  <!-- Nói - L3 -->
+  <div class="panel" id="noi-p2">
+    <div class="prog-row">
+      <div class="ps done c3"></div><div class="ps done c3"></div><div class="ps done c3"></div><div class="ps"></div>
+    </div>
+    <div class="level-header">
+      <span class="badge bc">B1–B2</span>
+      <span class="lvl-title">Nói tự nhiên &amp; tự tin</span>
+      <span class="lvl-time">8–14 tháng</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" onclick="sendPrompt('Cách luyện nói tiếng Anh về quan điểm cá nhân và tranh luận — debate practice')">
+        <div class="mc-name">Debate &amp; Discussion</div>
+        <div class="mc-desc">Tranh luận về chủ đề thời sự, công nghệ — buộc phải dùng từ vựng nâng cao và cấu trúc phức tạp</div>
+        <span class="mc-tag bc">Tư duy</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách luyện thuyết trình bằng tiếng Anh — presentation skills cho công việc')">
+        <div class="mc-name">Thuyết trình</div>
+        <div class="mc-desc">Luyện trình bày 2–5 phút về 1 chủ đề — cấu trúc ý, ngữ điệu, contact mắt</div>
+        <span class="mc-tag bc">Công việc</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách cải thiện intonation và stress trong tiếng Anh để nghe tự nhiên hơn')">
+        <div class="mc-name">Intonation &amp; Stress</div>
+        <div class="mc-desc">Ngữ điệu lên xuống, nhấn trọng âm đúng chỗ — khác biệt giữa nghe "bản ngữ" và "học sinh"</div>
+        <span class="mc-tag bc">Tự nhiên hơn</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách dùng filler words và discourse markers khi nói tiếng Anh tự nhiên')">
+        <div class="mc-name">Filler &amp; Discourse</div>
+        <div class="mc-desc">Well, you know, actually, I mean — dùng đúng chỗ giúp câu nói tự nhiên, có thời gian suy nghĩ</div>
+        <span class="mc-tag bc">Tự nhiên</span>
+      </div>
+    </div>
+    <div class="daily-box">
+      <div class="daily-label">Lịch luyện nói hằng ngày — 45 phút</div>
+      <div class="schedule-row">
+        <div class="slot"><span class="slot-dot da3"></span>20' Conversation bản ngữ / gia sư</div>
+        <div class="slot"><span class="slot-dot da3"></span>15' Luyện thuyết trình ngắn</div>
+        <div class="slot"><span class="slot-dot da3"></span>10' Nghe lại ghi âm &amp; phân tích</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Mẹo B1–B2:</strong> Ghi hình mình nói (không chỉ ghi âm) và xem lại — bạn sẽ phát hiện ra những lỗi ngôn ngữ cơ thể và lỗi phát âm mà khi nói không nhận ra.</div>
+  </div>
+
+  <!-- Nói - L4 -->
+  <div class="panel" id="noi-p3">
+    <div class="prog-row">
+      <div class="ps done c4"></div><div class="ps done c4"></div><div class="ps done c4"></div><div class="ps done c4"></div>
+    </div>
+    <div class="level-header">
+      <span class="badge bd">B2–C1</span>
+      <span class="lvl-title">Nói như người bản ngữ</span>
+      <span class="lvl-time">14–24 tháng</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" onclick="sendPrompt('Cách học và dùng idioms tiếng Anh tự nhiên trong giao tiếp hằng ngày')">
+        <div class="mc-name">Idioms &amp; Expressions</div>
+        <div class="mc-desc">Học idioms trong ngữ cảnh thực, không học thuộc lòng — dùng đúng chỗ mới tự nhiên</div>
+        <span class="mc-tag bd">Bản ngữ</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Code-switching và register trong tiếng Anh — nói chuyện công việc vs nói chuyện bạn bè')">
+        <div class="mc-name">Chuyển ngữ cảnh</div>
+        <div class="mc-desc">Formal vs informal — nói khác nhau với sếp, đồng nghiệp, bạn bè, khách hàng</div>
+        <span class="mc-tag bd">Chuyên nghiệp</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách tham gia hội nghị và networking event tiếng Anh tự tin')">
+        <div class="mc-name">Networking &amp; Sự kiện</div>
+        <div class="mc-desc">Small talk, networking, Q&amp;A session — tình huống áp lực cao, nói không chuẩn bị</div>
+        <span class="mc-tag bd">Thực chiến</span>
+      </div>
+      <div class="method-card" onclick="sendPrompt('Cách dùng humor và storytelling trong tiếng Anh để giao tiếp hấp dẫn hơn')">
+        <div class="mc-name">Humor &amp; Storytelling</div>
+        <div class="mc-desc">Kể chuyện hài hước, dùng ví von — đặc trưng của người nói tiếng Anh thực sự tốt</div>
+        <span class="mc-tag bd">Đỉnh cao</span>
+      </div>
+    </div>
+    <div class="daily-box">
+      <div class="daily-label">Lịch luyện nói — immersion</div>
+      <div class="schedule-row">
+        <div class="slot"><span class="slot-dot da4"></span>Dùng tiếng Anh trong công việc hằng ngày</div>
+        <div class="slot"><span class="slot-dot da4"></span>Nói chuyện thực với người bản ngữ mỗi tuần</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Mẹo B2–C1:</strong> Đặt mục tiêu cụ thể: thuyết trình tại meetup, dẫn chương trình 1 buổi, phỏng vấn xin việc bằng tiếng Anh. Áp lực thực sự mới tạo ra bước nhảy vọt lớn.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showSkill(s) {
+  document.querySelectorAll('.sk-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('v-'+s).classList.add('active');
+  event.target.classList.add('active');
+}
+function switchTab(skill, i) {
+  const view = document.getElementById('v-'+skill);
+  view.querySelectorAll('.tab').forEach((t,j) => t.classList.toggle('active', i===j));
+  view.querySelectorAll('.panel').forEach((p,j) => p.classList.toggle('active', i===j));
+}
+</script>

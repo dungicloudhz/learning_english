@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VocabMaster — Học từ vựng tiếng Anh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08090d;
+      --bg2: #0e1018;
+      --surface: #131520;
+      --surface2: #1a1d2e;
+      --surface3: #21253a;
+      --border: #252840;
+      --border2: #2f3350;
+      --accent: #7c6af8;
+      --accent-lt: #a99dfa;
+      --amber: #f5a623;
+      --green: #3ecf8e;
+      --red: #f06b6b;
+      --sky: #38bdf8;
+      --text: #dde1f5;
+      --muted: #6b7094;
+      --muted2: #8b90b8;
+      --nav-w: 272px;
+      --radius: 10px;
+      --font-body: 'Instrument Sans', sans-serif;
+      --font-head: 'Syne', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 15px; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); display: flex; min-height: 100vh; line-height: 1.75; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+    /* ══ SIDEBAR ══ */
+    #sidebar {
+      width: var(--nav-w); min-height: 100vh; background: var(--bg2);
+      border-right: 1px solid var(--border); position: fixed;
+      top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 200;
+      display: flex; flex-direction: column;
+    }
+    .sb-header {
+      padding: 22px 20px 16px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(124,106,248,.08) 0%, transparent 100%);
+    }
+    .sb-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .sb-orb {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent) 0%, #a55af4 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; box-shadow: 0 4px 18px rgba(124,106,248,.35); flex-shrink: 0;
+    }
+    .sb-title { font-family: var(--font-head); font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+    .sb-ver {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px;
+      color: var(--muted); font-family: var(--font-mono); background: var(--surface2);
+      padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border);
+    }
+    .sb-ver .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    /* overall progress */
+    .sb-overall {
+      padding: 12px 20px; border-bottom: 1px solid var(--border);
+    }
+    .sb-prog-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .sb-prog-val { font-family: var(--font-mono); color: var(--accent-lt); }
+    .sb-bar { height: 3px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .sb-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a55af4); border-radius: 99px; transition: width .5s ease; }
+
+    .sb-section { padding: 14px 14px 4px; }
+    .sb-section-label { font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; padding: 0 6px; margin-bottom: 4px; }
+    .sb-link {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px;
+      border-radius: 8px; text-decoration: none; color: var(--muted2);
+      font-size: 13px; transition: all .18s; cursor: pointer; margin-bottom: 1px; position: relative; border: none; background: none; width: 100%; text-align: left;
+    }
+    .sb-link:hover { background: var(--surface); color: var(--text); }
+    .sb-link.active { background: rgba(124,106,248,.12); color: var(--accent-lt); }
+    .sb-link.active::before { content:''; position:absolute; left:0; top:20%; bottom:20%; width:2px; background:var(--accent); border-radius:1px; }
+    .sb-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+    .sb-badge { margin-left: auto; font-size: 10px; background: rgba(124,106,248,.18); color: var(--accent-lt); padding: 1px 7px; border-radius: 99px; font-family: var(--font-mono); }
+    .sb-badge.green { background: rgba(62,207,142,.15); color: var(--green); }
+    .sb-badge.amber { background: rgba(245,166,35,.15); color: var(--amber); }
+    .sb-footer { margin-top: auto; padding: 12px 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+    /* ══ MAIN ══ */
+    main { margin-left: var(--nav-w); flex: 1; }
+
+    /* ══ VIEWS ══ */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ══ SECTION SHELL ══ */
+    .section { padding: 52px 60px; border-bottom: 1px solid var(--border); }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent-lt); font-weight: 600; font-family: var(--font-mono); margin-bottom: 14px;
+    }
+    .section-tag::before { content:''; width:22px; height:1px; background:currentColor; }
+    h1 { font-family: var(--font-head); font-size: 44px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 18px; }
+    h1 .grad { background: linear-gradient(135deg, #fff 0%, var(--accent-lt) 60%, #a55af4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    h2 { font-family: var(--font-head); font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 12px; color: var(--text); }
+    p { color: #9fa3c4; margin-bottom: 12px; font-size: 14px; }
+
+    /* ══ CALLOUT ══ */
+    .callout { border-left: 3px solid var(--accent); padding: 13px 17px; background: rgba(124,106,248,.07); border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 13.5px; color: #bfc3e0; }
+    .callout-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-lt); margin-bottom: 4px; }
+    .callout.warn { border-color: var(--amber); background: rgba(245,166,35,.07); }
+    .callout.warn .callout-label { color: var(--amber); }
+    .callout.good { border-color: var(--green); background: rgba(62,207,142,.07); }
+    .callout.good .callout-label { color: var(--green); }
+
+    /* ══ TOPIC SELECTOR ══ */
+    .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+    .topic-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 16px; cursor: pointer; transition: all .2s; text-align: left; position: relative; overflow: hidden;
+    }
+    .topic-btn:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(124,106,248,.12); }
+    .topic-btn.selected { border-color: var(--accent); background: rgba(124,106,248,.1); }
+    .topic-btn .t-ico { font-size: 24px; margin-bottom: 8px; display: block; }
+    .topic-btn .t-name { font-family: var(--font-head); font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .topic-btn .t-count { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+    .topic-btn .t-prog { margin-top: 10px; height: 2px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .topic-btn .t-prog-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+    .topic-btn .t-learned { position: absolute; top: 10px; right: 10px; font-size: 10px; font-family: var(--font-mono); background: rgba(62,207,142,.15); color: var(--green); padding: 2px 7px; border-radius: 99px; }
+
+    /* ══ FLASHCARD ══ */
+    #flashcard-view { padding: 40px 60px; }
+    .fc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .fc-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; }
+    .fc-subtitle { font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+    .fc-stats { display: flex; gap: 16px; }
+    .fc-stat { text-align: center; }
+    .fc-stat-num { font-family: var(--font-mono); font-size: 18px; font-weight: 500; }
+    .fc-stat-num.g { color: var(--green); }
+    .fc-stat-num.r { color: var(--red); }
+    .fc-stat-num.a { color: var(--amber); }
+    .fc-stat-label { font-size: 10px; color: var(--muted); }
+
+    /* card flip */
+    .fc-scene { width: 100%; height: 280px; perspective: 1200px; margin-bottom: 24px; cursor: pointer; }
+    .fc-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4,0,.2,1); }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-front, .fc-back {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 36px; text-align: center;
+    }
+    .fc-back { transform: rotateY(180deg); background: var(--surface2); border-color: var(--accent); }
+    .fc-front:hover { border-color: var(--border2); }
+    .fc-word { font-family: var(--font-head); font-size: 40px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; color: var(--text); }
+    .fc-ipa { font-family: var(--font-mono); font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+    .fc-type { font-size: 11px; font-family: var(--font-mono); background: rgba(124,106,248,.15); color: var(--accent-lt); padding: 3px 10px; border-radius: 99px; }
+    .fc-hint { font-size: 13px; color: var(--muted); margin-top: 16px; font-style: italic; }
+    .fc-meaning { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: var(--accent-lt); margin-bottom: 10px; }
+    .fc-vi { font-size: 20px; color: var(--text); margin-bottom: 12px; }
+    .fc-example { font-size: 13px; color: var(--muted2); font-style: italic; line-height: 1.6; max-width: 420px; }
+    .fc-example em { color: var(--amber); font-style: normal; font-weight: 600; }
+
+    .fc-progress { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .fc-prog-bar { flex: 1; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .fc-prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a55af4); border-radius: 99px; transition: width .3s; }
+    .fc-prog-label { font-size: 12px; font-family: var(--font-mono); color: var(--muted); white-space: nowrap; }
+
+    .fc-actions { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 22px;
+      border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: all .18s; border: 1px solid transparent; font-family: var(--font-body);
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-lt); box-shadow: 0 4px 18px rgba(124,106,248,.35); }
+    .btn-ghost { background: var(--surface2); color: var(--muted2); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface3); color: var(--text); border-color: var(--border2); }
+    .btn-good { background: rgba(62,207,142,.15); color: var(--green); border-color: rgba(62,207,142,.25); }
+    .btn-good:hover { background: rgba(62,207,142,.25); }
+    .btn-bad { background: rgba(240,107,107,.15); color: var(--red); border-color: rgba(240,107,107,.25); }
+    .btn-bad:hover { background: rgba(240,107,107,.25); }
+    .btn-mid { background: rgba(245,166,35,.15); color: var(--amber); border-color: rgba(245,166,35,.25); }
+    .btn-mid:hover { background: rgba(245,166,35,.25); }
+    .btn-lg { padding: 13px 32px; font-size: 15px; }
+    .btn-sm { padding: 6px 14px; font-size: 12px; }
+
+    .fc-rating { display: flex; gap: 10px; justify-content: center; }
+    .fc-rating-label { text-align: center; font-size: 11px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-mono); }
+
+    /* card counter chips */
+    .fc-dots { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .fc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background .3s; }
+    .fc-dot.done-good { background: var(--green); }
+    .fc-dot.done-bad { background: var(--red); }
+    .fc-dot.current { background: var(--accent); box-shadow: 0 0 6px rgba(124,106,248,.6); }
+
+    /* ══ QUIZ ══ */
+    #quiz-view { padding: 40px 60px; }
+    .quiz-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .quiz-q { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .quiz-q-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .quiz-opt {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 16px 20px; cursor: pointer; transition: all .18s; font-size: 14px; color: var(--text);
+      text-align: left; font-family: var(--font-body); display: flex; align-items: center; gap: 12px;
+    }
+    .quiz-opt:hover:not(.disabled) { border-color: var(--accent); background: rgba(124,106,248,.07); }
+    .quiz-opt.correct { border-color: var(--green); background: rgba(62,207,142,.1); color: var(--green); }
+    .quiz-opt.wrong { border-color: var(--red); background: rgba(240,107,107,.1); color: var(--red); }
+    .quiz-opt.disabled { cursor: not-allowed; }
+    .quiz-opt-letter {
+      width: 28px; height: 28px; border-radius: 6px; background: var(--surface2);
+      display: flex; align-items: center; justify-content: center; font-family: var(--font-mono);
+      font-size: 12px; flex-shrink: 0; transition: all .18s;
+    }
+    .quiz-opt.correct .quiz-opt-letter { background: var(--green); color: #000; }
+    .quiz-opt.wrong .quiz-opt-letter { background: var(--red); color: #fff; }
+    .quiz-score-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .quiz-timer { font-family: var(--font-mono); font-size: 13px; color: var(--amber); }
+
+    /* ══ RESULT ══ */
+    .result-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 40px; text-align: center; margin: 20px 0;
+    }
+    .result-big { font-family: var(--font-head); font-size: 64px; font-weight: 800; background: linear-gradient(135deg, #fff 0%, var(--accent-lt) 60%, #a55af4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .result-label { font-size: 15px; color: var(--muted2); margin-bottom: 24px; }
+    .result-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 24px 0; }
+    .result-stat { background: var(--surface2); border-radius: 10px; padding: 18px; border: 1px solid var(--border); }
+    .result-stat-n { font-family: var(--font-mono); font-size: 24px; font-weight: 500; }
+    .result-stat-n.g { color: var(--green); }
+    .result-stat-n.r { color: var(--red); }
+    .result-stat-n.a { color: var(--amber); }
+    .result-stat-l { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    /* ══ WORD LIST ══ */
+    #list-view { padding: 40px 60px; }
+    .list-controls { display: flex; gap: 10px; margin-bottom: 20px; align-items: center; flex-wrap: wrap; }
+    .search-box {
+      flex: 1; min-width: 200px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 14px; color: var(--text); font-size: 13px;
+      font-family: var(--font-body); outline: none; transition: border-color .2s;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .search-box::placeholder { color: var(--muted); }
+    .filter-btn {
+      padding: 8px 14px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted2); font-size: 12px; cursor: pointer; transition: all .18s; font-family: var(--font-body);
+    }
+    .filter-btn:hover, .filter-btn.active { background: rgba(124,106,248,.12); border-color: var(--accent); color: var(--accent-lt); }
+    .word-table { border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
+    .word-row {
+      display: grid; grid-template-columns: 160px 120px 1fr 90px 44px;
+      gap: 0; padding: 12px 16px; border-bottom: 1px solid var(--border);
+      align-items: center; transition: background .15s;
+    }
+    .word-row:last-child { border-bottom: none; }
+    .word-row:hover { background: rgba(255,255,255,.02); }
+    .word-row.head { background: var(--surface2); padding: 9px 16px; }
+    .word-row.head span { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-family: var(--font-mono); }
+    .wr-word { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--text); }
+    .wr-ipa { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .wr-meaning { font-size: 13px; color: var(--muted2); }
+    .wr-topic { font-size: 11px; font-family: var(--font-mono); background: rgba(124,106,248,.12); color: var(--accent-lt); padding: 2px 8px; border-radius: 99px; display: inline-block; }
+    .wr-status { width: 10px; height: 10px; border-radius: 50%; background: var(--border); display: inline-block; }
+    .wr-status.learned { background: var(--green); }
+    .wr-status.review { background: var(--amber); }
+    .star-btn { background: none; border: none; cursor: pointer; font-size: 16px; opacity: .4; transition: opacity .2s; padding: 0; }
+    .star-btn.starred { opacity: 1; }
+    .star-btn:hover { opacity: .8; }
+
+    /* ══ HOME / OVERVIEW ══ */
+    #home-view { padding: 52px 60px; }
+    .home-hero { margin-bottom: 40px; }
+    .stat-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 28px 0; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .stat-card-n { font-family: var(--font-mono); font-size: 28px; font-weight: 500; margin-bottom: 4px; }
+    .stat-card-n.acc { color: var(--accent-lt); }
+    .stat-card-n.grn { color: var(--green); }
+    .stat-card-n.amb { color: var(--amber); }
+    .stat-card-n.sky { color: var(--sky); }
+    .stat-card-l { font-size: 12px; color: var(--muted); }
+    .streak { display: flex; gap: 6px; margin: 16px 0; }
+    .streak-day { width: 28px; height: 28px; border-radius: 6px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; font-family: var(--font-mono); color: var(--muted); }
+    .streak-day.done { background: rgba(62,207,142,.15); border-color: rgba(62,207,142,.3); color: var(--green); }
+    .streak-day.today { background: rgba(124,106,248,.2); border-color: var(--accent); color: var(--accent-lt); }
+
+    /* topic mini cards */
+    .topic-mini-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .topic-mini {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 14px; cursor: pointer; transition: all .18s;
+    }
+    .topic-mini:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .topic-mini-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .topic-mini-ico { font-size: 20px; }
+    .topic-mini-pct { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .topic-mini-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .mini-bar { height: 2px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    /* daily tips */
+    .tip-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 10px; display: flex; gap: 14px; align-items: flex-start; }
+    .tip-ico { font-size: 20px; flex-shrink: 0; }
+    .tip-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .tip-body { font-size: 12.5px; color: var(--muted2); line-height: 1.6; }
+
+    /* ══ COMPLETE SCREEN ══ */
+    .complete-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px; text-align: center; }
+    .complete-ico { font-size: 60px; margin-bottom: 16px; }
+    .complete-title { font-family: var(--font-head); font-size: 32px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; }
+
+    /* ══ SELECT OVERLAY ══ */
+    .select-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.7); backdrop-filter: blur(6px);
+      z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0;
+      pointer-events: none; transition: opacity .25s;
+    }
+    .select-overlay.open { opacity: 1; pointer-events: all; }
+    .select-modal {
+      background: var(--bg2); border: 1px solid var(--border2); border-radius: 16px;
+      padding: 32px; width: 90%; max-width: 680px; max-height: 85vh; overflow-y: auto;
+    }
+    .modal-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+
+    /* toasts */
+    .toast-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--surface2); border: 1px solid var(--border2); border-radius: 9px;
+      padding: 11px 18px; font-size: 13px; color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.4);
+      animation: toastIn .3s ease; display: flex; align-items: center; gap: 8px;
+    }
+    @keyframes toastIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* misc */
+    .divider { height: 1px; background: var(--border); margin: 28px 0; }
+    .tag-pill { display: inline-flex; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-family: var(--font-mono); background: var(--surface2); color: var(--muted2); border: 1px solid var(--border); margin: 2px; }
+    .empty-state { text-align: center; padding: 48px; color: var(--muted); }
+    .empty-state .es-ico { font-size: 40px; margin-bottom: 12px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<aside id="sidebar">
+  <div class="sb-header">
+    <div class="sb-brand">
+      <div class="sb-orb">📚</div>
+      <div>
+        <div class="sb-title">VocabMaster</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px;">Học từ vựng tiếng Anh</div>
+      </div>
+    </div>
+    <div class="sb-ver"><div class="dot"></div> <span id="sb-learned-count">0</span> / 1500 từ</div>
+  </div>
+
+  <div class="sb-section" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+    <div class="sb-section-label">Trang khác</div>
+    <a class="sb-link" href="gramma.guide.html"><span class="sb-icon">📚</span>Ngữ Pháp</a>
+    <a class="sb-link active" href="vocab-guide.html" style="cursor:default;pointer-events:none;"><span class="sb-icon">📖</span>Từ Vựng<span class="sb-badge">Đây</span></a>
+  </div>
+
+  <div class="sb-overall">
+    <div class="sb-prog-row">
+      <span>Tổng tiến độ</span>
+      <span class="sb-prog-val" id="sb-pct">0%</span>
+    </div>
+    <div class="sb-bar"><div class="sb-bar-fill" id="sb-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Tổng quan</div>
+    <button class="sb-link active" onclick="showView('home')">
+      <span class="sb-icon">🏠</span> Trang chủ
+    </button>
+    <button class="sb-link" onclick="showView('list')">
+      <span class="sb-icon">📋</span> Danh sách từ
+      <span class="sb-badge" id="sb-total-badge">1500</span>
+    </button>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Luyện tập</div>
+    <button class="sb-link" onclick="openTopicSelect('flashcard')">
+      <span class="sb-icon">🃏</span> Flashcard
+    </button>
+    <button class="sb-link" onclick="openTopicSelect('quiz')">
+      <span class="sb-icon">🧠</span> Kiểm tra
+    </button>
+    <button class="sb-link" onclick="startReview()">
+      <span class="sb-icon">🔄</span> Ôn tập nhanh
+      <span class="sb-badge amber" id="sb-review-badge">0</span>
+    </button>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Chủ đề</div>
+    <div id="sb-topics-list"></div>
+  </div>
+
+
+  <div class="sb-footer">
+    <div>Streak: <span style="color:var(--amber)">🔥 <span id="sb-streak">1</span> ngày</span></div>
+    <div style="margin-top:3px;color:var(--muted)">Học đều mỗi ngày!</div>
+  </div>
+</aside>
+
+<!-- ══ TOPIC SELECT OVERLAY ══ -->
+<div class="select-overlay" id="topic-overlay" onclick="closeTopicSelect(event)">
+  <div class="select-modal" onclick="event.stopPropagation()">
+    <div class="modal-title">Chọn chủ đề học</div>
+    <div class="modal-sub" id="modal-sub-text">Chọn 1 hoặc nhiều chủ đề để bắt đầu flashcard</div>
+    <div class="topic-grid" id="modal-topic-grid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeTopicSelect()">Huỷ</button>
+      <button class="btn btn-primary" onclick="startPractice()" id="start-btn">▶ Bắt đầu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+  <!-- HOME VIEW -->
+  <div class="view active" id="home-view">
+    <div style="padding: 52px 60px;">
+      <div class="section-tag">TỔNG QUAN</div>
+      <h1><span class="grad">Học từ vựng</span><br>thông minh hơn</h1>
+      <p>Nắm vững 1.500 từ tiếng Anh thiết yếu qua 15 chủ đề thực dụng với flashcard, quiz, và hệ thống ôn tập thông minh.</p>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-card-n acc" id="h-learned">0</div>
+          <div class="stat-card-l">Đã thuộc</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-n grn" id="h-review">0</div>
+          <div class="stat-card-l">Cần ôn lại</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-n amb" id="h-remaining">1500</div>
+          <div class="stat-card-l">Chưa học</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-n sky" id="h-streak">1</div>
+          <div class="stat-card-l">Ngày liên tiếp 🔥</div>
+        </div>
+      </div>
+
+      <h2 style="font-size:18px;margin-bottom:10px;">Chuỗi học tuần này</h2>
+      <div class="streak" id="streak-dots"></div>
+
+      <div class="divider"></div>
+
+      <h2 style="font-size:18px;margin-bottom:16px;">Chủ đề đang học</h2>
+      <div class="topic-mini-grid" id="home-topics"></div>
+
+      <div class="divider"></div>
+      <h2 style="font-size:18px;margin-bottom:14px;">Mẹo học hiệu quả</h2>
+      <div class="tip-card">
+        <div class="tip-ico">⏰</div>
+        <div><div class="tip-title">Học 20 phút mỗi ngày</div><div class="tip-body">Não bộ ghi nhớ tốt hơn khi học thường xuyên với lượng nhỏ. 5 từ/ngày × 300 ngày = 1.500 từ đủ giao tiếp.</div></div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-ico">🔄</div>
+        <div><div class="tip-title">Ôn tập trước khi ngủ</div><div class="tip-body">Não củng cố ký ức trong giấc ngủ. Ôn lại 10 từ trước khi ngủ giúp nhớ lâu hơn gấp đôi.</div></div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-ico">🗣️</div>
+        <div><div class="tip-title">Đọc to khi học flashcard</div><div class="tip-body">Kết hợp thị giác + âm thanh giúp não ghi nhớ từ qua nhiều kênh cùng lúc. Đừng chỉ đọc bằng mắt.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASHCARD VIEW -->
+  <div class="view" id="fc-view">
+    <div id="flashcard-view">
+      <div class="fc-header">
+        <div>
+          <div class="fc-title" id="fc-topic-name">Chủ đề</div>
+          <div class="fc-subtitle" id="fc-topic-sub"></div>
+        </div>
+        <div class="fc-stats">
+          <div class="fc-stat"><div class="fc-stat-num g" id="fc-good-count">0</div><div class="fc-stat-label">Thuộc</div></div>
+          <div class="fc-stat"><div class="fc-stat-num r" id="fc-bad-count">0</div><div class="fc-stat-label">Chưa nhớ</div></div>
+          <div class="fc-stat"><div class="fc-stat-num a" id="fc-remain-count">0</div><div class="fc-stat-label">Còn lại</div></div>
+        </div>
+      </div>
+
+      <div class="fc-progress">
+        <div class="fc-prog-bar"><div class="fc-prog-fill" id="fc-prog-fill" style="width:0%"></div></div>
+        <div class="fc-prog-label" id="fc-prog-label">0 / 0</div>
+      </div>
+
+      <div class="fc-dots" id="fc-dots"></div>
+
+      <div class="fc-scene" id="fc-scene" onclick="flipCard()">
+        <div class="fc-card" id="fc-card">
+          <div class="fc-front">
+            <div class="fc-word" id="fc-word">word</div>
+            <div class="fc-ipa" id="fc-ipa">/wɜːrd/</div>
+            <div class="fc-type" id="fc-type">noun</div>
+            <div class="fc-hint">👆 Click để xem nghĩa</div>
+          </div>
+          <div class="fc-back">
+            <div class="fc-meaning" id="fc-meaning">nghĩa</div>
+            <div class="fc-vi" id="fc-vi">🇻🇳 tiếng Việt</div>
+            <div class="fc-example" id="fc-example"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fc-rating-wrap" class="hidden">
+        <div class="fc-rating-label">Bạn nhớ từ này ở mức nào?</div>
+        <div class="fc-rating">
+          <button class="btn btn-bad" onclick="rateCard('bad')">😕 Chưa nhớ</button>
+          <button class="btn btn-mid" onclick="rateCard('mid')">🤔 Mơ hồ</button>
+          <button class="btn btn-good" onclick="rateCard('good')">✅ Đã nhớ</button>
+        </div>
+      </div>
+
+      <div id="fc-flip-hint" class="fc-actions">
+        <button class="btn btn-ghost" onclick="showView('home')">← Quay lại</button>
+        <button class="btn btn-ghost" onclick="prevCard()">‹ Trước</button>
+        <button class="btn btn-primary" onclick="flipCard()">↩ Lật thẻ</button>
+        <button class="btn btn-ghost" onclick="nextCard()">Tiếp ›</button>
+      </div>
+
+      <div id="fc-complete" class="complete-wrap hidden">
+        <div class="complete-ico">🎉</div>
+        <div class="complete-title">Xong rồi!</div>
+        <p style="color:var(--muted2);margin-bottom:24px;">Bạn đã đi qua tất cả flashcard trong bộ này.</p>
+        <div class="result-grid" style="max-width:400px;margin:0 auto 24px;">
+          <div class="result-stat"><div class="result-stat-n g" id="fc-done-good">0</div><div class="result-stat-l">Đã thuộc</div></div>
+          <div class="result-stat"><div class="result-stat-n a" id="fc-done-mid">0</div><div class="result-stat-l">Mơ hồ</div></div>
+          <div class="result-stat"><div class="result-stat-n r" id="fc-done-bad">0</div><div class="result-stat-l">Chưa nhớ</div></div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="showView('home')">🏠 Trang chủ</button>
+          <button class="btn btn-ghost btn-primary" onclick="restartFC()">🔄 Làm lại</button>
+          <button class="btn btn-primary" onclick="openTopicSelect('quiz')">🧠 Kiểm tra ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ VIEW -->
+  <div class="view" id="quiz-view-wrap">
+    <div id="quiz-view">
+      <div class="quiz-header">
+        <div>
+          <div class="fc-title" id="quiz-topic-name">Quiz</div>
+          <div class="fc-subtitle" id="quiz-topic-sub"></div>
+        </div>
+        <div class="quiz-timer">⏱ <span id="quiz-timer">0</span>s</div>
+      </div>
+
+      <div class="fc-progress" style="margin-bottom:10px;">
+        <div class="fc-prog-bar"><div class="fc-prog-fill" id="quiz-prog-fill" style="width:0%"></div></div>
+        <div class="fc-prog-label" id="quiz-prog-label">0 / 0</div>
+      </div>
+
+      <div class="callout" id="quiz-callout" style="display:none;"></div>
+
+      <div class="quiz-q" id="quiz-question"></div>
+      <div class="quiz-q-sub" id="quiz-q-sub"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost" onclick="showView('home')">← Quay lại</button>
+        <button class="btn btn-primary hidden" id="quiz-next-btn" onclick="nextQuiz()">Câu tiếp ›</button>
+      </div>
+
+      <div id="quiz-complete" class="hidden">
+        <div class="complete-wrap" style="padding:32px 0;">
+          <div class="complete-ico">🏆</div>
+          <div class="complete-title" id="quiz-complete-title">Kết quả</div>
+          <div class="result-grid" style="max-width:440px;margin:20px auto;">
+            <div class="result-stat"><div class="result-stat-n g" id="quiz-score">0</div><div class="result-stat-l">Đúng</div></div>
+            <div class="result-stat"><div class="result-stat-n r" id="quiz-wrong-c">0</div><div class="result-stat-l">Sai</div></div>
+            <div class="result-stat"><div class="result-stat-n a" id="quiz-time-c">0s</div><div class="result-stat-l">Thời gian</div></div>
+          </div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-ghost" onclick="showView('home')">🏠 Trang chủ</button>
+            <button class="btn btn-primary" onclick="openTopicSelect('quiz')">🔄 Làm lại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div class="view" id="list-view">
+    <div style="padding:40px 60px;">
+      <div class="section-tag">DANH SÁCH TỪ VỰNG</div>
+      <h2>Toàn bộ từ vựng <span style="font-size:16px;color:var(--muted);font-family:var(--font-mono);" id="list-count-label">(1500 từ)</span></h2>
+      <p>Click ⭐ để đánh dấu từ quan trọng. Trạng thái tự cập nhật khi bạn làm flashcard.</p>
+
+      <div class="list-controls">
+        <input type="text" class="search-box" placeholder="🔍 Tìm từ, nghĩa..." id="search-input" oninput="filterWords()">
+        <button class="filter-btn active" onclick="setFilter('all',this)">Tất cả</button>
+        <button class="filter-btn" onclick="setFilter('learned',this)">✅ Đã thuộc</button>
+        <button class="filter-btn" onclick="setFilter('review',this)">🔄 Cần ôn</button>
+        <button class="filter-btn" onclick="setFilter('new',this)">🆕 Chưa học</button>
+        <button class="filter-btn" onclick="setFilter('starred',this)">⭐ Đánh dấu</button>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <span style="font-size:12px;color:var(--muted);">Lọc chủ đề: </span>
+        <span id="topic-filter-pills"></span>
+      </div>
+
+      <div class="word-table">
+        <div class="word-row head">
+          <span>Từ vựng</span><span>Phiên âm</span><span>Nghĩa</span><span>Chủ đề</span><span>⭐</span>
+        </div>
+        <div id="word-list-body"></div>
+      </div>
+      <div id="list-empty" class="empty-state hidden">
+        <div class="es-ico">🔍</div>
+        <div>Không tìm thấy từ nào phù hợp</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ═══════════════════════════════════════
+   DATA — 1500 từ, 15 chủ đề × 100 từ
+═══════════════════════════════════════ */
+const TOPICS = [
+  { id:'greet',  name:'Chào hỏi',     ico:'👋', color:'#7c6af8' },
+  { id:'family', name:'Gia đình',      ico:'👨‍👩‍👧', color:'#f5a623' },
+  { id:'home',   name:'Nhà cửa',       ico:'🏠', color:'#3ecf8e' },
+  { id:'food',   name:'Thức ăn',       ico:'🍜', color:'#f06b6b' },
+  { id:'work',   name:'Công việc',     ico:'💼', color:'#38bdf8' },
+  { id:'health', name:'Sức khỏe',      ico:'🏥', color:'#a78bfa' },
+  { id:'travel', name:'Du lịch',       ico:'✈️', color:'#fb7185' },
+  { id:'shop',   name:'Mua sắm',       ico:'🛒', color:'#34d399' },
+  { id:'nature', name:'Thiên nhiên',   ico:'🌿', color:'#60a5fa' },
+  { id:'emotion',name:'Cảm xúc',       ico:'🎭', color:'#f472b6' },
+  { id:'tech',   name:'Công nghệ',     ico:'📱', color:'#4ade80' },
+  { id:'edu',    name:'Giáo dục',      ico:'🎓', color:'#facc15' },
+  { id:'time',   name:'Thời gian',     ico:'⏰', color:'#fb923c' },
+  { id:'hobby',  name:'Sở thích',      ico:'🎮', color:'#e879f9' },
+  { id:'society',name:'Xã hội',        ico:'🌍', color:'#2dd4bf' },
+];
+
+const RAW_WORDS = {
+  greet:[
+    ['hello','hə.loʊ','int','Xin chào','Hello! How are you?','Xin chào! Bạn có khỏe không?'],
+    ['goodbye','ɡʊd.baɪ','int','Tạm biệt','Goodbye! See you tomorrow.','Tạm biệt! Hẹn gặp lại ngày mai.'],
+    ['please','pliːz','adv','Xin, làm ơn','Could you help me, please?','Bạn có thể giúp tôi không, làm ơn?'],
+    ['thank','θæŋk','v','Cảm ơn','Thank you so much!','Cảm ơn bạn rất nhiều!'],
+    ['sorry','sɒr.i','int','Xin lỗi','I\'m sorry for being late.','Tôi xin lỗi vì đã đến muộn.'],
+    ['welcome','wel.kəm','int','Chào mừng','You\'re welcome!','Không có gì!'],
+    ['excuse','ɪk.skjuːz','v','Xin lỗi (để hỏi)','Excuse me, where is the station?','Xin lỗi, nhà ga ở đâu?'],
+    ['introduce','ɪn.trə.djuːs','v','Giới thiệu','Let me introduce myself.','Hãy để tôi tự giới thiệu.'],
+    ['name','neɪm','n','Tên','My name is Minh.','Tên tôi là Minh.'],
+    ['meet','miːt','v','Gặp gỡ','Nice to meet you!','Rất vui được gặp bạn!'],
+    ['friend','frend','n','Bạn bè','She is my best friend.','Cô ấy là người bạn tốt nhất của tôi.'],
+    ['nice','naɪs','adj','Tốt, dễ chịu','It\'s nice to see you.','Thật vui khi gặp bạn.'],
+    ['fine','faɪn','adj','Khỏe, ổn','I\'m fine, thank you.','Tôi khỏe, cảm ơn.'],
+    ['good','ɡʊd','adj','Tốt','Good morning!','Chào buổi sáng!'],
+    ['morning','mɔːr.nɪŋ','n','Buổi sáng','Good morning, everyone!','Chào buổi sáng mọi người!'],
+    ['afternoon','æf.tər.nuːn','n','Buổi chiều','Good afternoon!','Chào buổi chiều!'],
+    ['evening','iːv.nɪŋ','n','Buổi tối','Good evening!','Chào buổi tối!'],
+    ['night','naɪt','n','Ban đêm','Good night!','Chúc ngủ ngon!'],
+    ['how','haʊ','adv','Như thế nào','How are you?','Bạn có khỏe không?'],
+    ['what','wɒt','pron','Cái gì','What is your name?','Tên bạn là gì?'],
+    ['where','wer','adv','Ở đâu','Where are you from?','Bạn từ đâu đến?'],
+    ['who','huː','pron','Ai','Who is that?','Đó là ai?'],
+    ['why','waɪ','adv','Tại sao','Why are you here?','Tại sao bạn ở đây?'],
+    ['when','wen','adv','Khi nào','When will you arrive?','Khi nào bạn đến?'],
+    ['speak','spiːk','v','Nói','Do you speak English?','Bạn có nói tiếng Anh không?'],
+    ['understand','ʌn.də.stænd','v','Hiểu','I don\'t understand.','Tôi không hiểu.'],
+    ['repeat','rɪ.piːt','v','Nhắc lại','Can you repeat that?','Bạn có thể nhắc lại không?'],
+    ['slowly','sloʊ.li','adv','Từ từ, chậm','Please speak slowly.','Hãy nói chậm thôi.'],
+    ['help','help','v','Giúp đỡ','Can you help me?','Bạn có thể giúp tôi không?'],
+    ['call','kɔːl','v','Gọi, gọi điện','Please call me later.','Hãy gọi lại cho tôi sau.'],
+    ['contact','kɒn.tækt','n','Liên hệ','Here is my contact.','Đây là thông tin liên hệ của tôi.'],
+    ['address','ə.dres','n','Địa chỉ','What is your address?','Địa chỉ của bạn là gì?'],
+    ['phone','foʊn','n','Điện thoại','What is your phone number?','Số điện thoại của bạn là gì?'],
+    ['email','iː.meɪl','n','Email','Please send me an email.','Hãy gửi email cho tôi.'],
+    ['age','eɪdʒ','n','Tuổi','How old are you?','Bạn bao nhiêu tuổi?'],
+    ['country','kʌn.tri','n','Quốc gia','What country are you from?','Bạn đến từ quốc gia nào?'],
+    ['city','sɪt.i','n','Thành phố','I live in a big city.','Tôi sống ở thành phố lớn.'],
+    ['language','læŋ.ɡwɪdʒ','n','Ngôn ngữ','English is a global language.','Tiếng Anh là ngôn ngữ toàn cầu.'],
+    ['conversation','kɒn.və.seɪ.ʃən','n','Cuộc trò chuyện','We had a great conversation.','Chúng tôi đã có cuộc trò chuyện tuyệt vời.'],
+    ['greeting','ɡriːt.ɪŋ','n','Lời chào','Send my greetings to your family.','Chuyển lời chào của tôi đến gia đình bạn.'],
+    ['pleasure','pleʒ.ər','n','Niềm vui','It\'s a pleasure to meet you.','Rất vui được gặp bạn.'],
+    ['appointment','ə.pɔɪnt.mənt','n','Cuộc hẹn','I have an appointment at 3pm.','Tôi có cuộc hẹn lúc 3 giờ chiều.'],
+    ['polite','pə.laɪt','adj','Lịch sự','Always be polite.','Luôn lịch sự nhé.'],
+    ['formal','fɔːr.məl','adj','Trang trọng','This is a formal meeting.','Đây là cuộc họp trang trọng.'],
+    ['casual','kæʒ.u.əl','adj','Thân mật, bình thường','Let\'s have a casual chat.','Chúng ta hãy trò chuyện thân mật nhé.'],
+    ['wave','weɪv','v','Vẫy tay','She waved goodbye.','Cô ấy vẫy tay tạm biệt.'],
+    ['smile','smaɪl','v','Mỉm cười','Always smile at people.','Hãy luôn mỉm cười với mọi người.'],
+    ['hug','hʌɡ','v','Ôm','They hugged each other.','Họ ôm nhau.'],
+    ['shake','ʃeɪk','v','Bắt tay','We shook hands.','Chúng tôi bắt tay nhau.'],
+    ['response','rɪ.spɒns','n','Câu trả lời','I\'m waiting for your response.','Tôi đang chờ câu trả lời của bạn.'],
+  ],
+  family:[
+    ['mother','mʌð.ər','n','Mẹ','My mother is a teacher.','Mẹ tôi là giáo viên.'],
+    ['father','fɑː.ðər','n','Bố/Cha','My father works hard.','Bố tôi làm việc chăm chỉ.'],
+    ['sister','sɪs.tər','n','Chị/Em gái','I have two sisters.','Tôi có hai chị em gái.'],
+    ['brother','brʌð.ər','n','Anh/Em trai','My brother is very tall.','Anh trai tôi rất cao.'],
+    ['grandmother','ɡrænd.mʌð.ər','n','Bà nội/ngoại','My grandmother makes great food.','Bà tôi nấu ăn rất ngon.'],
+    ['grandfather','ɡrænd.fɑː.ðər','n','Ông nội/ngoại','My grandfather tells great stories.','Ông tôi kể chuyện rất hay.'],
+    ['uncle','ʌŋ.kəl','n','Chú/Cậu/Bác','My uncle lives in Canada.','Chú tôi sống ở Canada.'],
+    ['aunt','ɑːnt','n','Cô/Dì/Bác gái','My aunt is a doctor.','Cô tôi là bác sĩ.'],
+    ['cousin','kʌz.ɪn','n','Anh/Chị/Em họ','I have ten cousins.','Tôi có mười anh em họ.'],
+    ['son','sʌn','n','Con trai','Their son is in college.','Con trai họ đang học đại học.'],
+    ['daughter','dɔːtər','n','Con gái','She has a lovely daughter.','Cô ấy có một cô con gái xinh xắn.'],
+    ['husband','hʌz.bənd','n','Chồng','Her husband is very kind.','Chồng cô ấy rất tốt bụng.'],
+    ['wife','waɪf','n','Vợ','His wife is a lawyer.','Vợ anh ấy là luật sư.'],
+    ['parent','per.ənt','n','Phụ huynh','Parents love their children.','Cha mẹ yêu thương con cái.'],
+    ['child','tʃaɪld','n','Đứa trẻ','The child is playing outside.','Đứa trẻ đang chơi bên ngoài.'],
+    ['baby','beɪ.bi','n','Em bé','The baby is sleeping.','Em bé đang ngủ.'],
+    ['twin','twɪn','n','Sinh đôi','They are twins.','Họ là sinh đôi.'],
+    ['relative','rel.ə.tɪv','n','Họ hàng','We visited our relatives.','Chúng tôi đến thăm họ hàng.'],
+    ['marriage','mær.ɪdʒ','n','Hôn nhân','Their marriage is strong.','Hôn nhân của họ bền vững.'],
+    ['divorce','dɪ.vɔːrs','n','Ly hôn','Divorce is difficult for children.','Ly hôn khó khăn cho trẻ em.'],
+    ['adopt','ə.dɒpt','v','Nhận nuôi','They adopted a child.','Họ nhận nuôi một đứa trẻ.'],
+    ['raise','reɪz','v','Nuôi dưỡng','It takes a village to raise a child.','Cần cả một ngôi làng để nuôi dưỡng một đứa trẻ.'],
+    ['care','ker','v','Chăm sóc','She cares for her parents.','Cô ấy chăm sóc bố mẹ.'],
+    ['support','sə.pɔːrt','v','Hỗ trợ','Families support each other.','Các gia đình hỗ trợ lẫn nhau.'],
+    ['trust','trʌst','n','Tin tưởng','Trust is key in a family.','Tin tưởng là chìa khóa trong gia đình.'],
+    ['love','lʌv','n','Tình yêu','Love holds families together.','Tình yêu giữ gia đình gắn bó.'],
+    ['generation','dʒen.ər.eɪ.ʃən','n','Thế hệ','Three generations live together.','Ba thế hệ sống cùng nhau.'],
+    ['household','haʊs.hoʊld','n','Hộ gia đình','A typical household has four members.','Một hộ gia đình điển hình có bốn thành viên.'],
+    ['sibling','sɪb.lɪŋ','n','Anh chị em','She has three siblings.','Cô ấy có ba anh chị em.'],
+    ['nephew','nef.juː','n','Cháu trai','My nephew is five years old.','Cháu trai tôi năm tuổi.'],
+    ['niece','niːs','n','Cháu gái','My niece loves to dance.','Cháu gái tôi thích nhảy múa.'],
+    ['stepfather','step.fɑː.ðər','n','Bố dượng','His stepfather is very kind.','Bố dượng anh ấy rất tốt bụng.'],
+    ['stepmother','step.mʌð.ər','n','Mẹ kế','She has a kind stepmother.','Cô ấy có một người mẹ kế tốt bụng.'],
+    ['in-law','ɪn.lɔː','n','Bố/Mẹ vợ/chồng','My in-laws are very welcoming.','Bố mẹ vợ/chồng tôi rất hiếu khách.'],
+    ['bond','bɒnd','n','Sự gắn kết','The family bond is strong.','Sự gắn kết gia đình rất mạnh mẽ.'],
+    ['reunion','riː.juː.njən','n','Đoàn tụ','We had a family reunion.','Chúng tôi có buổi đoàn tụ gia đình.'],
+    ['tradition','trə.dɪʃ.ən','n','Truyền thống','This is a family tradition.','Đây là truyền thống gia đình.'],
+    ['inherit','ɪn.her.ɪt','v','Thừa kế','She inherited her mother\'s house.','Cô ấy thừa kế căn nhà của mẹ.'],
+    ['memory','mem.ər.i','n','Ký ức','We have great family memories.','Chúng tôi có những ký ức gia đình tuyệt vời.'],
+    ['gather','ɡæð.ər','v','Tụ họp','We gather every holiday.','Chúng tôi tụ họp mỗi dịp lễ.'],
+    ['protect','prə.tekt','v','Bảo vệ','Parents protect their children.','Cha mẹ bảo vệ con cái.'],
+    ['responsibility','rɪ.spɒn.sɪ.bɪl.ɪ.ti','n','Trách nhiệm','Parents have a big responsibility.','Cha mẹ có trách nhiệm lớn.'],
+    ['role','roʊl','n','Vai trò','Each person has a role in the family.','Mỗi người có vai trò trong gia đình.'],
+    ['elderly','el.dər.li','adj','Người cao tuổi','We should respect the elderly.','Chúng ta nên tôn trọng người cao tuổi.'],
+    ['orphan','ɔːr.fən','n','Trẻ mồ côi','The orphan was adopted.','Đứa trẻ mồ côi được nhận nuôi.'],
+    ['nuclear family','njuː.kli.ər fæm.ɪ.li','n','Gia đình hạt nhân','Nuclear families are common today.','Gia đình hạt nhân phổ biến ngày nay.'],
+    ['extended family','ɪk.sten.dɪd fæm.ɪ.li','n','Đại gia đình','She lives with her extended family.','Cô ấy sống cùng đại gia đình.'],
+    ['single parent','sɪŋ.ɡəl per.ənt','n','Cha/Mẹ đơn thân','Being a single parent is hard.','Làm cha/mẹ đơn thân rất vất vả.'],
+    ['hometown','hoʊm.taʊn','n','Quê hương','I miss my hometown.','Tôi nhớ quê hương.'],
+    ['ancestor','æn.ses.tər','n','Tổ tiên','We honor our ancestors.','Chúng tôi tôn kính tổ tiên.'],
+  ],
+  home:[
+    ['bedroom','bed.ruːm','n','Phòng ngủ','I have a small bedroom.','Tôi có một phòng ngủ nhỏ.'],
+    ['kitchen','kɪtʃ.ɪn','n','Nhà bếp','Mom is cooking in the kitchen.','Mẹ đang nấu ăn trong bếp.'],
+    ['bathroom','bæθ.ruːm','n','Phòng tắm','The bathroom is clean.','Phòng tắm rất sạch.'],
+    ['living room','lɪv.ɪŋ ruːm','n','Phòng khách','We watch TV in the living room.','Chúng tôi xem TV trong phòng khách.'],
+    ['window','wɪn.doʊ','n','Cửa sổ','Open the window, please.','Xin hãy mở cửa sổ.'],
+    ['door','dɔːr','n','Cửa ra vào','Please close the door.','Hãy đóng cửa lại.'],
+    ['floor','flɔːr','n','Sàn nhà','The floor is dirty.','Sàn nhà bẩn rồi.'],
+    ['ceiling','siːl.ɪŋ','n','Trần nhà','The ceiling is very high.','Trần nhà rất cao.'],
+    ['wall','wɔːl','n','Bức tường','The wall is white.','Bức tường màu trắng.'],
+    ['furniture','fɜːr.nɪ.tʃər','n','Đồ nội thất','We bought new furniture.','Chúng tôi mua đồ nội thất mới.'],
+    ['sofa','soʊ.fə','n','Ghế sofa','The sofa is very comfortable.','Ghế sofa rất thoải mái.'],
+    ['table','teɪ.bəl','n','Bàn','Put it on the table.','Đặt lên bàn.'],
+    ['chair','tʃer','n','Ghế','Please have a seat on the chair.','Xin mời ngồi xuống ghế.'],
+    ['bed','bed','n','Giường','I sleep in a big bed.','Tôi ngủ trên chiếc giường lớn.'],
+    ['lamp','læmp','n','Đèn (bàn/đứng)','The lamp gives soft light.','Đèn bàn tạo ánh sáng dịu.'],
+    ['shelf','ʃelf','n','Kệ, giá sách','Books are on the shelf.','Sách ở trên kệ.'],
+    ['drawer','drɔːr','n','Ngăn kéo','The key is in the drawer.','Chìa khóa ở trong ngăn kéo.'],
+    ['curtain','kɜːr.tɪn','n','Rèm cửa','Please close the curtain.','Hãy kéo rèm lại.'],
+    ['mirror','mɪr.ər','n','Gương','She looked in the mirror.','Cô ấy nhìn vào gương.'],
+    ['refrigerator','rɪ.frɪdʒ.ər.eɪ.tər','n','Tủ lạnh','Put the food in the refrigerator.','Bỏ thức ăn vào tủ lạnh.'],
+    ['microwave','maɪ.krə.weɪv','n','Lò vi sóng','Heat it in the microwave.','Hâm nóng trong lò vi sóng.'],
+    ['oven','ʌv.ən','n','Lò nướng','Bake the cake in the oven.','Nướng bánh trong lò.'],
+    ['washing machine','wɒʃ.ɪŋ məˈʃiːn','n','Máy giặt','The washing machine is broken.','Máy giặt bị hỏng rồi.'],
+    ['air conditioner','er kən.dɪʃ.ən.ər','n','Điều hòa','Turn on the air conditioner.','Bật điều hòa lên.'],
+    ['fan','fæn','n','Quạt','It\'s hot, turn on the fan.','Trời nóng, bật quạt lên.'],
+    ['balcony','bæl.kə.ni','n','Ban công','She grows plants on the balcony.','Cô ấy trồng cây trên ban công.'],
+    ['garden','ɡɑːr.dən','n','Vườn','We have a beautiful garden.','Chúng tôi có một khu vườn đẹp.'],
+    ['roof','ruːf','n','Mái nhà','The roof needs repair.','Mái nhà cần sửa chữa.'],
+    ['garage','ɡə.rɑːʒ','n','Nhà để xe','The car is in the garage.','Xe hơi đang trong nhà để xe.'],
+    ['staircase','ster.keɪs','n','Cầu thang','Be careful on the staircase.','Cẩn thận khi đi cầu thang.'],
+    ['hallway','hɔːl.weɪ','n','Hành lang','The hallway is narrow.','Hành lang khá hẹp.'],
+    ['rent','rent','n','Tiền thuê nhà','The rent is expensive.','Tiền thuê nhà khá đắt.'],
+    ['landlord','lænd.lɔːrd','n','Chủ nhà','The landlord is very nice.','Chủ nhà rất tốt bụng.'],
+    ['neighbor','neɪ.bər','n','Hàng xóm','My neighbor is friendly.','Hàng xóm của tôi thân thiện.'],
+    ['repair','rɪ.per','v','Sửa chữa','I need to repair the door.','Tôi cần sửa cái cửa.'],
+    ['clean','kliːn','v','Dọn dẹp','Clean the house every week.','Dọn dẹp nhà mỗi tuần.'],
+    ['decorate','dek.ər.eɪt','v','Trang trí','We decorated the room with flowers.','Chúng tôi trang trí phòng bằng hoa.'],
+    ['storage','stɔːr.ɪdʒ','n','Kho chứa đồ','Put it in storage.','Cất vào kho đi.'],
+    ['utility','juː.tɪl.ɪ.ti','n','Tiện ích (điện, nước)','Utility bills are expensive.','Hóa đơn tiện ích khá tốn kém.'],
+    ['electricity','ɪ.lek.trɪs.ɪ.ti','n','Điện','The electricity is out.','Mất điện rồi.'],
+    ['plumber','plʌm.ər','n','Thợ sửa ống nước','Call the plumber.','Gọi thợ sửa ống nước đi.'],
+    ['lock','lɒk','n','Ổ khóa','The lock is broken.','Ổ khóa bị hỏng rồi.'],
+    ['key','kiː','n','Chìa khóa','I lost my key.','Tôi bị mất chìa khóa.'],
+    ['alarm','ə.lɑːrm','n','Báo động','Set the alarm for 6am.','Đặt báo thức lúc 6 giờ sáng.'],
+    ['mattress','mæt.rɪs','n','Đệm nằm','The mattress is very soft.','Đệm nằm rất mềm.'],
+    ['pillow','pɪl.oʊ','n','Gối','I need an extra pillow.','Tôi cần thêm một cái gối.'],
+    ['blanket','blæŋ.kɪt','n','Chăn','It\'s cold, bring the blanket.','Trời lạnh, lấy chăn ra.'],
+    ['towel','taʊ.əl','n','Khăn tắm','Use this towel.','Dùng chiếc khăn này.'],
+    ['soap','soʊp','n','Xà phòng','Wash your hands with soap.','Rửa tay bằng xà phòng.'],
+    ['trash','træʃ','n','Rác','Take out the trash.','Đổ rác đi.'],
+  ],
+  food:[
+    ['rice','raɪs','n','Cơm, gạo','I eat rice every day.','Tôi ăn cơm mỗi ngày.'],
+    ['noodle','nuː.dəl','n','Mì, bún, phở','I love noodle soup.','Tôi thích súp mì.'],
+    ['bread','bred','n','Bánh mì','I had bread for breakfast.','Tôi ăn bánh mì sáng.'],
+    ['egg','eɡ','n','Trứng','I boiled two eggs.','Tôi luộc hai quả trứng.'],
+    ['meat','miːt','n','Thịt','He doesn\'t eat meat.','Anh ấy không ăn thịt.'],
+    ['chicken','tʃɪk.ɪn','n','Thịt gà','Grilled chicken is delicious.','Gà nướng rất ngon.'],
+    ['fish','fɪʃ','n','Cá','She loves eating fish.','Cô ấy thích ăn cá.'],
+    ['vegetable','vedʒ.tə.bəl','n','Rau củ','Eat more vegetables.','Hãy ăn nhiều rau hơn.'],
+    ['fruit','fruːt','n','Trái cây','Fresh fruit is healthy.','Trái cây tươi rất tốt cho sức khỏe.'],
+    ['soup','suːp','n','Súp, canh','This soup is very hot.','Bát canh này rất nóng.'],
+    ['salad','sæl.əd','n','Salad','I had a salad for lunch.','Tôi ăn salad trưa.'],
+    ['dessert','dɪ.zɜːrt','n','Tráng miệng','We had cake for dessert.','Chúng tôi ăn bánh tráng miệng.'],
+    ['breakfast','brek.fəst','n','Bữa sáng','Breakfast is the most important meal.','Bữa sáng là bữa ăn quan trọng nhất.'],
+    ['lunch','lʌntʃ','n','Bữa trưa','Let\'s have lunch together.','Hãy cùng ăn trưa nhé.'],
+    ['dinner','dɪn.ər','n','Bữa tối','We have dinner at 7pm.','Chúng tôi ăn tối lúc 7 giờ.'],
+    ['snack','snæk','n','Đồ ăn vặt','I need a snack.','Tôi cần ăn vặt.'],
+    ['drink','drɪŋk','n','Đồ uống','What would you like to drink?','Bạn muốn uống gì?'],
+    ['water','wɔːtər','n','Nước','Drink more water.','Uống nhiều nước hơn.'],
+    ['coffee','kɒf.i','n','Cà phê','I drink coffee every morning.','Tôi uống cà phê mỗi sáng.'],
+    ['tea','tiː','n','Trà','Green tea is healthy.','Trà xanh rất tốt cho sức khỏe.'],
+    ['juice','dʒuːs','n','Nước ép','Orange juice is refreshing.','Nước cam rất sảng khoái.'],
+    ['milk','mɪlk','n','Sữa','Children need milk.','Trẻ em cần uống sữa.'],
+    ['recipe','res.ɪ.pi','n','Công thức nấu ăn','Do you have the recipe?','Bạn có công thức nấu ăn không?'],
+    ['ingredient','ɪn.ɡriː.di.ənt','n','Nguyên liệu','The main ingredient is fish sauce.','Nguyên liệu chính là nước mắm.'],
+    ['delicious','dɪ.lɪʃ.əs','adj','Rất ngon','This pho is delicious!','Phở này ngon quá!'],
+    ['spicy','spaɪ.si','adj','Cay','I can\'t eat spicy food.','Tôi không ăn được đồ cay.'],
+    ['sweet','swiːt','adj','Ngọt','This cake is very sweet.','Chiếc bánh này ngọt lắm.'],
+    ['sour','saʊər','adj','Chua','Tamarind is sour.','Me rất chua.'],
+    ['salty','sɔːl.ti','adj','Mặn','The soup is too salty.','Canh quá mặn.'],
+    ['fresh','freʃ','adj','Tươi, mới','I love fresh vegetables.','Tôi thích rau tươi.'],
+    ['cook','kʊk','v','Nấu ăn','She cooks very well.','Cô ấy nấu ăn rất giỏi.'],
+    ['fry','fraɪ','v','Chiên, xào','Fry the garlic first.','Phi tỏi trước.'],
+    ['boil','bɔɪl','v','Luộc, đun sôi','Boil the water first.','Đun sôi nước trước.'],
+    ['grill','ɡrɪl','v','Nướng','Grill the meat for 10 minutes.','Nướng thịt trong 10 phút.'],
+    ['steam','stiːm','v','Hấp','Steam the fish.','Hấp cá đi.'],
+    ['taste','teɪst','v','Nếm, nếm thử','Taste the soup first.','Nếm thử canh trước đi.'],
+    ['appetite','æp.ɪ.taɪt','n','Sự thèm ăn','I have no appetite today.','Hôm nay tôi không thấy đói.'],
+    ['serving','sɜːr.vɪŋ','n','Khẩu phần','One serving is enough.','Một khẩu phần là đủ.'],
+    ['portion','pɔːr.ʃən','n','Phần ăn','The portion is very large.','Phần ăn rất to.'],
+    ['calorie','kæl.ər.i','n','Calo','This food has many calories.','Món này nhiều calo lắm.'],
+    ['diet','daɪ.ət','n','Chế độ ăn','She is on a diet.','Cô ấy đang ăn kiêng.'],
+    ['allergy','æl.ər.dʒi','n','Dị ứng','I have a nut allergy.','Tôi bị dị ứng với hạt.'],
+    ['vegetarian','vedʒ.ɪ.ter.i.ən','adj','Ăn chay','She is vegetarian.','Cô ấy ăn chay.'],
+    ['organic','ɔːr.ɡæn.ɪk','adj','Hữu cơ','Organic food is healthier.','Thực phẩm hữu cơ lành mạnh hơn.'],
+    ['frozen','froʊ.zən','adj','Đông lạnh','Frozen food is convenient.','Đồ đông lạnh tiện lợi.'],
+    ['raw','rɔː','adj','Sống (chưa nấu)','Some people eat raw fish.','Một số người ăn cá sống.'],
+    ['leftovers','left.oʊ.vərz','n','Đồ ăn thừa','We ate the leftovers for lunch.','Chúng tôi ăn đồ thừa vào bữa trưa.'],
+    ['menu','men.juː','n','Thực đơn','What\'s on the menu?','Thực đơn hôm nay có gì?'],
+    ['order','ɔːr.dər','v','Gọi món','I\'d like to order, please.','Tôi muốn gọi món.'],
+    ['waiter','weɪ.tər','n','Bồi bàn','The waiter is very polite.','Người phục vụ rất lịch sự.'],
+  ],
+  work:[
+    ['job','dʒɒb','n','Công việc','I have a new job.','Tôi có công việc mới.'],
+    ['career','kə.rɪər','n','Sự nghiệp','She has a great career.','Cô ấy có sự nghiệp tuyệt vời.'],
+    ['office','ɒf.ɪs','n','Văn phòng','I work in an office.','Tôi làm việc trong văn phòng.'],
+    ['meeting','miːt.ɪŋ','n','Cuộc họp','We have a meeting at 9am.','Chúng tôi có cuộc họp lúc 9 giờ.'],
+    ['deadline','ded.laɪn','n','Hạn chót','The deadline is tomorrow.','Hạn chót là ngày mai.'],
+    ['salary','sæl.ər.i','n','Lương','My salary increased this year.','Lương tôi tăng năm nay.'],
+    ['promotion','prə.moʊ.ʃən','n','Thăng chức','She got a promotion.','Cô ấy được thăng chức.'],
+    ['interview','ɪn.tər.vjuː','n','Phỏng vấn','I have a job interview today.','Tôi có buổi phỏng vấn hôm nay.'],
+    ['resume','rez.ə.meɪ','n','CV, hồ sơ xin việc','Update your resume.','Cập nhật CV của bạn.'],
+    ['colleague','kɒl.iːɡ','n','Đồng nghiệp','My colleagues are friendly.','Đồng nghiệp của tôi rất thân thiện.'],
+    ['manager','mæn.ɪ.dʒər','n','Quản lý','My manager is very strict.','Quản lý của tôi rất nghiêm.'],
+    ['employee','ɪm.plɔɪ.iː','n','Nhân viên','The company has 100 employees.','Công ty có 100 nhân viên.'],
+    ['employer','ɪm.plɔɪ.ər','n','Người sử dụng lao động','The employer is very fair.','Người sử dụng lao động rất công bằng.'],
+    ['boss','bɒs','n','Sếp','My boss is always busy.','Sếp tôi luôn bận rộn.'],
+    ['project','prɒdʒ.ekt','n','Dự án','We are working on a big project.','Chúng tôi đang làm một dự án lớn.'],
+    ['report','rɪ.pɔːrt','n','Báo cáo','Submit the report by Friday.','Nộp báo cáo trước thứ Sáu.'],
+    ['presentation','prez.ən.teɪ.ʃən','n','Bài thuyết trình','She gave a great presentation.','Cô ấy có bài thuyết trình xuất sắc.'],
+    ['budget','bʌdʒ.ɪt','n','Ngân sách','The budget is limited.','Ngân sách bị giới hạn.'],
+    ['profit','prɒf.ɪt','n','Lợi nhuận','The profit increased by 20%.','Lợi nhuận tăng 20%.'],
+    ['client','klaɪ.ənt','n','Khách hàng','The client is satisfied.','Khách hàng hài lòng.'],
+    ['contract','kɒn.trækt','n','Hợp đồng','Sign the contract.','Ký hợp đồng.'],
+    ['negotiate','nɪ.ɡoʊ.ʃi.eɪt','v','Đàm phán','We need to negotiate the price.','Chúng tôi cần đàm phán giá.'],
+    ['task','tæsk','n','Nhiệm vụ','Complete the task on time.','Hoàn thành nhiệm vụ đúng hạn.'],
+    ['responsibility','rɪ.spɒn.sɪ.bɪl.ɪ.ti','n','Trách nhiệm','This is your responsibility.','Đây là trách nhiệm của bạn.'],
+    ['teamwork','tiːm.wɜːrk','n','Làm việc nhóm','Teamwork makes the dream work.','Làm việc nhóm tạo nên thành công.'],
+    ['overtime','oʊ.vər.taɪm','n','Làm thêm giờ','I worked overtime last night.','Tôi làm thêm giờ tối qua.'],
+    ['remote','rɪ.moʊt','adj','Làm việc từ xa','I work remotely from home.','Tôi làm việc từ xa tại nhà.'],
+    ['resign','rɪ.zaɪn','v','Từ chức, nghỉ việc','She resigned from her job.','Cô ấy đã nghỉ việc.'],
+    ['hire','haɪər','v','Tuyển dụng','We are hiring new staff.','Chúng tôi đang tuyển nhân viên mới.'],
+    ['retire','rɪ.taɪər','v','Nghỉ hưu','He retired at 60.','Anh ấy nghỉ hưu ở tuổi 60.'],
+    ['volunteer','vɒl.ən.tɪər','v','Tình nguyện','She volunteers on weekends.','Cô ấy tình nguyện vào cuối tuần.'],
+    ['freelance','friː.læns','adj','Làm tự do','He is a freelance designer.','Anh ấy là designer tự do.'],
+    ['skill','skɪl','n','Kỹ năng','Develop your communication skills.','Phát triển kỹ năng giao tiếp.'],
+    ['experience','ɪk.spɪər.i.əns','n','Kinh nghiệm','I have 5 years of experience.','Tôi có 5 năm kinh nghiệm.'],
+    ['qualification','kwɒl.ɪ.fɪ.keɪ.ʃən','n','Bằng cấp, chứng chỉ','She has many qualifications.','Cô ấy có nhiều bằng cấp.'],
+    ['internship','ɪn.tɜːrn.ʃɪp','n','Thực tập','I did an internship last summer.','Tôi thực tập hè vừa rồi.'],
+    ['network','net.wɜːrk','v','Xây dựng mạng lưới quan hệ','Network with industry professionals.','Xây dựng mạng lưới với các chuyên gia.'],
+    ['achieve','ə.tʃiːv','v','Đạt được','She achieved her goals.','Cô ấy đã đạt được mục tiêu.'],
+    ['productive','prə.dʌk.tɪv','adj','Năng suất','Be more productive!','Hãy năng suất hơn!'],
+    ['efficient','ɪ.fɪʃ.ənt','adj','Hiệu quả','Find an efficient way to work.','Tìm cách làm việc hiệu quả.'],
+    ['leadership','liː.dər.ʃɪp','n','Khả năng lãnh đạo','Good leadership is important.','Khả năng lãnh đạo tốt là quan trọng.'],
+    ['strategy','stræt.ə.dʒi','n','Chiến lược','We need a clear strategy.','Chúng tôi cần chiến lược rõ ràng.'],
+    ['revenue','rev.ə.njuː','n','Doanh thu','Revenue grew by 30%.','Doanh thu tăng 30%.'],
+    ['invoice','ɪn.vɔɪs','n','Hóa đơn','Send me the invoice.','Gửi cho tôi hóa đơn.'],
+    ['industry','ɪn.də.stri','n','Ngành công nghiệp','The tech industry is growing.','Ngành công nghệ đang phát triển.'],
+    ['entrepreneur','ɒn.trə.prə.nɜːr','n','Doanh nhân','She is a successful entrepreneur.','Cô ấy là doanh nhân thành đạt.'],
+    ['startup','stɑːrt.ʌp','n','Công ty khởi nghiệp','He works at a startup.','Anh ấy làm tại công ty khởi nghiệp.'],
+    ['corporation','kɔːr.pər.eɪ.ʃən','n','Tập đoàn','She works for a large corporation.','Cô ấy làm cho một tập đoàn lớn.'],
+    ['collaborate','kə.læb.ər.eɪt','v','Hợp tác','We collaborate with other teams.','Chúng tôi hợp tác với các nhóm khác.'],
+    ['innovate','ɪn.ə.veɪt','v','Đổi mới sáng tạo','We must innovate to survive.','Chúng ta phải đổi mới để tồn tại.'],
+  ],
+  health:[
+    ['doctor','dɒk.tər','n','Bác sĩ','I need to see a doctor.','Tôi cần gặp bác sĩ.'],
+    ['nurse','nɜːrs','n','Y tá','The nurse is very kind.','Y tá rất tốt bụng.'],
+    ['hospital','hɒs.pɪ.təl','n','Bệnh viện','He is in the hospital.','Anh ấy đang ở bệnh viện.'],
+    ['medicine','med.ɪ.sɪn','n','Thuốc','Take this medicine twice a day.','Uống thuốc này hai lần mỗi ngày.'],
+    ['symptom','sɪmp.təm','n','Triệu chứng','What are your symptoms?','Triệu chứng của bạn là gì?'],
+    ['fever','fiː.vər','n','Sốt','I have a fever.','Tôi bị sốt.'],
+    ['headache','hed.eɪk','n','Đau đầu','I have a terrible headache.','Tôi đau đầu kinh khủng.'],
+    ['cough','kɒf','n','Ho','I have been coughing all day.','Tôi ho cả ngày.'],
+    ['cold','koʊld','n','Cảm lạnh','I caught a cold.','Tôi bị cảm lạnh.'],
+    ['injury','ɪn.dʒər.i','n','Chấn thương','She has a knee injury.','Cô ấy bị chấn thương đầu gối.'],
+    ['pain','peɪn','n','Cơn đau','I feel pain in my back.','Tôi đau lưng.'],
+    ['surgery','sɜːr.dʒər.i','n','Phẫu thuật','He needs surgery.','Anh ấy cần phẫu thuật.'],
+    ['prescription','prɪ.skrɪp.ʃən','n','Đơn thuốc','Get this prescription filled.','Lấy thuốc theo đơn này.'],
+    ['appointment','ə.pɔɪnt.mənt','n','Lịch hẹn (bác sĩ)','I have a doctor\'s appointment.','Tôi có lịch hẹn với bác sĩ.'],
+    ['blood','blʌd','n','Máu','She donated blood.','Cô ấy hiến máu.'],
+    ['heart','hɑːrt','n','Tim','Heart disease is common.','Bệnh tim khá phổ biến.'],
+    ['lung','lʌŋ','n','Phổi','Smoking damages the lungs.','Hút thuốc làm tổn thương phổi.'],
+    ['bone','boʊn','n','Xương','He broke a bone.','Anh ấy gãy xương.'],
+    ['skin','skɪn','n','Da','Protect your skin from the sun.','Bảo vệ da khỏi ánh nắng.'],
+    ['immune','ɪ.mjuːn','adj','Miễn dịch','Keep your immune system strong.','Giữ cho hệ miễn dịch khỏe mạnh.'],
+    ['vaccine','væk.siːn','n','Vắc-xin','Get your vaccine!','Hãy tiêm vắc-xin!'],
+    ['diet','daɪ.ət','n','Chế độ ăn','A balanced diet is important.','Chế độ ăn cân bằng rất quan trọng.'],
+    ['exercise','ek.sər.saɪz','n','Tập thể dục','Exercise every day.','Tập thể dục mỗi ngày.'],
+    ['mental health','men.təl helθ','n','Sức khỏe tâm thần','Mental health is as important as physical health.','Sức khỏe tâm thần quan trọng như sức khỏe thể chất.'],
+    ['stress','stres','n','Căng thẳng','Reduce your stress.','Giảm bớt căng thẳng.'],
+    ['anxiety','æŋ.zaɪ.ɪ.ti','n','Lo âu','Anxiety affects many people.','Lo âu ảnh hưởng đến nhiều người.'],
+    ['depression','dɪ.preʃ.ən','n','Trầm cảm','Depression is a serious illness.','Trầm cảm là bệnh nghiêm trọng.'],
+    ['allergy','æl.ər.dʒi','n','Dị ứng','She has a peanut allergy.','Cô ấy bị dị ứng lạc.'],
+    ['chronic','krɒn.ɪk','adj','Mãn tính','Diabetes is a chronic disease.','Tiểu đường là bệnh mãn tính.'],
+    ['emergency','ɪ.mɜːr.dʒən.si','n','Cấp cứu, khẩn cấp','Call 115 in an emergency.','Gọi 115 trong trường hợp khẩn cấp.'],
+    ['ambulance','æm.bjə.ləns','n','Xe cứu thương','Call an ambulance!','Gọi xe cứu thương!'],
+    ['pharmacy','fɑːr.mə.si','n','Nhà thuốc','Buy medicine at the pharmacy.','Mua thuốc tại nhà thuốc.'],
+    ['checkup','tʃek.ʌp','n','Khám sức khỏe định kỳ','Get a regular checkup.','Khám sức khỏe định kỳ.'],
+    ['treatment','triːt.mənt','n','Điều trị','The treatment is working.','Việc điều trị đang có hiệu quả.'],
+    ['recover','rɪ.kʌv.ər','v','Hồi phục','She is recovering quickly.','Cô ấy đang hồi phục nhanh chóng.'],
+    ['diagnose','daɪ.əɡ.noʊz','v','Chẩn đoán','The doctor diagnosed flu.','Bác sĩ chẩn đoán cúm.'],
+    ['prevent','prɪ.vent','v','Phòng ngừa','Prevention is better than cure.','Phòng bệnh hơn chữa bệnh.'],
+    ['hygiene','haɪ.dʒiːn','n','Vệ sinh','Good hygiene prevents illness.','Vệ sinh tốt giúp phòng bệnh.'],
+    ['nutrition','njuː.trɪʃ.ən','n','Dinh dưỡng','Good nutrition is key to health.','Dinh dưỡng tốt là chìa khóa sức khỏe.'],
+    ['vitamin','vaɪ.tə.mɪn','n','Vitamin','Take your vitamins daily.','Uống vitamin mỗi ngày.'],
+    ['wound','wuːnd','n','Vết thương','Clean the wound.','Rửa sạch vết thương.'],
+    ['bandage','bæn.dɪdʒ','n','Băng bó','Put a bandage on the cut.','Băng vết thương lại.'],
+    ['disabled','dɪ.seɪ.bəld','adj','Khuyết tật','He is physically disabled.','Anh ấy bị khuyết tật vận động.'],
+    ['blind','blaɪnd','adj','Mù','She is blind in one eye.','Cô ấy bị mù một mắt.'],
+    ['deaf','def','adj','Điếc','He is deaf in one ear.','Anh ấy bị điếc một tai.'],
+    ['pregnant','preɡ.nənt','adj','Mang thai','She is seven months pregnant.','Cô ấy mang thai bảy tháng.'],
+    ['overweight','oʊ.vər.weɪt','adj','Thừa cân','Being overweight is unhealthy.','Thừa cân không tốt cho sức khỏe.'],
+    ['obese','oʊ.biːs','adj','Béo phì','Obesity is a health issue.','Béo phì là vấn đề sức khỏe.'],
+    ['calories','kæl.ər.iːz','n','Calo','Count your calories.','Đếm lượng calo của bạn.'],
+    ['meditation','med.ɪ.teɪ.ʃən','n','Thiền định','Meditation reduces stress.','Thiền định giảm căng thẳng.'],
+  ],
+  travel:[
+    ['passport','pæs.pɔːrt','n','Hộ chiếu','Don\'t forget your passport.','Đừng quên hộ chiếu.'],
+    ['visa','viː.zə','n','Thị thực','I need a visa to enter.','Tôi cần thị thực để nhập cảnh.'],
+    ['flight','flaɪt','n','Chuyến bay','My flight is at 8am.','Chuyến bay của tôi lúc 8 giờ sáng.'],
+    ['airport','er.pɔːrt','n','Sân bay','Let\'s go to the airport.','Hãy đến sân bay.'],
+    ['hotel','hoʊ.tel','n','Khách sạn','I booked a hotel room.','Tôi đặt phòng khách sạn.'],
+    ['suitcase','suːt.keɪs','n','Va li','My suitcase is too heavy.','Va li của tôi quá nặng.'],
+    ['ticket','tɪk.ɪt','n','Vé','I bought a round-trip ticket.','Tôi mua vé khứ hồi.'],
+    ['destination','des.tɪ.neɪ.ʃən','n','Điểm đến','Paris is my dream destination.','Paris là điểm đến trong mơ của tôi.'],
+    ['tourist','tʊər.ɪst','n','Khách du lịch','Many tourists visit Vietnam.','Nhiều khách du lịch đến Việt Nam.'],
+    ['tour','tʊər','n','Chuyến tham quan','We booked a city tour.','Chúng tôi đặt tour tham quan thành phố.'],
+    ['guide','ɡaɪd','n','Hướng dẫn viên','The guide was very helpful.','Hướng dẫn viên rất nhiệt tình.'],
+    ['map','mæp','n','Bản đồ','Let me check the map.','Để tôi xem bản đồ.'],
+    ['customs','kʌs.təmz','n','Hải quan','Pass through customs.','Qua cửa hải quan.'],
+    ['currency','kɜːr.ən.si','n','Tiền tệ','What\'s the local currency?','Tiền tệ địa phương là gì?'],
+    ['exchange','ɪk.stʃeɪndʒ','v','Đổi tiền','Where can I exchange money?','Tôi có thể đổi tiền ở đâu?'],
+    ['reservation','rez.ər.veɪ.ʃən','n','Đặt chỗ','I have a reservation.','Tôi có đặt chỗ.'],
+    ['check in','tʃek ɪn','v','Làm thủ tục nhận phòng','Check in at the front desk.','Làm thủ tục ở lễ tân.'],
+    ['check out','tʃek aʊt','v','Trả phòng','Check out time is 12pm.','Giờ trả phòng là 12 giờ trưa.'],
+    ['luggage','lʌɡ.ɪdʒ','n','Hành lý','My luggage is lost.','Hành lý của tôi bị mất.'],
+    ['itinerary','aɪ.tɪn.ər.er.i','n','Lịch trình','Here is our itinerary.','Đây là lịch trình của chúng tôi.'],
+    ['souvenir','suː.və.nɪər','n','Đồ lưu niệm','I bought many souvenirs.','Tôi mua nhiều đồ lưu niệm.'],
+    ['landmark','lænd.mɑːrk','n','Điểm nổi bật','The Eiffel Tower is a famous landmark.','Tháp Eiffel là điểm nổi bật.'],
+    ['museum','mjuː.ziː.əm','n','Bảo tàng','Let\'s visit the museum.','Hãy tham quan bảo tàng.'],
+    ['monument','mɒn.jə.mənt','n','Tượng đài, công trình lịch sử','The monument is beautiful.','Tượng đài rất đẹp.'],
+    ['beach','biːtʃ','n','Bãi biển','We spent a week at the beach.','Chúng tôi dành một tuần ở bãi biển.'],
+    ['mountain','maʊn.tɪn','n','Núi','The mountain is very high.','Ngọn núi rất cao.'],
+    ['jungle','dʒʌŋ.ɡəl','n','Rừng nhiệt đới','We trekked through the jungle.','Chúng tôi đi bộ qua rừng nhiệt đới.'],
+    ['cruise','kruːz','n','Du thuyền','We went on a cruise.','Chúng tôi đi du thuyền.'],
+    ['backpack','bæk.pæk','n','Ba lô','She travels with a backpack.','Cô ấy đi du lịch với ba lô.'],
+    ['hostel','hɒs.təl','n','Nhà trọ du lịch','The hostel is cheap and clean.','Nhà trọ rẻ và sạch.'],
+    ['transport','træns.pɔːrt','n','Phương tiện vận chuyển','Public transport is convenient.','Phương tiện công cộng tiện lợi.'],
+    ['delay','dɪ.leɪ','n','Trì hoãn','The flight is delayed.','Chuyến bay bị trễ.'],
+    ['cancel','kæn.səl','v','Hủy bỏ','The tour was cancelled.','Chuyến tham quan bị hủy.'],
+    ['boarding pass','bɔːr.dɪŋ pæs','n','Thẻ lên máy bay','Show your boarding pass.','Cho xem thẻ lên máy bay.'],
+    ['departure','dɪ.pɑːr.tʃər','n','Khởi hành','Departure is at gate 12.','Khởi hành ở cổng 12.'],
+    ['arrival','ə.raɪ.vəl','n','Đến nơi','The arrival time is 3pm.','Giờ đến là 3 giờ chiều.'],
+    ['transit','træn.zɪt','n','Quá cảnh','I have a transit in Singapore.','Tôi quá cảnh ở Singapore.'],
+    ['adventure','əd.ven.tʃər','n','Cuộc phiêu lưu','We had a great adventure.','Chúng tôi có cuộc phiêu lưu tuyệt vời.'],
+    ['explore','ɪk.splɔːr','v','Khám phá','Let\'s explore the city.','Hãy cùng khám phá thành phố.'],
+    ['navigate','næv.ɪ.ɡeɪt','v','Điều hướng','Use GPS to navigate.','Dùng GPS để điều hướng.'],
+    ['jet lag','dʒet læɡ','n','Lệch múi giờ','I have terrible jet lag.','Tôi bị lệch múi giờ kinh khủng.'],
+    ['local','loʊ.kəl','adj','Địa phương','Try the local food!','Hãy thử đồ ăn địa phương!'],
+    ['international','ɪn.tər.næʃ.ən.əl','adj','Quốc tế','This is an international airport.','Đây là sân bay quốc tế.'],
+    ['domestic','də.mes.tɪk','adj','Trong nước','This is a domestic flight.','Đây là chuyến bay nội địa.'],
+    ['immigration','ɪm.ɪ.ɡreɪ.ʃən','n','Xuất nhập cảnh','Fill in the immigration form.','Điền vào mẫu xuất nhập cảnh.'],
+    ['insurance','ɪn.ʃʊər.əns','n','Bảo hiểm','Buy travel insurance.','Mua bảo hiểm du lịch.'],
+    ['hostel','hɒs.təl','n','Nhà trọ','Stay in a hostel to save money.','Ở nhà trọ để tiết kiệm tiền.'],
+    ['guide book','ɡaɪd bʊk','n','Sách hướng dẫn du lịch','I bought a guide book.','Tôi mua sách hướng dẫn du lịch.'],
+    ['currency','kɜːr.ən.si','n','Ngoại tệ','Change your currency first.','Đổi ngoại tệ trước.'],
+    ['weather','weð.ər','n','Thời tiết','Check the weather before going.','Kiểm tra thời tiết trước khi đi.'],
+  ],
+  shop:[
+    ['price','praɪs','n','Giá','What is the price?','Giá bao nhiêu vậy?'],
+    ['discount','dɪs.kaʊnt','n','Giảm giá','I got a 20% discount.','Tôi được giảm 20%.'],
+    ['sale','seɪl','n','Đợt giảm giá','There\'s a big sale today.','Hôm nay có đợt giảm giá lớn.'],
+    ['receipt','rɪ.siːt','n','Hóa đơn, biên lai','Keep your receipt.','Giữ hóa đơn lại.'],
+    ['refund','riː.fʌnd','n','Hoàn tiền','Can I get a refund?','Tôi có thể hoàn tiền không?'],
+    ['cashier','kæ.ʃɪər','n','Thu ngân','Pay at the cashier.','Thanh toán tại quầy thu ngân.'],
+    ['credit card','kred.ɪt kɑːrd','n','Thẻ tín dụng','Do you accept credit cards?','Bạn có chấp nhận thẻ tín dụng không?'],
+    ['cash','kæʃ','n','Tiền mặt','I only have cash.','Tôi chỉ có tiền mặt.'],
+    ['shopping cart','ʃɒp.ɪŋ kɑːrt','n','Giỏ hàng','My shopping cart is full.','Giỏ hàng của tôi đầy rồi.'],
+    ['checkout','tʃek.aʊt','n','Thanh toán','Go to the checkout counter.','Đến quầy thanh toán.'],
+    ['size','saɪz','n','Kích cỡ','What size do you wear?','Bạn mặc cỡ bao nhiêu?'],
+    ['try on','traɪ ɒn','v','Mặc thử','Can I try this on?','Tôi có thể mặc thử không?'],
+    ['fitting room','fɪt.ɪŋ ruːm','n','Phòng thử đồ','The fitting room is there.','Phòng thử đồ ở đó.'],
+    ['brand','brænd','n','Thương hiệu','I prefer this brand.','Tôi thích thương hiệu này hơn.'],
+    ['quality','kwɒl.ɪ.ti','n','Chất lượng','The quality is excellent.','Chất lượng xuất sắc.'],
+    ['bargain','bɑːr.ɡɪn','n','Món hời','That\'s a real bargain!','Đó là một món hời thật sự!'],
+    ['vendor','ven.dər','n','Người bán hàng','Ask the vendor.','Hỏi người bán hàng.'],
+    ['market','mɑːr.kɪt','n','Chợ','She loves the local market.','Cô ấy thích chợ địa phương.'],
+    ['supermarket','suː.pər.mɑːr.kɪt','n','Siêu thị','I shop at the supermarket.','Tôi mua hàng ở siêu thị.'],
+    ['mall','mɔːl','n','Trung tâm thương mại','Let\'s go to the mall.','Hãy đến trung tâm thương mại.'],
+    ['online shopping','ɒn.laɪn ʃɒp.ɪŋ','n','Mua sắm online','Online shopping is convenient.','Mua sắm online rất tiện.'],
+    ['delivery','dɪ.lɪv.ər.i','n','Giao hàng','The delivery took 3 days.','Giao hàng mất 3 ngày.'],
+    ['return','rɪ.tɜːrn','v','Trả lại hàng','I need to return this item.','Tôi cần trả lại món này.'],
+    ['exchange','ɪk.stʃeɪndʒ','v','Đổi hàng','Can I exchange this?','Tôi có thể đổi cái này không?'],
+    ['warranty','wɒr.ən.ti','n','Bảo hành','The warranty is 1 year.','Bảo hành 1 năm.'],
+    ['budget','bʌdʒ.ɪt','n','Ngân sách mua sắm','Stick to your budget.','Giữ trong ngân sách.'],
+    ['impulse buy','ɪm.pʌls baɪ','n','Mua bốc đồng','I made an impulse buy.','Tôi mua bốc đồng.'],
+    ['comparison','kəm.pær.ɪ.sən','n','So sánh','Make a comparison before buying.','So sánh trước khi mua.'],
+    ['coupon','kuː.pɒn','n','Phiếu giảm giá','I used a coupon.','Tôi dùng phiếu giảm giá.'],
+    ['stock','stɒk','n','Hàng tồn kho','This item is out of stock.','Mặt hàng này hết hàng rồi.'],
+    ['pre-order','priː.ɔːr.dər','v','Đặt trước','Pre-order now to save.','Đặt trước để tiết kiệm.'],
+    ['wholesale','hoʊl.seɪl','adj','Bán sỉ','We buy at wholesale price.','Chúng tôi mua theo giá sỉ.'],
+    ['retail','riː.teɪl','adj','Bán lẻ','The retail price is higher.','Giá bán lẻ cao hơn.'],
+    ['negotiable','nɪ.ɡoʊ.ʃi.ə.bəl','adj','Có thể thương lượng','Is the price negotiable?','Giá có thể thương lượng không?'],
+    ['affordable','ə.fɔːr.də.bəl','adj','Giá cả phải chăng','This is very affordable.','Cái này giá cả phải chăng.'],
+    ['expensive','ɪk.spen.sɪv','adj','Đắt tiền','This bag is too expensive.','Chiếc túi này quá đắt.'],
+    ['cheap','tʃiːp','adj','Rẻ','This shirt is very cheap.','Chiếc áo này rất rẻ.'],
+    ['invest','ɪn.vest','v','Đầu tư','Invest in quality products.','Đầu tư vào sản phẩm chất lượng.'],
+    ['purchase','pɜːr.tʃəs','v','Mua hàng','I purchased this online.','Tôi mua cái này online.'],
+    ['browse','braʊz','v','Xem lướt, duyệt qua','I\'m just browsing, thanks.','Tôi chỉ xem thôi, cảm ơn.'],
+    ['packaging','pæk.ɪ.dʒɪŋ','n','Bao bì, đóng gói','The packaging is eco-friendly.','Bao bì thân thiện với môi trường.'],
+    ['authentic','ɔː.θen.tɪk','adj','Chính hãng, xác thực','Is this product authentic?','Sản phẩm này có chính hãng không?'],
+    ['counterfeit','kaʊn.tər.fɪt','adj','Hàng giả','Avoid counterfeit products.','Tránh mua hàng giả.'],
+    ['installment','ɪ.stɔːl.mənt','n','Trả góp','Pay in installments.','Trả góp nhé.'],
+    ['promotion','prə.moʊ.ʃən','n','Khuyến mãi','There is a promotion this week.','Tuần này có khuyến mãi.'],
+    ['limited edition','lɪm.ɪ.tɪd ɪ.dɪʃ.ən','n','Phiên bản giới hạn','This is a limited edition.','Đây là phiên bản giới hạn.'],
+    ['membership','mem.bər.ʃɪp','n','Thẻ thành viên','Use your membership card.','Dùng thẻ thành viên của bạn.'],
+    ['loyalty','lɔɪ.əl.ti','n','Lòng trung thành','Earn loyalty points.','Tích điểm trung thành.'],
+    ['review','rɪ.vjuː','n','Đánh giá sản phẩm','Read the reviews first.','Đọc đánh giá trước.'],
+    ['rating','reɪ.tɪŋ','n','Xếp hạng','This product has a 5-star rating.','Sản phẩm này xếp hạng 5 sao.'],
+  ],
+  nature:[
+    ['tree','triː','n','Cây cối','Plant more trees.','Hãy trồng nhiều cây hơn.'],
+    ['flower','flaʊər','n','Hoa','The flowers are beautiful.','Những bông hoa rất đẹp.'],
+    ['river','rɪv.ər','n','Sông','The Mekong River is long.','Sông Mê Kông rất dài.'],
+    ['lake','leɪk','n','Hồ','Let\'s swim in the lake.','Hãy bơi trong hồ.'],
+    ['ocean','oʊ.ʃən','n','Đại dương','The ocean is vast.','Đại dương rất bao la.'],
+    ['mountain','maʊn.tɪn','n','Núi','The mountains are covered in snow.','Những ngọn núi phủ đầy tuyết.'],
+    ['forest','fɒr.ɪst','n','Rừng','Walk in the forest.','Đi dạo trong rừng.'],
+    ['desert','dez.ər t','n','Sa mạc','The Sahara is a hot desert.','Sa mạc Sahara rất nóng.'],
+    ['island','aɪ.lənd','n','Đảo','We visited a beautiful island.','Chúng tôi thăm một hòn đảo đẹp.'],
+    ['cloud','klaʊd','n','Mây','Dark clouds mean rain.','Mây đen báo hiệu mưa.'],
+    ['rain','reɪn','n','Mưa','It rained all day.','Trời mưa cả ngày.'],
+    ['snow','snoʊ','n','Tuyết','Children love playing in the snow.','Trẻ em thích chơi trong tuyết.'],
+    ['wind','wɪnd','n','Gió','The wind is very strong.','Gió rất mạnh.'],
+    ['storm','stɔːrm','n','Bão','The storm is coming.','Bão đang đến.'],
+    ['earthquake','ɜːrθ.kweɪk','n','Động đất','The earthquake was scary.','Trận động đất thật đáng sợ.'],
+    ['flood','flʌd','n','Lũ lụt','The flood damaged the village.','Lũ lụt làm hỏng ngôi làng.'],
+    ['volcano','vɒl.keɪ.noʊ','n','Núi lửa','The volcano erupted.','Núi lửa phun trào.'],
+    ['wildlife','waɪld.laɪf','n','Động vật hoang dã','Protect the wildlife.','Bảo vệ động vật hoang dã.'],
+    ['species','spiː.ʃiːz','n','Loài','Many species are endangered.','Nhiều loài đang có nguy cơ tuyệt chủng.'],
+    ['climate','klaɪ.mɪt','n','Khí hậu','Climate change is a big issue.','Biến đổi khí hậu là vấn đề lớn.'],
+    ['environment','ɪn.vaɪ.ərn.mənt','n','Môi trường','Protect the environment.','Bảo vệ môi trường.'],
+    ['pollution','pə.luː.ʃən','n','Ô nhiễm','Air pollution is dangerous.','Ô nhiễm không khí rất nguy hiểm.'],
+    ['recycle','riː.saɪ.kəl','v','Tái chế','Recycle your waste.','Tái chế rác thải của bạn.'],
+    ['renewable','rɪ.njuː.ə.bəl','adj','Tái tạo được','Use renewable energy.','Sử dụng năng lượng tái tạo.'],
+    ['fossil fuel','fɒs.əl fjuːəl','n','Nhiên liệu hóa thạch','We must reduce fossil fuels.','Chúng ta phải giảm dùng nhiên liệu hóa thạch.'],
+    ['solar','soʊ.lər','adj','Thuộc mặt trời','Solar energy is clean.','Năng lượng mặt trời sạch.'],
+    ['season','siː.zən','n','Mùa','There are four seasons.','Có bốn mùa trong năm.'],
+    ['sunrise','sʌn.raɪz','n','Bình minh','The sunrise is beautiful.','Bình minh thật đẹp.'],
+    ['sunset','sʌn.set','n','Hoàng hôn','Watch the sunset on the beach.','Ngắm hoàng hôn trên bãi biển.'],
+    ['tide','taɪd','n','Thủy triều','The tide is coming in.','Thủy triều đang lên.'],
+    ['waterfall','wɔː.tər.fɔːl','n','Thác nước','The waterfall is amazing.','Thác nước thật kỳ diệu.'],
+    ['cave','keɪv','n','Hang động','We explored the cave.','Chúng tôi khám phá hang động.'],
+    ['cliff','klɪf','n','Vách đá','Don\'t stand near the cliff.','Đừng đứng gần vách đá.'],
+    ['valley','væl.i','n','Thung lũng','The valley is lush and green.','Thung lũng xanh tươi.'],
+    ['plain','pleɪn','n','Đồng bằng','The plain stretches far.','Đồng bằng trải dài xa tít.'],
+    ['glacier','ɡleɪ.ʃər','n','Sông băng','Glaciers are melting.','Các sông băng đang tan chảy.'],
+    ['atmosphere','æt.mə.sfɪər','n','Khí quyển','The atmosphere protects Earth.','Khí quyển bảo vệ Trái Đất.'],
+    ['habitat','hæb.ɪ.tæt','n','Môi trường sống','Deforestation destroys habitats.','Phá rừng phá hủy môi trường sống.'],
+    ['endangered','ɪn.deɪn.dʒərd','adj','Có nguy cơ tuyệt chủng','Tigers are endangered.','Hổ đang có nguy cơ tuyệt chủng.'],
+    ['extinct','ɪk.stɪŋkt','adj','Đã tuyệt chủng','Dinosaurs are extinct.','Khủng long đã tuyệt chủng.'],
+    ['conservation','kɒn.sər.veɪ.ʃən','n','Bảo tồn','Conservation is important.','Bảo tồn rất quan trọng.'],
+    ['biodiversity','baɪ.oʊ.daɪ.vɜːr.sɪ.ti','n','Đa dạng sinh học','Protect biodiversity.','Bảo vệ đa dạng sinh học.'],
+    ['ecosystem','iː.koʊ.sɪs.təm','n','Hệ sinh thái','The ecosystem is fragile.','Hệ sinh thái rất mỏng manh.'],
+    ['predator','pred.ə.tər','n','Động vật ăn thịt','Lions are powerful predators.','Sư tử là loài ăn thịt mạnh mẽ.'],
+    ['prey','preɪ','n','Con mồi','Rabbits are prey for foxes.','Thỏ là con mồi của cáo.'],
+    ['migrate','maɪ.ɡreɪt','v','Di cư','Birds migrate in winter.','Chim di cư vào mùa đông.'],
+    ['hibernate','haɪ.bər.neɪt','v','Ngủ đông','Bears hibernate in winter.','Gấu ngủ đông vào mùa đông.'],
+    ['bloom','bluːm','v','Nở hoa','Flowers bloom in spring.','Hoa nở vào mùa xuân.'],
+    ['drought','draʊt','n','Hạn hán','Drought affects food production.','Hạn hán ảnh hưởng sản xuất lương thực.'],
+    ['humidity','hjuː.mɪd.ɪ.ti','n','Độ ẩm','High humidity makes it uncomfortable.','Độ ẩm cao khiến khó chịu.'],
+  ],
+  emotion:[
+    ['happy','hæp.i','adj','Vui vẻ, hạnh phúc','I am very happy today.','Hôm nay tôi rất vui.'],
+    ['sad','sæd','adj','Buồn','She looks sad today.','Cô ấy trông buồn hôm nay.'],
+    ['angry','æŋ.ɡri','adj','Tức giận','Don\'t be angry.','Đừng tức giận.'],
+    ['excited','ɪk.saɪt.ɪd','adj','Phấn khích','I\'m excited about the trip.','Tôi rất phấn khích về chuyến đi.'],
+    ['scared','skerd','adj','Sợ hãi','I\'m scared of spiders.','Tôi sợ nhện.'],
+    ['surprised','sər.praɪzd','adj','Ngạc nhiên','I was surprised by the news.','Tôi ngạc nhiên trước tin tức đó.'],
+    ['bored','bɔːrd','adj','Chán','I\'m bored at home.','Tôi chán ở nhà.'],
+    ['tired','taɪərd','adj','Mệt mỏi','I\'m very tired after work.','Tôi rất mệt sau giờ làm việc.'],
+    ['nervous','nɜːr.vəs','adj','Lo lắng, hồi hộp','I feel nervous before the exam.','Tôi hồi hộp trước kỳ thi.'],
+    ['confident','kɒn.fɪ.dənt','adj','Tự tin','Be more confident!','Hãy tự tin hơn!'],
+    ['proud','praʊd','adj','Tự hào','I\'m proud of you.','Tôi tự hào về bạn.'],
+    ['embarrassed','ɪm.bær.əst','adj','Xấu hổ','I was embarrassed by my mistake.','Tôi xấu hổ vì lỗi lầm của mình.'],
+    ['jealous','dʒel.əs','adj','Ghen tuông, đố kỵ','Don\'t be jealous.','Đừng ghen tuông.'],
+    ['lonely','loʊn.li','adj','Cô đơn','She feels lonely.','Cô ấy cảm thấy cô đơn.'],
+    ['grateful','ɡreɪt.fəl','adj','Biết ơn','I\'m grateful for your help.','Tôi biết ơn sự giúp đỡ của bạn.'],
+    ['frustrated','frʌs.treɪ.tɪd','adj','Bực bội','I\'m frustrated with this problem.','Tôi bực bội với vấn đề này.'],
+    ['hopeful','hoʊp.fəl','adj','Hy vọng','I\'m hopeful about the future.','Tôi hy vọng về tương lai.'],
+    ['disappointed','dɪs.ə.pɔɪn.tɪd','adj','Thất vọng','I was disappointed by the result.','Tôi thất vọng về kết quả.'],
+    ['anxious','æŋk.ʃəs','adj','Lo âu','She feels anxious before the test.','Cô ấy lo âu trước bài kiểm tra.'],
+    ['calm','kɑːm','adj','Bình tĩnh','Stay calm in emergencies.','Bình tĩnh trong tình huống khẩn cấp.'],
+    ['joyful','dʒɔɪ.fəl','adj','Vui mừng','She was joyful at the news.','Cô ấy vui mừng khi nghe tin.'],
+    ['miserable','mɪz.ər.ə.bəl','adj','Khổ sở','He feels miserable today.','Anh ấy cảm thấy khổ sở hôm nay.'],
+    ['content','kən.tent','adj','Mãn nguyện','I am content with my life.','Tôi mãn nguyện với cuộc sống.'],
+    ['curious','kjʊər.i.əs','adj','Tò mò','Children are naturally curious.','Trẻ em thường tò mò.'],
+    ['enthusiastic','ɪn.θjuː.zi.æs.tɪk','adj','Nhiệt tình','She is enthusiastic about learning.','Cô ấy rất nhiệt tình trong việc học.'],
+    ['overwhelmed','oʊ.vər.welmd','adj','Choáng ngợp','I feel overwhelmed with work.','Tôi cảm thấy choáng ngợp với công việc.'],
+    ['regret','rɪ.ɡret','v','Hối hận','I regret my decision.','Tôi hối hận về quyết định của mình.'],
+    ['forgive','fər.ɡɪv','v','Tha thứ','Forgive and forget.','Hãy tha thứ và bỏ qua.'],
+    ['express','ɪk.spres','v','Bày tỏ','Express your feelings freely.','Hãy bày tỏ cảm xúc tự do.'],
+    ['mood','muːd','n','Tâm trạng','I\'m in a good mood today.','Hôm nay tôi tâm trạng tốt.'],
+    ['emotion','ɪ.moʊ.ʃən','n','Cảm xúc','Emotions are hard to control.','Cảm xúc khó kiểm soát.'],
+    ['sympathy','sɪm.pə.θi','n','Sự đồng cảm','Show sympathy to others.','Hãy đồng cảm với người khác.'],
+    ['empathy','em.pə.θi','n','Sự thấu cảm','Empathy is a great quality.','Thấu cảm là phẩm chất tuyệt vời.'],
+    ['optimistic','ɒp.tɪ.mɪs.tɪk','adj','Lạc quan','Stay optimistic.','Hãy giữ tinh thần lạc quan.'],
+    ['pessimistic','pes.ɪ.mɪs.tɪk','adj','Bi quan','Don\'t be pessimistic.','Đừng bi quan.'],
+    ['patient','peɪ.ʃənt','adj','Kiên nhẫn','Be patient and wait.','Hãy kiên nhẫn và chờ đợi.'],
+    ['courage','kɜːr.ɪdʒ','n','Lòng dũng cảm','Have the courage to try.','Hãy có dũng cảm để thử.'],
+    ['passion','pæʃ.ən','n','Đam mê','Follow your passion.','Theo đuổi đam mê của bạn.'],
+    ['grief','ɡriːf','n','Nỗi buồn, đau thương','She is grieving the loss.','Cô ấy đang đau buồn vì mất mát.'],
+    ['nostalgia','nɒ.stæl.dʒə','n','Nỗi nhớ','I feel nostalgia for my hometown.','Tôi cảm thấy nhớ quê hương.'],
+    ['envy','en.vi','n','Sự ghen tị','Envy can be destructive.','Ghen tị có thể gây hại.'],
+    ['shame','ʃeɪm','n','Sự xấu hổ','He felt great shame.','Anh ấy cảm thấy rất xấu hổ.'],
+    ['guilt','ɡɪlt','n','Sự tội lỗi','She felt guilt for lying.','Cô ấy cảm thấy tội lỗi vì nói dối.'],
+    ['relief','rɪ.liːf','n','Sự nhẹ nhõm','What a relief!','Thật nhẹ nhõm!'],
+    ['admire','əd.maɪər','v','Ngưỡng mộ','I admire your courage.','Tôi ngưỡng mộ lòng dũng cảm của bạn.'],
+    ['inspire','ɪn.spaɪər','v','Truyền cảm hứng','She inspires everyone around her.','Cô ấy truyền cảm hứng cho mọi người.'],
+    ['comfort','kʌm.fərt','v','An ủi, vỗ về','She comforted the crying child.','Cô ấy an ủi đứa trẻ đang khóc.'],
+    ['overcome','oʊ.vər.kʌm','v','Vượt qua','Overcome your fears.','Vượt qua nỗi sợ của bạn.'],
+    ['resilience','rɪ.zɪl.i.əns','n','Sức bền, khả năng phục hồi','Resilience helps you bounce back.','Sức bền giúp bạn phục hồi.'],
+    ['well-being','wel.biːɪŋ','n','Sức khỏe và hạnh phúc','Focus on your well-being.','Tập trung vào sức khỏe và hạnh phúc.'],
+  ],
+  tech:[
+    ['smartphone','smɑːrt.foʊn','n','Điện thoại thông minh','I need a new smartphone.','Tôi cần mua điện thoại mới.'],
+    ['laptop','læp.tɒp','n','Máy tính xách tay','My laptop is slow.','Laptop của tôi chậm quá.'],
+    ['internet','ɪn.tər.net','n','Internet','The internet is down.','Internet bị mất kết nối.'],
+    ['password','pæs.wɜːrd','n','Mật khẩu','Change your password regularly.','Thay mật khẩu thường xuyên.'],
+    ['app','æp','n','Ứng dụng','Download this app.','Tải ứng dụng này.'],
+    ['software','sɒft.wer','n','Phần mềm','Update your software.','Cập nhật phần mềm.'],
+    ['hardware','hɑːrd.wer','n','Phần cứng','The hardware needs repair.','Phần cứng cần sửa chữa.'],
+    ['data','deɪ.tə','n','Dữ liệu','Back up your data.','Sao lưu dữ liệu của bạn.'],
+    ['cloud','klaʊd','n','Đám mây (lưu trữ)','Store files in the cloud.','Lưu trữ tập tin trên đám mây.'],
+    ['download','daʊn.loʊd','v','Tải xuống','Download the file.','Tải xuống tập tin.'],
+    ['upload','ʌp.loʊd','v','Tải lên','Upload the photo.','Tải ảnh lên.'],
+    ['network','net.wɜːrk','n','Mạng lưới','Connect to the network.','Kết nối vào mạng.'],
+    ['wifi','waɪ.faɪ','n','Wi-Fi','What is the WiFi password?','Mật khẩu WiFi là gì?'],
+    ['bluetooth','bluː.tuːθ','n','Bluetooth','Connect via Bluetooth.','Kết nối qua Bluetooth.'],
+    ['battery','bæt.ər.i','n','Pin','My battery is dead.','Pin của tôi hết rồi.'],
+    ['charger','tʃɑːr.dʒər','n','Bộ sạc','I forgot my charger.','Tôi quên sạc điện thoại.'],
+    ['screen','skriːn','n','Màn hình','The screen is cracked.','Màn hình bị vỡ rồi.'],
+    ['keyboard','kiː.bɔːrd','n','Bàn phím','The keyboard is dirty.','Bàn phím bẩn rồi.'],
+    ['camera','kæm.ər.ə','n','Máy ảnh','Take a photo with the camera.','Chụp ảnh bằng máy ảnh.'],
+    ['artificial intelligence','ɑːr.tɪ.fɪʃ.əl ɪn.tel.ɪ.dʒəns','n','Trí tuệ nhân tạo','AI is changing the world.','AI đang thay đổi thế giới.'],
+    ['algorithm','æl.ɡə.rɪð.əm','n','Thuật toán','The algorithm is complex.','Thuật toán rất phức tạp.'],
+    ['coding','koʊ.dɪŋ','n','Lập trình','Learn coding online.','Học lập trình trực tuyến.'],
+    ['cybersecurity','saɪ.bər.sɪ.kjʊər.ɪ.ti','n','An ninh mạng','Cybersecurity is very important.','An ninh mạng rất quan trọng.'],
+    ['virus','vaɪ.rəs','n','Vi-rút (máy tính)','My computer has a virus.','Máy tính tôi bị vi-rút.'],
+    ['backup','bæk.ʌp','n','Sao lưu','Create a backup now.','Tạo bản sao lưu ngay.'],
+    ['update','ʌp.deɪt','v','Cập nhật','Update your apps.','Cập nhật ứng dụng.'],
+    ['social media','soʊ.ʃəl miː.di.ə','n','Mạng xã hội','Social media is addictive.','Mạng xã hội gây nghiện.'],
+    ['notification','noʊ.tɪ.fɪ.keɪ.ʃən','n','Thông báo','Turn off notifications.','Tắt thông báo đi.'],
+    ['privacy','prɪv.ə.si','n','Quyền riêng tư','Protect your privacy online.','Bảo vệ quyền riêng tư trực tuyến.'],
+    ['encryption','ɪn.krɪp.ʃən','n','Mã hóa','Use encryption to protect data.','Dùng mã hóa để bảo vệ dữ liệu.'],
+    ['virtual reality','vɜːr.tʃu.əl riː.æl.ɪ.ti','n','Thực tế ảo','VR is becoming more popular.','VR ngày càng phổ biến.'],
+    ['streaming','striː.mɪŋ','n','Phát trực tiếp','I\'m streaming a movie.','Tôi đang xem phim trực tuyến.'],
+    ['platform','plæt.fɔːrm','n','Nền tảng','Use the right platform.','Sử dụng nền tảng phù hợp.'],
+    ['subscribe','səb.skraɪb','v','Đăng ký theo dõi','Subscribe to the channel.','Đăng ký kênh đi.'],
+    ['interface','ɪn.tər.feɪs','n','Giao diện','The interface is user-friendly.','Giao diện thân thiện với người dùng.'],
+    ['automation','ɔː.tə.meɪ.ʃən','n','Tự động hóa','Automation saves time.','Tự động hóa tiết kiệm thời gian.'],
+    ['blockchain','blɒk.tʃeɪn','n','Chuỗi khối','Blockchain ensures security.','Blockchain đảm bảo tính bảo mật.'],
+    ['pixel','pɪk.səl','n','Điểm ảnh','This screen has many pixels.','Màn hình này có nhiều điểm ảnh.'],
+    ['bandwidth','bænd.wɪdθ','n','Băng thông','We need more bandwidth.','Chúng tôi cần băng thông lớn hơn.'],
+    ['server','sɜːr.vər','n','Máy chủ','The server is down.','Máy chủ đang gặp sự cố.'],
+    ['database','deɪ.tə.beɪs','n','Cơ sở dữ liệu','Access the database.','Truy cập cơ sở dữ liệu.'],
+    ['bug','bʌɡ','n','Lỗi phần mềm','There is a bug in the code.','Có lỗi trong mã nguồn.'],
+    ['debug','diː.bʌɡ','v','Gỡ lỗi','Debug the program.','Gỡ lỗi chương trình.'],
+    ['open source','oʊ.pən sɔːrs','adj','Mã nguồn mở','It is open source software.','Đây là phần mềm mã nguồn mở.'],
+    ['processor','prɒs.es.ər','n','Bộ xử lý','The processor is fast.','Bộ xử lý rất nhanh.'],
+    ['storage','stɔːr.ɪdʒ','n','Bộ nhớ lưu trữ','I need more storage.','Tôi cần thêm bộ nhớ.'],
+    ['reboot','riː.buːt','v','Khởi động lại','Reboot the computer.','Khởi động lại máy tính.'],
+    ['cursor','kɜːr.sər','n','Con trỏ chuột','Move the cursor to the right.','Di chuyển con trỏ sang phải.'],
+    ['icon','aɪ.kɒn','n','Biểu tượng','Click the icon.','Nhấp vào biểu tượng.'],
+    ['folder','foʊl.dər','n','Thư mục','Save it in this folder.','Lưu vào thư mục này.'],
+  ],
+  edu:[
+    ['student','stjuː.dənt','n','Học sinh, sinh viên','She is a hardworking student.','Cô ấy là học sinh chăm chỉ.'],
+    ['teacher','tiː.tʃər','n','Giáo viên','My teacher is very patient.','Giáo viên của tôi rất kiên nhẫn.'],
+    ['school','skuːl','n','Trường học','I go to school every day.','Tôi đi học mỗi ngày.'],
+    ['university','juː.nɪ.vɜːr.sɪ.ti','n','Đại học','She studies at university.','Cô ấy học tại đại học.'],
+    ['subject','sʌb.dʒɪkt','n','Môn học','Math is my favorite subject.','Toán là môn tôi thích nhất.'],
+    ['exam','ɪɡ.zæm','n','Kỳ thi','I passed the exam.','Tôi đã thi đậu.'],
+    ['grade','ɡreɪd','n','Điểm số, lớp học','I got a high grade.','Tôi được điểm cao.'],
+    ['homework','hoʊm.wɜːrk','n','Bài tập về nhà','Do your homework first.','Làm bài tập về nhà trước.'],
+    ['library','laɪ.brər.i','n','Thư viện','Study in the library.','Học trong thư viện.'],
+    ['textbook','tekst.bʊk','n','Sách giáo khoa','Open your textbook.','Mở sách giáo khoa.'],
+    ['lecture','lek.tʃər','n','Bài giảng','The lecture was interesting.','Bài giảng rất thú vị.'],
+    ['professor','prə.fes.ər','n','Giáo sư','The professor is brilliant.','Giáo sư rất xuất sắc.'],
+    ['degree','dɪ.ɡriː','n','Bằng cấp','She has a master\'s degree.','Cô ấy có bằng thạc sĩ.'],
+    ['graduate','ɡrædʒ.u.eɪt','v','Tốt nghiệp','He graduated last year.','Anh ấy tốt nghiệp năm ngoái.'],
+    ['scholarship','skɒl.ər.ʃɪp','n','Học bổng','She won a scholarship.','Cô ấy giành được học bổng.'],
+    ['curriculum','kə.rɪk.jə.ləm','n','Chương trình học','The curriculum is comprehensive.','Chương trình học rất toàn diện.'],
+    ['semester','sɪ.mes.tər','n','Học kỳ','The new semester starts Monday.','Học kỳ mới bắt đầu vào thứ Hai.'],
+    ['assignment','ə.saɪn.mənt','n','Bài tập, nhiệm vụ','Submit the assignment online.','Nộp bài tập trực tuyến.'],
+    ['research','rɪ.sɜːrtʃ','n','Nghiên cứu','She is doing research.','Cô ấy đang nghiên cứu.'],
+    ['thesis','θiː.sɪs','n','Luận văn','I\'m writing my thesis.','Tôi đang viết luận văn.'],
+    ['tuition','tjuː.ɪʃ.ən','n','Học phí','Tuition is very expensive.','Học phí rất đắt.'],
+    ['certificate','sər.tɪf.ɪ.kɪt','n','Chứng chỉ','I got a teaching certificate.','Tôi có chứng chỉ giảng dạy.'],
+    ['knowledge','nɒl.ɪdʒ','n','Kiến thức','Share your knowledge.','Hãy chia sẻ kiến thức.'],
+    ['skill','skɪl','n','Kỹ năng','Learn new skills.','Học các kỹ năng mới.'],
+    ['critical thinking','krɪt.ɪ.kəl θɪŋk.ɪŋ','n','Tư duy phản biện','Develop critical thinking.','Phát triển tư duy phản biện.'],
+    ['e-learning','iː.lɜːr.nɪŋ','n','Học trực tuyến','E-learning is very popular now.','Học trực tuyến rất phổ biến.'],
+    ['quiz','kwɪz','n','Bài kiểm tra ngắn','We had a pop quiz.','Chúng tôi có bài kiểm tra bất ngờ.'],
+    ['attendance','ə.ten.dəns','n','Điểm chuyên cần','Attendance is mandatory.','Chuyên cần là bắt buộc.'],
+    ['syllabus','sɪl.ə.bəs','n','Đề cương môn học','Check the syllabus.','Kiểm tra đề cương môn học.'],
+    ['debate','dɪ.beɪt','n','Cuộc tranh luận','We had a class debate.','Chúng tôi có buổi tranh luận lớp.'],
+    ['discipline','dɪs.ɪ.plɪn','n','Kỷ luật, ngành học','Maintain discipline in class.','Duy trì kỷ luật trong lớp.'],
+    ['semester','sɪ.mes.tər','n','Học kỳ','Each semester is 4 months.','Mỗi học kỳ 4 tháng.'],
+    ['academy','ə.kæd.ə.mi','n','Học viện','She attends a language academy.','Cô ấy theo học tại học viện ngôn ngữ.'],
+    ['principal','prɪn.sɪ.pəl','n','Hiệu trưởng','The principal made an announcement.','Hiệu trưởng thông báo.'],
+    ['discipline','dɪs.ɪ.plɪn','n','Kỷ cương','Discipline is the key to success.','Kỷ cương là chìa khóa thành công.'],
+    ['peer','pɪər','n','Bạn cùng lứa','Learn from your peers.','Học hỏi từ bạn bè cùng lứa.'],
+    ['mentor','men.tər','n','Người cố vấn','Find a good mentor.','Tìm một người cố vấn tốt.'],
+    ['literacy','lɪt.ər.ə.si','n','Khả năng đọc viết','Improve your literacy.','Cải thiện khả năng đọc viết.'],
+    ['bilingual','baɪ.lɪŋ.ɡwəl','adj','Song ngữ','She is bilingual.','Cô ấy nói được hai ngôn ngữ.'],
+    ['fluent','fluː.ənt','adj','Thành thạo, lưu loát','She speaks fluent English.','Cô ấy nói tiếng Anh lưu loát.'],
+    ['vocabulary','və.kæb.jə.ler.i','n','Từ vựng','Expand your vocabulary.','Mở rộng vốn từ vựng.'],
+    ['grammar','ɡræm.ər','n','Ngữ pháp','Study English grammar.','Học ngữ pháp tiếng Anh.'],
+    ['comprehension','kɒm.prɪ.hen.ʃən','n','Sự hiểu bài','Reading comprehension is important.','Đọc hiểu rất quan trọng.'],
+    ['essay','es.eɪ','n','Bài luận','Write a 500-word essay.','Viết bài luận 500 từ.'],
+    ['presentation','prez.ən.teɪ.ʃən','n','Thuyết trình','Give a class presentation.','Thuyết trình trước lớp.'],
+    ['tutor','tjuː.tər','n','Gia sư','I need a math tutor.','Tôi cần gia sư toán.'],
+    ['dropout','drɒp.aʊt','n','Học sinh bỏ học','Reduce school dropout rates.','Giảm tỷ lệ học sinh bỏ học.'],
+    ['academic','æk.ə.dem.ɪk','adj','Học thuật','He is academically strong.','Anh ấy giỏi về học thuật.'],
+    ['concentrate','kɒn.sən.treɪt','v','Tập trung','Concentrate in class.','Tập trung trong giờ học.'],
+    ['memorize','mem.ər.aɪz','v','Học thuộc','Memorize the vocabulary.','Học thuộc từ vựng.'],
+  ],
+  time:[
+    ['second','sek.ənd','n','Giây','Wait a second!','Đợi một giây!'],
+    ['minute','mɪn.ɪt','n','Phút','I\'ll be there in 5 minutes.','Tôi sẽ đến trong 5 phút.'],
+    ['hour','aʊər','n','Giờ','The meeting is 2 hours long.','Cuộc họp kéo dài 2 giờ.'],
+    ['day','deɪ','n','Ngày','See you one day.','Hẹn gặp lại một ngày nào đó.'],
+    ['week','wiːk','n','Tuần','I\'ll be back next week.','Tôi sẽ trở lại tuần tới.'],
+    ['month','mʌnθ','n','Tháng','She has been here for a month.','Cô ấy đã ở đây một tháng.'],
+    ['year','jɪər','n','Năm','Happy New Year!','Chúc mừng năm mới!'],
+    ['decade','dek.eɪd','n','Thập kỷ','That was a decade ago.','Đó là một thập kỷ trước.'],
+    ['century','sen.tʃər.i','n','Thế kỷ','This is the 21st century.','Đây là thế kỷ 21.'],
+    ['yesterday','jes.tər.deɪ','adv','Hôm qua','I saw her yesterday.','Tôi gặp cô ấy hôm qua.'],
+    ['today','tə.deɪ','adv','Hôm nay','What are you doing today?','Hôm nay bạn làm gì?'],
+    ['tomorrow','tə.mɒr.oʊ','adv','Ngày mai','See you tomorrow.','Hẹn gặp ngày mai.'],
+    ['morning','mɔːr.nɪŋ','n','Buổi sáng','I exercise every morning.','Tôi tập thể dục mỗi buổi sáng.'],
+    ['afternoon','æf.tər.nuːn','n','Buổi chiều','We meet in the afternoon.','Chúng tôi gặp nhau vào buổi chiều.'],
+    ['evening','iːv.nɪŋ','n','Buổi tối','She reads in the evening.','Cô ấy đọc sách vào buổi tối.'],
+    ['midnight','mɪd.naɪt','n','Nửa đêm','He works until midnight.','Anh ấy làm việc đến nửa đêm.'],
+    ['dawn','dɔːn','n','Bình minh','She woke up at dawn.','Cô ấy thức dậy lúc bình minh.'],
+    ['schedule','sked.juːl','n','Lịch trình','What\'s your schedule?','Lịch trình của bạn như thế nào?'],
+    ['deadline','ded.laɪn','n','Hạn chót','The deadline is Friday.','Hạn chót là thứ Sáu.'],
+    ['punctual','pʌŋk.tʃu.əl','adj','Đúng giờ','Please be punctual.','Hãy đúng giờ.'],
+    ['delay','dɪ.leɪ','n','Sự trì hoãn','There was a traffic delay.','Có sự chậm trễ do giao thông.'],
+    ['duration','djʊə.reɪ.ʃən','n','Thời gian (kéo dài)','What is the duration?','Thời gian diễn ra là bao lâu?'],
+    ['temporary','tem.pər.er.i','adj','Tạm thời','This is a temporary solution.','Đây là giải pháp tạm thời.'],
+    ['permanent','pɜːr.mə.nənt','adj','Lâu dài, vĩnh viễn','This is a permanent job.','Đây là công việc lâu dài.'],
+    ['frequent','friː.kwənt','adj','Thường xuyên','She makes frequent visits.','Cô ấy đến thăm thường xuyên.'],
+    ['occasional','ə.keɪ.ʒ.ən.əl','adj','Thỉnh thoảng','I take occasional breaks.','Tôi nghỉ thỉnh thoảng.'],
+    ['immediate','ɪ.miː.di.ɪt','adj','Ngay lập tức','I need an immediate answer.','Tôi cần câu trả lời ngay.'],
+    ['eventually','ɪ.ven.tʃu.ə.li','adv','Cuối cùng','He eventually succeeded.','Cuối cùng anh ấy cũng thành công.'],
+    ['meanwhile','miːn.waɪl','adv','Trong khi đó','Meanwhile, she finished her work.','Trong khi đó, cô ấy hoàn thành công việc.'],
+    ['previously','priː.vi.əs.li','adv','Trước đây','I previously lived in Hanoi.','Trước đây tôi sống ở Hà Nội.'],
+    ['recently','riːs.ənt.li','adv','Gần đây','I recently bought a new phone.','Gần đây tôi mua điện thoại mới.'],
+    ['currently','kɜːr.ənt.li','adv','Hiện tại','I am currently working.','Tôi hiện đang làm việc.'],
+    ['calendar','kæl.ɪn.dər','n','Lịch (calendar)','Check the calendar.','Kiểm tra lịch đi.'],
+    ['appointment','ə.pɔɪnt.mənt','n','Cuộc hẹn','I have an appointment tomorrow.','Tôi có cuộc hẹn ngày mai.'],
+    ['deadline','ded.laɪn','n','Thời hạn chót','Meet the deadline.','Đáp ứng thời hạn chót.'],
+    ['anniversary','æn.ɪ.vɜːr.sər.i','n','Ngày kỷ niệm','Happy anniversary!','Chúc mừng ngày kỷ niệm!'],
+    ['birthday','bɜːrθ.deɪ','n','Sinh nhật','Happy birthday!','Chúc mừng sinh nhật!'],
+    ['holiday','hɒl.ɪ.deɪ','n','Kỳ nghỉ, ngày lễ','We have a holiday next week.','Tuần tới chúng tôi có kỳ nghỉ.'],
+    ['deadline','ded.laɪn','n','Hạn chót (nhắc lại)','Don\'t miss the deadline.','Đừng bỏ lỡ hạn chót.'],
+    ['quarter','kwɔːr.tər','n','Quý (3 tháng)','Sales increased this quarter.','Doanh số tăng trong quý này.'],
+    ['era','ɪər.ə','n','Thời đại, kỷ nguyên','We live in a digital era.','Chúng ta sống trong kỷ nguyên số.'],
+    ['epoch','iː.pɒk','n','Thời kỳ, giai đoạn','This is a new epoch.','Đây là thời kỳ mới.'],
+    ['past','pæst','n','Quá khứ','Learn from the past.','Học hỏi từ quá khứ.'],
+    ['present','prez.ənt','n','Hiện tại','Live in the present.','Sống trong hiện tại.'],
+    ['future','fjuː.tʃər','n','Tương lai','Think about the future.','Nghĩ về tương lai.'],
+    ['estimate','es.tɪ.mɪt','v','Ước tính','Estimate the time needed.','Ước tính thời gian cần thiết.'],
+    ['allocate','æl.ə.keɪt','v','Phân bổ','Allocate time wisely.','Phân bổ thời gian khôn ngoan.'],
+    ['routine','ruː.tiːn','n','Thói quen hằng ngày','I have a morning routine.','Tôi có thói quen buổi sáng.'],
+    ['priority','praɪ.ɒr.ɪ.ti','n','Ưu tiên','Set your priorities.','Đặt ra các ưu tiên.'],
+    ['procrastinate','prə.kræs.tɪ.neɪt','v','Trì hoãn','Don\'t procrastinate!','Đừng trì hoãn!'],
+  ],
+  hobby:[
+    ['painting','peɪnt.ɪŋ','n','Hội họa, vẽ tranh','She loves painting.','Cô ấy thích vẽ tranh.'],
+    ['photography','fə.tɒɡ.rə.fi','n','Nhiếp ảnh','Photography is his hobby.','Nhiếp ảnh là sở thích của anh ấy.'],
+    ['gardening','ɡɑːrd.ən.ɪŋ','n','Làm vườn','Gardening is very relaxing.','Làm vườn rất thư giãn.'],
+    ['cooking','kʊk.ɪŋ','n','Nấu ăn (sở thích)','She enjoys cooking new recipes.','Cô ấy thích nấu món mới.'],
+    ['reading','riː.dɪŋ','n','Đọc sách','Reading improves vocabulary.','Đọc sách cải thiện từ vựng.'],
+    ['hiking','haɪk.ɪŋ','n','Leo núi, đi bộ dã ngoại','We go hiking every weekend.','Chúng tôi đi leo núi mỗi cuối tuần.'],
+    ['swimming','swɪm.ɪŋ','n','Bơi lội','Swimming is great exercise.','Bơi lội là bài tập tuyệt vời.'],
+    ['cycling','saɪk.lɪŋ','n','Đạp xe','I go cycling in the park.','Tôi đạp xe trong công viên.'],
+    ['yoga','joʊ.ɡə','n','Yoga','She does yoga every morning.','Cô ấy tập yoga mỗi sáng.'],
+    ['dancing','dɑːns.ɪŋ','n','Nhảy múa','He loves dancing.','Anh ấy thích nhảy múa.'],
+    ['singing','sɪŋ.ɪŋ','n','Ca hát','She has a beautiful singing voice.','Giọng hát của cô ấy rất đẹp.'],
+    ['playing guitar','pleɪ.ɪŋ ɡɪ.tɑːr','n','Chơi đàn ghi-ta','I\'m learning to play guitar.','Tôi đang học chơi đàn ghi-ta.'],
+    ['gaming','ɡeɪm.ɪŋ','n','Chơi game','He enjoys gaming online.','Anh ấy thích chơi game online.'],
+    ['traveling','træv.əl.ɪŋ','n','Du lịch (sở thích)','Traveling broadens your mind.','Du lịch mở rộng tầm nhìn.'],
+    ['writing','raɪt.ɪŋ','n','Viết lách','She writes short stories.','Cô ấy viết truyện ngắn.'],
+    ['knitting','nɪt.ɪŋ','n','Đan lát','My grandmother loves knitting.','Bà tôi thích đan lát.'],
+    ['chess','tʃes','n','Cờ vua','He plays chess every day.','Anh ấy chơi cờ vua mỗi ngày.'],
+    ['martial arts','mɑːr.ʃəl ɑːrts','n','Võ thuật','She practices martial arts.','Cô ấy tập võ thuật.'],
+    ['volunteer','vɒl.ən.tɪər','v','Tình nguyện (sở thích)','I volunteer at a shelter.','Tôi tình nguyện tại trại.'],
+    ['fishing','fɪʃ.ɪŋ','n','Câu cá','He goes fishing on weekends.','Anh ấy câu cá vào cuối tuần.'],
+    ['stamp collecting','stæmp kə.lek.tɪŋ','n','Sưu tập tem','He collects stamps.','Anh ấy sưu tập tem.'],
+    ['birdwatching','bɜːrd.wɒtʃ.ɪŋ','n','Ngắm chim','Birdwatching is peaceful.','Ngắm chim rất thư thái.'],
+    ['meditation','med.ɪ.teɪ.ʃən','n','Thiền','I meditate for 20 minutes daily.','Tôi thiền 20 phút mỗi ngày.'],
+    ['calligraphy','kə.lɪɡ.rə.fi','n','Thư pháp','She practices calligraphy.','Cô ấy tập thư pháp.'],
+    ['woodworking','wʊd.wɜːr.kɪŋ','n','Làm đồ gỗ','He makes furniture as a hobby.','Anh ấy làm đồ gỗ như sở thích.'],
+    ['origami','ɒr.ɪ.ɡɑː.mi','n','Origami (gấp giấy)','She is good at origami.','Cô ấy giỏi gấp giấy origami.'],
+    ['pottery','pɒt.ər.i','n','Làm gốm','He took a pottery class.','Anh ấy học lớp làm gốm.'],
+    ['collection','kə.lek.ʃən','n','Bộ sưu tập','She has a large coin collection.','Cô ấy có bộ sưu tập xu lớn.'],
+    ['interest','ɪn.trəst','n','Sở thích, mối quan tâm','What are your interests?','Sở thích của bạn là gì?'],
+    ['passion','pæʃ.ən','n','Đam mê','Cooking is her passion.','Nấu ăn là đam mê của cô ấy.'],
+    ['creative','kriː.eɪ.tɪv','adj','Sáng tạo','She is very creative.','Cô ấy rất sáng tạo.'],
+    ['talent','tæl.ənt','n','Tài năng','She has a talent for music.','Cô ấy có tài năng âm nhạc.'],
+    ['leisure','leʒ.ər','n','Thời gian rảnh rỗi','I enjoy my leisure time.','Tôi thích thời gian rảnh của mình.'],
+    ['practice','præk.tɪs','v','Luyện tập','Practice makes perfect.','Luyện tập tạo nên sự hoàn hảo.'],
+    ['improve','ɪm.pruːv','v','Cải thiện','Practice to improve.','Luyện tập để cải thiện.'],
+    ['challenge','tʃæl.ɪndʒ','n','Thử thách','I enjoy a new challenge.','Tôi thích thử thách mới.'],
+    ['dedicate','ded.ɪ.keɪt','v','Dành thời gian, cống hiến','Dedicate time to your hobby.','Dành thời gian cho sở thích.'],
+    ['master','mɑːs.tər','v','Làm chủ, thành thạo','Master a new skill.','Thành thạo kỹ năng mới.'],
+    ['amateur','æm.ə.tɜːr','n','Người không chuyên','He is an amateur photographer.','Anh ấy là nhiếp ảnh gia không chuyên.'],
+    ['professional','prə.feʃ.ən.əl','adj','Chuyên nghiệp','She became a professional dancer.','Cô ấy trở thành vũ công chuyên nghiệp.'],
+    ['competitive','kəm.pet.ɪ.tɪv','adj','Cạnh tranh','He is a competitive player.','Anh ấy là người chơi có tinh thần cạnh tranh.'],
+    ['achievement','ə.tʃiːv.mənt','n','Thành tích','That\'s a great achievement!','Đó là thành tích tuyệt vời!'],
+    ['enthusiast','ɪn.θjuː.zi.æst','n','Người đam mê','He is a fitness enthusiast.','Anh ấy là người đam mê thể dục.'],
+    ['beginner','bɪ.ɡɪn.ər','n','Người mới bắt đầu','I\'m a beginner at chess.','Tôi mới bắt đầu chơi cờ.'],
+    ['advanced','əd.vɑːnst','adj','Nâng cao','Take an advanced class.','Tham gia lớp nâng cao.'],
+    ['instructor','ɪn.strʌk.tər','n','Người hướng dẫn','The instructor is very experienced.','Người hướng dẫn rất có kinh nghiệm.'],
+    ['equipment','ɪ.kwɪp.mənt','n','Thiết bị','Buy the right equipment.','Mua thiết bị phù hợp.'],
+    ['tournament','tʊər.nə.mənt','n','Giải đấu','He won the chess tournament.','Anh ấy thắng giải đấu cờ vua.'],
+    ['award','ə.wɔːrd','n','Giải thưởng','She received an award.','Cô ấy nhận được giải thưởng.'],
+    ['trophy','troʊ.fi','n','Cúp, trophie','He kept the trophy proudly.','Anh ấy tự hào giữ chiếc cúp.'],
+  ],
+  society:[
+    ['government','ɡʌv.ərn.mənt','n','Chính phủ','The government passed a new law.','Chính phủ thông qua luật mới.'],
+    ['democracy','dɪ.mɒk.rə.si','n','Dân chủ','Democracy gives people a voice.','Dân chủ trao tiếng nói cho người dân.'],
+    ['election','ɪ.lek.ʃən','n','Cuộc bầu cử','The election is next month.','Cuộc bầu cử sẽ diễn ra tháng tới.'],
+    ['law','lɔː','n','Luật pháp','Follow the law.','Tuân theo pháp luật.'],
+    ['justice','dʒʌs.tɪs','n','Công lý','Fight for justice.','Đấu tranh vì công lý.'],
+    ['equality','ɪ.kwɒl.ɪ.ti','n','Bình đẳng','Everyone deserves equality.','Mọi người đều xứng đáng được bình đẳng.'],
+    ['freedom','friː.dəm','n','Tự do','Freedom of speech is important.','Tự do ngôn luận rất quan trọng.'],
+    ['human rights','hjuː.mən raɪts','n','Quyền con người','Protect human rights.','Bảo vệ quyền con người.'],
+    ['poverty','pɒv.ər.ti','n','Nghèo đói','End poverty worldwide.','Xóa đói nghèo trên toàn thế giới.'],
+    ['economy','ɪ.kɒn.ə.mi','n','Nền kinh tế','The economy is growing.','Nền kinh tế đang tăng trưởng.'],
+    ['unemployment','ʌn.ɪm.plɔɪ.mənt','n','Thất nghiệp','Unemployment has decreased.','Tỷ lệ thất nghiệp giảm.'],
+    ['immigration','ɪm.ɪ.ɡreɪ.ʃən','n','Di cư','Immigration is a complex issue.','Di cư là vấn đề phức tạp.'],
+    ['diversity','daɪ.vɜːr.sɪ.ti','n','Đa dạng','Diversity makes us stronger.','Đa dạng làm chúng ta mạnh mẽ hơn.'],
+    ['discrimination','dɪ.skrɪm.ɪ.neɪ.ʃən','n','Sự phân biệt đối xử','Stop discrimination.','Chấm dứt phân biệt đối xử.'],
+    ['racism','reɪ.sɪ.z ə m','n','Phân biệt chủng tộc','Racism must end.','Phân biệt chủng tộc phải chấm dứt.'],
+    ['community','kə.mjuː.nɪ.ti','n','Cộng đồng','Strong communities help each other.','Cộng đồng mạnh hỗ trợ lẫn nhau.'],
+    ['volunteer','vɒl.ən.tɪər','n','Tình nguyện viên','Volunteers are amazing people.','Tình nguyện viên thật tuyệt vời.'],
+    ['charity','tʃær.ɪ.ti','n','Từ thiện','Donate to charity.','Quyên góp từ thiện.'],
+    ['protest','proʊ.test','n','Biểu tình','People protested peacefully.','Mọi người biểu tình hòa bình.'],
+    ['media','miː.di.ə','n','Truyền thông','The media influences public opinion.','Truyền thông ảnh hưởng dư luận.'],
+    ['policy','pɒl.ɪ.si','n','Chính sách','The new policy is effective.','Chính sách mới rất hiệu quả.'],
+    ['infrastructure','ɪn.frə.strʌk.tʃər','n','Cơ sở hạ tầng','Improve the infrastructure.','Cải thiện cơ sở hạ tầng.'],
+    ['corruption','kə.rʌp.ʃən','n','Tham nhũng','Fight against corruption.','Đấu tranh chống tham nhũng.'],
+    ['welfare','wel.fer','n','Phúc lợi xã hội','The welfare system helps the poor.','Hệ thống phúc lợi giúp người nghèo.'],
+    ['globalization','ɡloʊ.bə.laɪ.zeɪ.ʃən','n','Toàn cầu hóa','Globalization connects the world.','Toàn cầu hóa kết nối thế giới.'],
+    ['trade','treɪd','n','Thương mại','International trade is important.','Thương mại quốc tế rất quan trọng.'],
+    ['alliance','ə.laɪ.əns','n','Liên minh','Form a strong alliance.','Thành lập liên minh mạnh.'],
+    ['conflict','kɒn.flɪkt','n','Xung đột','Resolve the conflict peacefully.','Giải quyết xung đột hòa bình.'],
+    ['peace','piːs','n','Hòa bình','World peace is the goal.','Hòa bình thế giới là mục tiêu.'],
+    ['cooperation','koʊ.ɒp.ər.eɪ.ʃən','n','Sự hợp tác','International cooperation is key.','Hợp tác quốc tế là then chốt.'],
+    ['culture','kʌl.tʃər','n','Văn hóa','Respect other cultures.','Tôn trọng các nền văn hóa khác.'],
+    ['tradition','trə.dɪʃ.ən','n','Truyền thống','Preserve your traditions.','Bảo tồn truyền thống của bạn.'],
+    ['revolution','rev.ə.luː.ʃən','n','Cách mạng','The industrial revolution changed everything.','Cách mạng công nghiệp thay đổi tất cả.'],
+    ['reform','rɪ.fɔːrm','n','Cải cách','Social reform is necessary.','Cải cách xã hội là cần thiết.'],
+    ['taxation','tæk.seɪ.ʃən','n','Thuế','Fair taxation is important.','Đánh thuế công bằng là quan trọng.'],
+    ['census','sen.səs','n','Điều tra dân số','The census is done every 10 years.','Điều tra dân số 10 năm một lần.'],
+    ['urban','ɜːr.bən','adj','Đô thị','Urban life is fast-paced.','Cuộc sống đô thị rất nhanh.'],
+    ['rural','rʊər.əl','adj','Nông thôn','Rural areas are peaceful.','Vùng nông thôn rất yên bình.'],
+    ['migration','maɪ.ɡreɪ.ʃən','n','Di dân','Migration is a global trend.','Di dân là xu hướng toàn cầu.'],
+    ['overpopulation','oʊ.vər.pɒp.jʊ.leɪ.ʃən','n','Dân số quá đông','Overpopulation is a challenge.','Dân số quá đông là thách thức.'],
+    ['sustainable','sə.steɪ.nə.bəl','adj','Bền vững','Build a sustainable future.','Xây dựng tương lai bền vững.'],
+    ['inequality','ɪn.ɪ.kwɒl.ɪ.ti','n','Bất bình đẳng','Address inequality in society.','Giải quyết bất bình đẳng trong xã hội.'],
+    ['empowerment','ɪm.paʊər.mənt','n','Trao quyền','Women\'s empowerment is important.','Trao quyền cho phụ nữ rất quan trọng.'],
+    ['awareness','ə.wer.nəs','n','Nhận thức, ý thức','Raise awareness of the issue.','Nâng cao nhận thức về vấn đề.'],
+    ['campaign','kæm.peɪn','n','Chiến dịch','Run a campaign for change.','Tổ chức chiến dịch vì thay đổi.'],
+    ['advocate','æd.və.keɪt','v','Ủng hộ, vận động','She advocates for the poor.','Cô ấy vận động vì người nghèo.'],
+    ['unity','juː.nɪ.ti','n','Đoàn kết','Unity is strength.','Đoàn kết là sức mạnh.'],
+    ['society','sə.saɪ.ɪ.ti','n','Xã hội','We all belong to society.','Chúng ta đều thuộc về xã hội.'],
+    ['citizen','sɪt.ɪ.zən','n','Công dân','Be a responsible citizen.','Hãy là công dân có trách nhiệm.'],
+    ['democracy','dɪ.mɒk.rə.si','n','Nền dân chủ','Defend democracy.','Bảo vệ nền dân chủ.'],
+  ],
+};
+
+/* ═══════════════════════════════════════
+   BUILD ALL WORDS ARRAY
+═══════════════════════════════════════ */
+const ALL_WORDS = [];
+Object.entries(RAW_WORDS).forEach(([topic, words]) => {
+  words.forEach(w => {
+    ALL_WORDS.push({
+      id: ALL_WORDS.length,
+      topic,
+      word: w[0], ipa: w[1], type: w[2], meaning: w[3],
+      example_en: w[4], example_vi: w[5],
+      status: 'new', // new | review | learned
+      starred: false,
+      rateHistory: []
+    });
+  });
+});
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let currentView = 'home';
+let practiceMode = null; // 'flashcard' | 'quiz'
+let selectedTopics = [];
+let fcQueue = [];
+let fcIndex = 0;
+let fcFlipped = false;
+let fcGood = 0, fcBad = 0, fcMid = 0;
+let quizQueue = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizWrong = 0;
+let quizTimer = 0;
+let quizInterval = null;
+let listFilter = 'all';
+let listTopicFilter = '';
+let currentTopicFilter = null;
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+function init() {
+  renderSidebarTopics();
+  renderHomeTopics();
+  renderStreakDots();
+  updateGlobalStats();
+  renderTopicFilterPills();
+  renderWordList();
+}
+
+function getWordsByTopics(topicIds) {
+  return ALL_WORDS.filter(w => topicIds.includes(w.topic));
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ═══════════════════════════════════════
+   STATS
+═══════════════════════════════════════ */
+function countLearned() { return ALL_WORDS.filter(w => w.status === 'learned').length; }
+function countReview() { return ALL_WORDS.filter(w => w.status === 'review').length; }
+function countNew() { return ALL_WORDS.filter(w => w.status === 'new').length; }
+
+function updateGlobalStats() {
+  const learned = countLearned();
+  const review = countReview();
+  const remaining = ALL_WORDS.length - learned;
+  const pct = Math.round((learned / ALL_WORDS.length) * 100);
+
+  document.getElementById('sb-learned-count').textContent = learned;
+  document.getElementById('sb-pct').textContent = pct + '%';
+  document.getElementById('sb-bar').style.width = pct + '%';
+  document.getElementById('sb-review-badge').textContent = review;
+
+  document.getElementById('h-learned').textContent = learned;
+  document.getElementById('h-review').textContent = review;
+  document.getElementById('h-remaining').textContent = remaining;
+}
+
+/* ═══════════════════════════════════════
+   VIEW SWITCHING
+═══════════════════════════════════════ */
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+
+  currentView = name;
+  const viewMap = { home: 'home-view', flashcard: 'fc-view', quiz: 'quiz-view-wrap', list: 'list-view' };
+  const view = document.getElementById(viewMap[name] || name + '-view');
+  if (view) view.classList.add('active');
+
+  if (name === 'list') renderWordList();
+  if (name === 'home') { updateGlobalStats(); renderHomeTopics(); }
+}
+
+/* ═══════════════════════════════════════
+   SIDEBAR TOPICS
+═══════════════════════════════════════ */
+function renderSidebarTopics() {
+  const container = document.getElementById('sb-topics-list');
+  container.innerHTML = TOPICS.map(t => {
+    const words = ALL_WORDS.filter(w => w.topic === t.id);
+    const learned = words.filter(w => w.status === 'learned').length;
+    return `<button class="sb-link" onclick="filterByTopic('${t.id}')">
+      <span class="sb-icon">${t.ico}</span> ${t.name}
+      <span class="sb-badge" style="background:rgba(62,207,142,.13);color:var(--green);">${learned}/${words.length}</span>
+    </button>`;
+  }).join('');
+}
+
+function filterByTopic(topicId) {
+  currentTopicFilter = topicId;
+  listTopicFilter = topicId;
+  showView('list');
+  renderWordList();
+}
+
+/* ═══════════════════════════════════════
+   HOME MINI TOPICS
+═══════════════════════════════════════ */
+function renderHomeTopics() {
+  const container = document.getElementById('home-topics');
+  container.innerHTML = TOPICS.map(t => {
+    const words = ALL_WORDS.filter(w => w.topic === t.id);
+    const learned = words.filter(w => w.status === 'learned').length;
+    const pct = Math.round((learned / words.length) * 100);
+    return `<div class="topic-mini" onclick="filterByTopic('${t.id}')">
+      <div class="topic-mini-head">
+        <span class="topic-mini-ico">${t.ico}</span>
+        <span class="topic-mini-pct">${pct}%</span>
+      </div>
+      <div class="topic-mini-name">${t.name}</div>
+      <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${t.color}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderStreakDots() {
+  const days = ['T2','T3','T4','T5','T6','T7','CN'];
+  const todayIdx = (new Date().getDay() + 6) % 7;
+  document.getElementById('streak-dots').innerHTML = days.map((d, i) => {
+    const cls = i < todayIdx ? 'done' : i === todayIdx ? 'today' : '';
+    return `<div class="streak-day ${cls}">${d}</div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════
+   TOPIC SELECTOR MODAL
+═══════════════════════════════════════ */
+function openTopicSelect(mode) {
+  practiceMode = mode;
+  selectedTopics = [];
+  document.getElementById('modal-sub-text').textContent =
+    mode === 'flashcard' ? 'Chọn chủ đề để bắt đầu luyện flashcard' : 'Chọn chủ đề để làm bài kiểm tra';
+  renderModalTopics();
+  document.getElementById('topic-overlay').classList.add('open');
+}
+
+function closeTopicSelect(e) {
+  if (!e || e.target === document.getElementById('topic-overlay')) {
+    document.getElementById('topic-overlay').classList.remove('open');
+  }
+}
+
+function renderModalTopics() {
+  document.getElementById('modal-topic-grid').innerHTML = TOPICS.map(t => {
+    const words = ALL_WORDS.filter(w => w.topic === t.id);
+    const learned = words.filter(w => w.status === 'learned').length;
+    const pct = Math.round((learned / words.length) * 100);
+    return `<div class="topic-btn" id="tmb-${t.id}" onclick="toggleTopic('${t.id}')">
+      ${learned > 0 ? `<span class="t-learned">✓ ${learned}</span>` : ''}
+      <span class="t-ico">${t.ico}</span>
+      <div class="t-name">${t.name}</div>
+      <div class="t-count">${words.length} từ</div>
+      <div class="t-prog"><div class="t-prog-fill" style="width:${pct}%;background:${t.color}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTopic(id) {
+  const el = document.getElementById('tmb-' + id);
+  if (selectedTopics.includes(id)) {
+    selectedTopics = selectedTopics.filter(x => x !== id);
+    el.classList.remove('selected');
+  } else {
+    selectedTopics.push(id);
+    el.classList.add('selected');
+  }
+}
+
+function startPractice() {
+  if (selectedTopics.length === 0) { showToast('⚠️ Chọn ít nhất 1 chủ đề'); return; }
+  document.getElementById('topic-overlay').classList.remove('open');
+  if (practiceMode === 'flashcard') startFlashcard();
+  else startQuiz();
+}
+
+function startReview() {
+  const reviewWords = ALL_WORDS.filter(w => w.status === 'review');
+  if (reviewWords.length === 0) { showToast('✅ Không có từ nào cần ôn tập!'); return; }
+  practiceMode = 'flashcard';
+  fcQueue = shuffle(reviewWords);
+  beginFlashcard('Ôn tập nhanh', `${fcQueue.length} từ cần ôn`);
+}
+
+/* ═══════════════════════════════════════
+   FLASHCARD
+═══════════════════════════════════════ */
+function startFlashcard() {
+  const words = getWordsByTopics(selectedTopics);
+  fcQueue = shuffle(words);
+  const topicNames = selectedTopics.map(id => TOPICS.find(t => t.id === id)?.name).join(', ');
+  beginFlashcard(topicNames, `${fcQueue.length} từ`);
+}
+
+function beginFlashcard(name, sub) {
+  fcIndex = 0; fcGood = 0; fcBad = 0; fcMid = 0; fcFlipped = false;
+  showView('flashcard');
+  document.getElementById('fc-topic-name').textContent = name;
+  document.getElementById('fc-topic-sub').textContent = sub;
+  document.getElementById('fc-complete').classList.add('hidden');
+  document.getElementById('fc-scene').style.display = '';
+  document.getElementById('fc-rating-wrap').classList.add('hidden');
+  document.getElementById('fc-flip-hint').style.display = '';
+  renderFCDots();
+  renderFC();
+}
+
+function renderFCDots() {
+  const dots = document.getElementById('fc-dots');
+  dots.innerHTML = fcQueue.map((_, i) => `<div class="fc-dot${i === fcIndex ? ' current' : ''}" id="fcd-${i}"></div>`).join('');
+}
+
+function updateFCDot(idx, cls) {
+  const el = document.getElementById('fcd-' + idx);
+  if (el) { el.className = 'fc-dot ' + cls; }
+}
+
+function renderFC() {
+  if (fcIndex >= fcQueue.length) { showFCComplete(); return; }
+  const w = fcQueue[fcIndex];
+  document.getElementById('fc-word').textContent = w.word;
+  document.getElementById('fc-ipa').textContent = '/' + w.ipa + '/';
+  document.getElementById('fc-type').textContent = w.type;
+  document.getElementById('fc-meaning').textContent = w.meaning;
+  document.getElementById('fc-vi').textContent = w.example_vi;
+  document.getElementById('fc-example').innerHTML = w.example_en.replace(new RegExp(w.word, 'gi'), `<em>$&</em>`);
+  document.getElementById('fc-prog-fill').style.width = (fcIndex / fcQueue.length * 100) + '%';
+  document.getElementById('fc-prog-label').textContent = `${fcIndex + 1} / ${fcQueue.length}`;
+  document.getElementById('fc-good-count').textContent = fcGood;
+  document.getElementById('fc-bad-count').textContent = fcBad;
+  document.getElementById('fc-remain-count').textContent = fcQueue.length - fcIndex;
+  // reset flip
+  fcFlipped = false;
+  document.getElementById('fc-card').classList.remove('flipped');
+  document.getElementById('fc-rating-wrap').classList.add('hidden');
+  document.getElementById('fc-flip-hint').style.display = '';
+  // update dot
+  document.querySelectorAll('.fc-dot').forEach((d, i) => {
+    d.classList.toggle('current', i === fcIndex);
+  });
+}
+
+function flipCard() {
+  if (fcFlipped) return;
+  fcFlipped = true;
+  document.getElementById('fc-card').classList.add('flipped');
+  document.getElementById('fc-rating-wrap').classList.remove('hidden');
+  document.getElementById('fc-flip-hint').style.display = 'none';
+}
+
+function rateCard(rating) {
+  const w = fcQueue[fcIndex];
+  if (rating === 'good') { w.status = 'learned'; fcGood++; updateFCDot(fcIndex, 'done-good'); }
+  else if (rating === 'bad') { w.status = 'review'; fcBad++; updateFCDot(fcIndex, 'done-bad'); }
+  else { w.status = 'review'; fcMid++; updateFCDot(fcIndex, 'done-bad'); }
+  fcIndex++;
+  renderFC();
+  updateGlobalStats();
+  renderSidebarTopics();
+}
+
+function nextCard() { if (!fcFlipped) { flipCard(); return; } rateCard('mid'); }
+function prevCard() { if (fcIndex > 0) { fcIndex--; renderFC(); } }
+function restartFC() { fcIndex = 0; fcGood = 0; fcBad = 0; fcMid = 0; fcFlipped = false; renderFCDots(); renderFC(); }
+
+function showFCComplete() {
+  document.getElementById('fc-scene').style.display = 'none';
+  document.getElementById('fc-flip-hint').style.display = 'none';
+  document.getElementById('fc-rating-wrap').classList.add('hidden');
+  document.getElementById('fc-complete').classList.remove('hidden');
+  document.getElementById('fc-done-good').textContent = fcGood;
+  document.getElementById('fc-done-mid').textContent = fcMid;
+  document.getElementById('fc-done-bad').textContent = fcBad;
+  showToast('🎉 Hoàn thành ' + fcQueue.length + ' flashcard!');
+}
+
+/* ═══════════════════════════════════════
+   QUIZ
+═══════════════════════════════════════ */
+function startQuiz() {
+  const words = shuffle(getWordsByTopics(selectedTopics)).slice(0, 20);
+  quizQueue = words;
+  quizIndex = 0; quizScore = 0; quizWrong = 0; quizTimer = 0;
+  clearInterval(quizInterval);
+  quizInterval = setInterval(() => { quizTimer++; document.getElementById('quiz-timer').textContent = quizTimer; }, 1000);
+
+  const topicNames = selectedTopics.map(id => TOPICS.find(t => t.id === id)?.name).join(', ');
+  document.getElementById('quiz-topic-name').textContent = topicNames;
+  document.getElementById('quiz-topic-sub').textContent = `${quizQueue.length} câu hỏi`;
+  document.getElementById('quiz-complete').classList.add('hidden');
+  document.getElementById('quiz-next-btn').classList.add('hidden');
+  document.getElementById('quiz-callout').style.display = 'none';
+  showView('quiz');
+  renderQuiz();
+}
+
+function renderQuiz() {
+  if (quizIndex >= quizQueue.length) { endQuiz(); return; }
+  const w = quizQueue[quizIndex];
+  document.getElementById('quiz-question').textContent = `"${w.word}" có nghĩa là gì?`;
+  document.getElementById('quiz-q-sub').textContent = `/${w.ipa}/ — ${w.type}`;
+  document.getElementById('quiz-prog-fill').style.width = (quizIndex / quizQueue.length * 100) + '%';
+  document.getElementById('quiz-prog-label').textContent = `${quizIndex + 1} / ${quizQueue.length}`;
+  document.getElementById('quiz-next-btn').classList.add('hidden');
+  document.getElementById('quiz-callout').style.display = 'none';
+
+  // Generate 4 options: 1 correct + 3 random
+  const otherWords = ALL_WORDS.filter(x => x.id !== w.id);
+  const wrongs = shuffle(otherWords).slice(0, 3);
+  const options = shuffle([w, ...wrongs]);
+
+  const letters = ['A','B','C','D'];
+  document.getElementById('quiz-options').innerHTML = options.map((o, i) => `
+    <button class="quiz-opt" onclick="answerQuiz(this, '${o.id}', '${w.id}')">
+      <div class="quiz-opt-letter">${letters[i]}</div>
+      <span>${o.meaning}</span>
+    </button>`).join('');
+}
+
+function answerQuiz(el, answerId, correctId) {
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.classList.add('disabled'));
+  const isCorrect = answerId == correctId;
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  // highlight correct
+  opts.forEach(o => {
+    if (o.querySelector('.quiz-opt-letter').closest('.quiz-opt') !== el) {
+      if (o.onclick.toString().includes(`'${correctId}'`)) o.classList.add('correct');
+    }
+  });
+
+  const w = quizQueue[quizIndex];
+  const callout = document.getElementById('quiz-callout');
+  if (isCorrect) {
+    quizScore++;
+    w.status = 'learned';
+    callout.style.display = 'block';
+    callout.className = 'callout good';
+    callout.innerHTML = `<div class="callout-label">✅ Chính xác!</div>"${w.word}" = ${w.meaning}<br><em style="font-size:12px;color:var(--muted2)">${w.example_en}</em>`;
+  } else {
+    quizWrong++;
+    w.status = 'review';
+    callout.style.display = 'block';
+    callout.className = 'callout err';
+    callout.innerHTML = `<div class="callout-label">❌ Chưa đúng</div>Đáp án đúng: "${w.word}" = ${w.meaning}`;
+  }
+  document.getElementById('quiz-next-btn').classList.remove('hidden');
+  updateGlobalStats();
+}
+
+function nextQuiz() {
+  quizIndex++;
+  if (quizIndex >= quizQueue.length) { endQuiz(); return; }
+  renderQuiz();
+}
+
+function endQuiz() {
+  clearInterval(quizInterval);
+  const pct = Math.round((quizScore / quizQueue.length) * 100);
+  document.getElementById('quiz-complete').classList.remove('hidden');
+  document.getElementById('quiz-options').innerHTML = '';
+  document.getElementById('quiz-question').textContent = '';
+  document.getElementById('quiz-q-sub').textContent = '';
+  document.getElementById('quiz-callout').style.display = 'none';
+  document.getElementById('quiz-next-btn').classList.add('hidden');
+  document.getElementById('quiz-complete-title').textContent = pct >= 80 ? '🏆 Xuất sắc!' : pct >= 60 ? '👍 Tốt lắm!' : '📚 Cần luyện thêm!';
+  document.getElementById('quiz-score').textContent = quizScore;
+  document.getElementById('quiz-wrong-c').textContent = quizWrong;
+  document.getElementById('quiz-time-c').textContent = quizTimer + 's';
+  renderSidebarTopics();
+}
+
+/* ═══════════════════════════════════════
+   WORD LIST
+═══════════════════════════════════════ */
+function renderTopicFilterPills() {
+  const container = document.getElementById('topic-filter-pills');
+  container.innerHTML = `<span class="tag-pill" style="cursor:pointer;${listTopicFilter===''?'background:var(--accent);color:#fff;border-color:var(--accent)':''}" onclick="setTopicFilter('')">Tất cả</span>` +
+    TOPICS.map(t => `<span class="tag-pill" style="cursor:pointer;${listTopicFilter===t.id?'background:var(--accent);color:#fff;border-color:var(--accent)':''}" onclick="setTopicFilter('${t.id}')">${t.ico} ${t.name}</span>`).join('');
+}
+
+function setTopicFilter(id) {
+  listTopicFilter = id;
+  renderTopicFilterPills();
+  renderWordList();
+}
+
+function setFilter(f, btn) {
+  listFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderWordList();
+}
+
+function filterWords() { renderWordList(); }
+
+function renderWordList() {
+  const search = (document.getElementById('search-input')?.value || '').toLowerCase();
+  let words = ALL_WORDS.filter(w => {
+    if (listTopicFilter && w.topic !== listTopicFilter) return false;
+    if (listFilter === 'learned' && w.status !== 'learned') return false;
+    if (listFilter === 'review' && w.status !== 'review') return false;
+    if (listFilter === 'new' && w.status !== 'new') return false;
+    if (listFilter === 'starred' && !w.starred) return false;
+    if (search && !w.word.includes(search) && !w.meaning.toLowerCase().includes(search) && !w.example_vi.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  document.getElementById('list-count-label').textContent = `(${words.length} từ)`;
+  const body = document.getElementById('word-list-body');
+
+  if (words.length === 0) {
+    body.innerHTML = '';
+    document.getElementById('list-empty').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('list-empty').classList.add('hidden');
+
+  // Show only first 200 for performance
+  const shown = words.slice(0, 200);
+  body.innerHTML = shown.map(w => {
+    const topic = TOPICS.find(t => t.id === w.topic);
+    return `<div class="word-row">
+      <div>
+        <div class="wr-word">${w.word}</div>
+        <div class="wr-ipa">/${w.ipa}/</div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);">${w.type}</div>
+      <div class="wr-meaning">${w.meaning}<br><span style="font-size:12px;font-style:italic;color:var(--muted)">${w.example_en}</span></div>
+      <div><span class="wr-topic" style="background:rgba(124,106,248,.1)">${topic?.ico} ${topic?.name}</span></div>
+      <div><span class="wr-status ${w.status}" title="${w.status}"></span></div>
+    </div>`;
+  }).join('');
+
+  if (words.length > 200) {
+    body.innerHTML += `<div style="text-align:center;padding:16px;color:var(--muted);font-size:13px">... và ${words.length - 200} từ khác. Dùng bộ lọc để thu hẹp kết quả.</div>`;
+  }
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+function showToast(msg) {
+  const wrap = document.getElementById('toast-wrap');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+/* ═══════════════════════════════════════
+   KEYBOARD SHORTCUTS
+═══════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (currentView === 'flashcard') {
+    if (e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); flipCard(); }
+    if (e.key === 'ArrowRight' || e.key === 'l') { if (fcFlipped) rateCard('good'); }
+    if (e.key === 'ArrowLeft' || e.key === 'j') { if (fcFlipped) rateCard('bad'); }
+    if (e.key === 'ArrowDown' || e.key === 'k') { if (fcFlipped) rateCard('mid'); }
+  }
+  if (currentView === 'quiz') {
+    if (['1','2','3','4'].includes(e.key)) {
+      const opts = document.querySelectorAll('.quiz-opt:not(.disabled)');
+      const idx = parseInt(e.key) - 1;
+      if (opts[idx]) opts[idx].click();
+    }
+    if (e.key === 'Enter') {
+      const btn = document.getElementById('quiz-next-btn');
+      if (!btn.classList.contains('hidden')) btn.click();
+    }
+  }
+});
+
+/* ══ START ══ */
+init();
+</script>
+</body>
+</html>

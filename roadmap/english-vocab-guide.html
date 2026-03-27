@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Vocabulary — Từ vựng tiếng Anh cơ bản</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #07090c;
+      --bg2:       #0c0f14;
+      --surface:   #111418;
+      --surface2:  #171c23;
+      --surface3:  #1d242e;
+      --border:    #212830;
+      --border2:   #2a3340;
+      --accent:    #22c55e;
+      --accent-lt: #4ade80;
+      --accent-dk: #16a34a;
+      --amber:     #f59e0b;
+      --red:       #ef4444;
+      --sky:       #38bdf8;
+      --violet:    #a78bfa;
+      --text:      #e2e8f0;
+      --muted:     #5a6478;
+      --muted2:    #7c8a9e;
+      --nav-w:     280px;
+      --radius:    10px;
+      --font-body: 'Instrument Sans', sans-serif;
+      --font-head: 'Syne', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+    html { scroll-behavior: smooth; font-size: 15px }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); display: flex; min-height: 100vh; line-height: 1.75 }
+    ::-webkit-scrollbar { width: 5px }
+    ::-webkit-scrollbar-track { background: transparent }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px }
+
+    /* ══ SIDEBAR ══ */
+    #sidebar {
+      width: var(--nav-w); min-height: 100vh; background: var(--bg2);
+      border-right: 1px solid var(--border); position: fixed; top: 0; left: 0; bottom: 0;
+      overflow-y: auto; z-index: 200; display: flex; flex-direction: column;
+      transition: transform .3s ease;
+    }
+    .sb-header {
+      padding: 24px 20px 18px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(34,197,94,.06) 0%, transparent 100%);
+    }
+    .sb-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px }
+    .sb-orb {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; box-shadow: 0 4px 18px rgba(34,197,94,.3);
+    }
+    .sb-title { font-family: var(--font-head); font-size: 16px; font-weight: 800; color: var(--text); letter-spacing: -.02em; line-height: 1.2 }
+    .sb-sub { font-size: 11px; color: var(--muted); margin-top: 2px }
+    .sb-ver {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px;
+      color: var(--muted); font-family: var(--font-mono); background: var(--surface2);
+      padding: 3px 9px; border-radius: 5px; border: 1px solid var(--border)
+    }
+    .sb-ver .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+    .sb-progress { padding: 12px 20px; border-bottom: 1px solid var(--border) }
+    .sb-progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px }
+    .sb-progress-bar { height: 3px; background: var(--border); border-radius: 99px; overflow: hidden }
+    .sb-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #86efac); border-radius: 99px; width: 0%; transition: width .4s ease }
+
+    .sb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--border) }
+    .sb-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; text-align: center }
+    .sb-stat-n { font-family: var(--font-head); font-size: 20px; font-weight: 800; color: var(--accent) }
+    .sb-stat-l { font-size: 10px; color: var(--muted); letter-spacing: .05em; margin-top: 1px }
+
+    .sb-section { padding: 16px 14px 4px }
+    .sb-section-label { font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; padding: 0 6px; margin-bottom: 4px }
+    .sb-link {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px;
+      text-decoration: none; color: var(--muted2); font-size: 13px; transition: all .18s;
+      cursor: pointer; margin-bottom: 1px; position: relative;
+    }
+    .sb-link:hover { background: var(--surface); color: var(--text) }
+    .sb-link.active { background: rgba(34,197,94,.1); color: var(--accent-lt) }
+    .sb-link.active::before { content: ''; position: absolute; left: 0; top: 20%; bottom: 20%; width: 2px; background: var(--accent); border-radius: 1px }
+    .sb-icon { font-size: 14px; width: 20px; text-align: center; flex-shrink: 0 }
+    .sb-badge { margin-left: auto; font-size: 10px; padding: 1px 7px; border-radius: 99px; font-family: var(--font-mono) }
+    .sb-badge.g { background: rgba(34,197,94,.15); color: var(--accent) }
+    .sb-badge.a { background: rgba(245,158,11,.15); color: var(--amber) }
+    .sb-badge.v { background: rgba(167,139,250,.15); color: var(--violet) }
+    .sb-footer { margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); font-family: var(--font-mono) }
+
+    /* ══ MAIN ══ */
+    main { margin-left: var(--nav-w); flex: 1; padding: 0; max-width: 920px }
+    .section { padding: 58px 62px; border-bottom: 1px solid var(--border); scroll-margin-top: 20px; animation: fadeUp .5s ease both }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+    .section-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-lt); font-weight: 600; font-family: var(--font-mono); margin-bottom: 14px }
+    .section-tag::before { content: ''; width: 22px; height: 1px; background: currentColor }
+
+    h1 { font-family: var(--font-head); font-size: 46px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 18px }
+    h1 .grad { background: linear-gradient(135deg, #fff 0%, #4ade80 55%, #22c55e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent }
+    h2 { font-family: var(--font-head); font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; color: var(--text) }
+    h3 { font-size: 15px; font-weight: 600; color: var(--text); margin: 26px 0 10px; display: flex; align-items: center; gap: 8px }
+    p { color: #8a94a8; margin-bottom: 14px }
+
+    /* ══ CALLOUTS ══ */
+    .callout { border-left: 3px solid var(--accent); padding: 14px 18px; background: rgba(34,197,94,.06); border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 13.5px; color: #b0bac8 }
+    .callout-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-lt); margin-bottom: 5px; display: flex; align-items: center; gap: 5px; font-family: var(--font-mono) }
+    .callout.warn { border-color: var(--amber); background: rgba(245,158,11,.06) }
+    .callout.warn .callout-label { color: var(--amber) }
+    .callout.sky { border-color: var(--sky); background: rgba(56,189,248,.06) }
+    .callout.sky .callout-label { color: var(--sky) }
+    .callout.violet { border-color: var(--violet); background: rgba(167,139,250,.06) }
+    .callout.violet .callout-label { color: var(--violet) }
+
+    /* ══ CARDS ══ */
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 }
+    .cards.col3 { grid-template-columns: 1fr 1fr 1fr }
+    .cards.col4 { grid-template-columns: 1fr 1fr 1fr 1fr }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; transition: border-color .2s, transform .2s, box-shadow .2s; cursor: default }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(34,197,94,.1) }
+    .card-ico { font-size: 22px; margin-bottom: 10px }
+    .card-title { font-weight: 600; font-size: 14px; margin-bottom: 5px; color: var(--text) }
+    .card-desc { font-size: 13px; color: var(--muted2); line-height: 1.55 }
+
+    /* ══ TABLES ══ */
+    .tbl-wrap { overflow-x: auto; margin: 14px 0; border-radius: var(--radius); border: 1px solid var(--border) }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px }
+    th { text-align: left; padding: 11px 16px; background: var(--surface2); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; border-bottom: 1px solid var(--border) }
+    td { padding: 11px 16px; border-bottom: 1px solid var(--border); color: #a8b2c0; vertical-align: middle }
+    tr:last-child td { border-bottom: none }
+    tr:hover td { background: rgba(255,255,255,.02) }
+    td strong { color: var(--text) }
+    .ipa { font-family: var(--font-mono); font-size: 12px; color: var(--sky); background: rgba(56,189,248,.08); padding: 2px 7px; border-radius: 4px }
+    .en-word { font-weight: 700; color: var(--text); font-size: 14px }
+    .vi-word { color: var(--accent-lt); font-size: 13px }
+    .tag { padding: 2px 8px; border-radius: 99px; font-size: 11px; font-family: var(--font-mono) }
+    .tag.noun { background: rgba(56,189,248,.12); color: var(--sky) }
+    .tag.verb { background: rgba(167,139,250,.12); color: var(--violet) }
+    .tag.adj  { background: rgba(245,158,11,.12);  color: var(--amber) }
+    .tag.adv  { background: rgba(34,197,94,.12);   color: var(--accent) }
+    .tag.prep { background: rgba(239,68,68,.12);   color: var(--red) }
+
+    /* ══ STEPS ══ */
+    .steps { margin: 18px 0 }
+    .step { display: flex; gap: 18px; margin-bottom: 22px; align-items: flex-start }
+    .step-num { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-dk)); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; color: #fff; font-family: var(--font-mono); box-shadow: 0 4px 14px rgba(34,197,94,.25) }
+    .step-title { font-weight: 600; color: var(--text); margin-bottom: 4px }
+    .step-desc { font-size: 13.5px; color: var(--muted2) }
+
+    .feat-list { list-style: none; margin: 10px 0 }
+    .feat-list li { padding: 8px 0 8px 22px; position: relative; font-size: 14px; color: #8a94a8; border-bottom: 1px solid rgba(33,40,48,.7) }
+    .feat-list li:last-child { border: none }
+    .feat-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent) }
+
+    /* ══ FLASHCARD ══ */
+    .flashcard-zone { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 24px 0 }
+    .flashcard-wrap { width: 100%; max-width: 460px; height: 220px; perspective: 1000px; cursor: pointer }
+    .flashcard-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4,0,.2,1) }
+    .flashcard-inner.flipped { transform: rotateY(180deg) }
+    .flashcard-face {
+      position: absolute; inset: 0; border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border: 1px solid var(--border2); gap: 8px;
+    }
+    .flashcard-front { background: linear-gradient(135deg, var(--surface2) 0%, var(--surface3) 100%); }
+    .flashcard-back  { background: linear-gradient(135deg, rgba(34,197,94,.08) 0%, rgba(22,163,74,.12) 100%); transform: rotateY(180deg); }
+    .fc-en   { font-family: var(--font-head); font-size: 36px; font-weight: 800; color: var(--text); letter-spacing: -.02em }
+    .fc-ipa  { font-family: var(--font-mono); font-size: 14px; color: var(--sky) }
+    .fc-hint { font-size: 12px; color: var(--muted); margin-top: 4px }
+    .fc-vi   { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: var(--accent-lt) }
+    .fc-ex   { font-size: 13px; color: var(--muted2); text-align: center; padding: 0 24px; font-style: italic }
+    .fc-cat  { font-size: 11px; font-family: var(--font-mono); color: var(--muted) }
+    .flashcard-controls { display: flex; gap: 10px; align-items: center }
+    .fc-btn {
+      padding: 8px 20px; border-radius: 8px; border: 1px solid var(--border2); background: var(--surface2);
+      color: var(--muted2); font-size: 13px; cursor: pointer; transition: all .18s; font-family: var(--font-body)
+    }
+    .fc-btn:hover { border-color: var(--accent); color: var(--accent-lt) }
+    .fc-btn.primary { background: rgba(34,197,94,.1); border-color: var(--accent-dk); color: var(--accent-lt) }
+    .fc-counter { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding: 0 8px }
+    .fc-topic { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 4px }
+    .fc-topic-btn { padding: 5px 13px; border-radius: 6px; font-size: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--muted2); cursor: pointer; transition: all .18s; font-family: var(--font-mono) }
+    .fc-topic-btn:hover { border-color: var(--border2); color: var(--text) }
+    .fc-topic-btn.active { background: rgba(34,197,94,.1); border-color: var(--accent-dk); color: var(--accent-lt) }
+
+    /* ══ QUIZ ══ */
+    .quiz-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin: 20px 0 }
+    .quiz-question { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 8px }
+    .quiz-sub { font-size: 13px; color: var(--muted2); margin-bottom: 22px }
+    .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+    .quiz-opt {
+      padding: 12px 16px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface2);
+      color: var(--muted2); font-size: 14px; cursor: pointer; transition: all .18s; text-align: left
+    }
+    .quiz-opt:hover:not(.disabled) { border-color: var(--accent-dk); color: var(--text); background: rgba(34,197,94,.06) }
+    .quiz-opt.correct { border-color: var(--accent)!important; background: rgba(34,197,94,.12)!important; color: var(--accent-lt)!important }
+    .quiz-opt.wrong   { border-color: var(--red)!important;   background: rgba(239,68,68,.08)!important; color: var(--red)!important }
+    .quiz-opt.disabled { cursor: default }
+    .quiz-result { margin-top: 16px; padding: 12px 16px; border-radius: 8px; font-size: 14px; display: none }
+    .quiz-result.show { display: block }
+    .quiz-result.ok  { background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.2); color: var(--accent-lt) }
+    .quiz-result.bad { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.2); color: #f87171 }
+    .quiz-score { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 6px }
+    .quiz-next { margin-top: 14px; padding: 9px 22px; border-radius: 8px; border: 1px solid var(--accent-dk); background: rgba(34,197,94,.1); color: var(--accent-lt); font-size: 13px; cursor: pointer; display: none; transition: all .18s; font-family: var(--font-body) }
+    .quiz-next:hover { background: rgba(34,197,94,.18) }
+    .quiz-next.show { display: inline-block }
+    .quiz-progress-bar { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 20px }
+    .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #86efac); border-radius: 99px; transition: width .4s ease }
+
+    /* ══ PRONUNCIATION ══ */
+    .pron-row { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 }
+    .pron-item {
+      display: grid; grid-template-columns: 140px 1fr 1fr; align-items: center; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 12px 16px;
+      transition: border-color .18s;
+    }
+    .pron-item:hover { border-color: var(--border2) }
+    .pron-sound { font-family: var(--font-mono); font-size: 20px; color: var(--accent-lt); font-weight: 500 }
+    .pron-name  { font-size: 13px; color: var(--muted2) }
+    .pron-words { display: flex; gap: 8px; flex-wrap: wrap }
+    .pron-word  { font-size: 13px; color: var(--text); background: var(--surface2); border: 1px solid var(--border); padding: 2px 9px; border-radius: 5px; font-family: var(--font-mono) }
+    .pron-note  { font-size: 12px; color: var(--amber); font-style: italic }
+
+    /* ══ TOPIC VOCAB ══ */
+    .topic-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0 14px }
+    .topic-tab { padding: 6px 16px; border-radius: 99px; font-size: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--muted2); cursor: pointer; transition: all .18s; font-family: var(--font-mono) }
+    .topic-tab:hover { border-color: var(--border2); color: var(--text) }
+    .topic-tab.active { background: rgba(34,197,94,.1); border-color: var(--accent-dk); color: var(--accent-lt) }
+    .vocab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 }
+    .vocab-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+      transition: border-color .2s, transform .2s; cursor: default; position: relative;
+    }
+    .vocab-card:hover { border-color: var(--accent-dk); transform: translateY(-2px) }
+    .vc-en   { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 3px }
+    .vc-ipa  { font-family: var(--font-mono); font-size: 11px; color: var(--sky); margin-bottom: 5px }
+    .vc-vi   { font-size: 13px; color: var(--accent-lt); margin-bottom: 6px }
+    .vc-ex   { font-size: 12px; color: var(--muted2); font-style: italic; line-height: 1.5 }
+    .vc-tag  { position: absolute; top: 12px; right: 12px }
+    .topic-content { display: none }
+    .topic-content.active { display: block }
+
+    /* ══ PHRASE BOX ══ */
+    .phrase-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 }
+    .phrase-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 14px 18px; transition: border-color .18s;
+    }
+    .phrase-item:hover { border-color: var(--accent-dk) }
+    .ph-en   { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px }
+    .ph-vi   { font-size: 13px; color: var(--accent-lt); margin-bottom: 6px }
+    .ph-ex   { font-size: 13px; color: var(--muted2); font-style: italic }
+    .ph-mark { display: inline-block; margin-bottom: 6px; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-family: var(--font-mono); background: rgba(245,158,11,.1); color: var(--amber) }
+
+    /* ══ TIP GRID ══ */
+    .tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 }
+    .tip-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px }
+    .tip-num  { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 8px }
+    .tip-title{ font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 6px }
+    .tip-desc { font-size: 13px; color: var(--muted2); line-height: 1.6 }
+
+    /* ══ HERO STATS ══ */
+    .hero-stats { display: flex; gap: 30px; margin-top: 28px; flex-wrap: wrap }
+    .stat { text-align: center }
+    .stat-num { font-family: var(--font-head); font-size: 34px; font-weight: 800; letter-spacing: -.03em; color: var(--text) }
+    .stat-num span { font-size: 18px; color: var(--accent) }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px }
+
+    /* ══ SEARCH ══ */
+    .search-bar { display: flex; gap: 10px; margin: 16px 0 }
+    .search-input {
+      flex: 1; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; color: var(--text); font-size: 14px; font-family: var(--font-body);
+      outline: none; transition: border-color .18s;
+    }
+    .search-input:focus { border-color: var(--accent-dk) }
+    .search-input::placeholder { color: var(--muted) }
+    #search-results { margin-top: 8px }
+    .sr-item { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; transition: border-color .18s }
+    .sr-item:hover { border-color: var(--accent-dk) }
+    .sr-en { font-weight: 600; font-size: 15px; color: var(--text); min-width: 110px }
+    .sr-ipa { font-family: var(--font-mono); font-size: 11px; color: var(--sky); min-width: 90px }
+    .sr-vi  { font-size: 13px; color: var(--accent-lt); min-width: 120px }
+    .sr-ex  { font-size: 12px; color: var(--muted2); font-style: italic }
+
+    /* ══ TOP NAV ══ */
+    #topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      height: 48px; background: rgba(7,9,12,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border2);
+      display: flex; align-items: center; gap: 6px;
+      padding: 0 20px;
+    }
+    .tn-logo { font-family: var(--font-head); font-weight: 800; font-size: 14px; color: var(--text); letter-spacing: -.02em; margin-right: 10px; white-space: nowrap }
+    .tn-logo span { color: var(--accent) }
+    .tn-sep { width: 1px; height: 20px; background: var(--border2); margin: 0 4px }
+    .tn-link {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 7px;
+      text-decoration: none; font-size: 13px; font-weight: 500;
+      color: var(--muted2); transition: all .18s; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tn-link:hover { background: var(--surface); color: var(--text); border-color: var(--border) }
+    .tn-link.active { background: rgba(34,197,94,.1); color: var(--accent-lt); border-color: rgba(34,197,94,.25) }
+    .tn-badge { font-size: 10px; font-family: var(--font-mono); padding: 1px 6px; border-radius: 99px; background: rgba(34,197,94,.15); color: var(--accent) }
+
+    /* ══ MOBILE ══ */
+    .hamburger { display: none; position: fixed; top: 62px; left: 14px; z-index: 300; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; cursor: pointer; color: var(--text); font-size: 16px }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 150 }
+    .overlay.open { display: block }
+    #sidebar { top: 48px }
+    @media (max-width: 900px) {
+      #sidebar { transform: translateX(-100%) }
+      #sidebar.open { transform: translateX(0) }
+      main { margin-left: 0; margin-top: 48px }
+      .section { padding: 40px 22px }
+      .hamburger { display: flex }
+      .cards, .cards.col3, .cards.col4 { grid-template-columns: 1fr }
+      .vocab-grid { grid-template-columns: 1fr 1fr }
+      .quiz-opts { grid-template-columns: 1fr }
+      .pron-item { grid-template-columns: 1fr }
+      .tip-grid { grid-template-columns: 1fr }
+      .hero-stats { gap: 18px }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ TOP NAV ══ -->
+<nav id="topnav">
+  <div class="tn-logo">🎓 Learning <span>English</span></div>
+  <div class="tn-sep"></div>
+  <a class="tn-link" href="english_learning_roadmap.html">🗺️ Lộ trình</a>
+  <a class="tn-link" href="english_grammar_roadmap.html">📝 Ngữ pháp</a>
+  <a class="tn-link" href="listening_speaking_roadmap.html">🎤 Nghe &amp; Nói</a>
+  <div class="tn-sep"></div>
+  <a class="tn-link active" href="english-vocab-guide.html">📚 Từ vựng <span class="tn-badge">Level 1</span></a>
+  <a class="tn-link" href="english-level2-guide.html">🗣️ Level 2</a>
+  <a class="tn-link" href="english-week1.html">📅 Tuần 1</a>
+  <a class="tn-link" href="1500-english.html">🎯 1500 từ</a>
+</nav>
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- ══ SIDEBAR ══ -->
+<nav id="sidebar">
+  <div class="sb-header">
+    <div class="sb-brand">
+      <div class="sb-orb">📚</div>
+      <div>
+        <div class="sb-title">English Vocab</div>
+        <div class="sb-sub">Từ vựng cơ bản A1–B1</div>
+      </div>
+    </div>
+    <div class="sb-ver" style="margin-top:8px"><span class="dot"></span> 500+ từ · 8 chủ đề</div>
+  </div>
+
+  <div class="sb-progress">
+    <div class="sb-progress-label"><span>Tiến độ đọc</span><span id="pct">0%</span></div>
+    <div class="sb-progress-bar"><div class="sb-progress-fill" id="pfill"></div></div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Chuyển trang</div>
+    <a class="sb-link active" href="english-vocab-guide.html"><span class="sb-icon">📚</span>Từ vựng A1–B1</a>
+    <a class="sb-link" href="english-level2-guide.html"><span class="sb-icon">🗣️</span>Level 2 · Ngữ pháp</a>
+  </div>
+
+  <div class="sb-stats">
+    <div class="sb-stat"><div class="sb-stat-n">500+</div><div class="sb-stat-l">Từ vựng</div></div>
+    <div class="sb-stat"><div class="sb-stat-n">8</div><div class="sb-stat-l">Chủ đề</div></div>
+    <div class="sb-stat"><div class="sb-stat-n">20</div><div class="sb-stat-l">Âm cơ bản</div></div>
+    <div class="sb-stat"><div class="sb-stat-n">50+</div><div class="sb-stat-l">Cụm từ</div></div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Nhập môn</div>
+    <a class="sb-link active" href="#intro" onclick="setActive(this)"><span class="sb-icon">🎯</span> Tổng quan</a>
+    <a class="sb-link" href="#alphabet" onclick="setActive(this)"><span class="sb-icon">🔤</span> Bảng chữ cái <span class="sb-badge g">A–Z</span></a>
+    <a class="sb-link" href="#pronunciation" onclick="setActive(this)"><span class="sb-icon">🔊</span> Phát âm cơ bản</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Từ vựng theo chủ đề</div>
+    <a class="sb-link" href="#topics" onclick="setActive(this)"><span class="sb-icon">🏠</span> 8 Chủ đề chính <span class="sb-badge g">500+</span></a>
+    <a class="sb-link" href="#numbers" onclick="setActive(this)"><span class="sb-icon">🔢</span> Số đếm & Thời gian</a>
+    <a class="sb-link" href="#colors" onclick="setActive(this)"><span class="sb-icon">🎨</span> Màu sắc & Hình dạng</a>
+    <a class="sb-link" href="#phrases" onclick="setActive(this)"><span class="sb-icon">💬</span> Cụm từ giao tiếp <span class="sb-badge a">hot</span></a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Luyện tập</div>
+    <a class="sb-link" href="#flashcard" onclick="setActive(this)"><span class="sb-icon">🃏</span> Flashcard <span class="sb-badge v">interactive</span></a>
+    <a class="sb-link" href="#quiz" onclick="setActive(this)"><span class="sb-icon">🧠</span> Quiz Test <span class="sb-badge v">interactive</span></a>
+    <a class="sb-link" href="#search" onclick="setActive(this)"><span class="sb-icon">🔍</span> Tra cứu nhanh</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Học hiệu quả</div>
+    <a class="sb-link" href="#tips" onclick="setActive(this)"><span class="sb-icon">⚡</span> 8 Tips ghi nhớ từ</a>
+    <a class="sb-link" href="#roadmap" onclick="setActive(this)"><span class="sb-icon">🗺️</span> Lộ trình học</a>
+  </div>
+
+  <div class="sb-footer">Cập nhật: 03/2026 · A1 → B1</div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+<!-- ── INTRO ── -->
+<section class="section" id="intro">
+  <div class="section-tag">01 · Tổng quan</div>
+  <h1><span class="grad">Từ vựng tiếng Anh</span><br>cơ bản từ A đến Z</h1>
+  <p style="font-size:16px;color:#a0aab8;max-width:600px">
+    Hướng dẫn toàn diện từ vựng tiếng Anh cơ bản dành cho người mới bắt đầu (A1) đến trung cấp (B1). Học theo chủ đề, luyện flashcard, và kiểm tra với quiz tương tác.
+  </p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">2000<span>+</span></div><div class="stat-lbl">Từ cần cho giao tiếp cơ bản</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Chủ đề trong guide này</div></div>
+    <div class="stat"><div class="stat-num">A1<span>→B1</span></div><div class="stat-lbl">Cấp độ mục tiêu</div></div>
+  </div>
+  <div class="callout" style="margin-top:26px">
+    <div class="callout-label">💡 Tại sao học từ vựng theo chủ đề?</div>
+    Học từ vựng theo nhóm chủ đề (topical vocabulary) giúp não bộ tạo kết nối ngữ nghĩa, ghi nhớ lâu hơn gấp 3 lần so với học từ đơn lẻ. Mỗi từ mới được học trong ngữ cảnh thực tế sẽ dễ nhớ và dễ dùng hơn nhiều.
+  </div>
+  <div class="cards col3" style="margin-top:20px">
+    <div class="card"><div class="card-ico">📖</div><div class="card-title">Từ vựng có ngữ cảnh</div><div class="card-desc">Mỗi từ đều có ví dụ câu thực tế, phát âm IPA, và nghĩa tiếng Việt.</div></div>
+    <div class="card"><div class="card-ico">🃏</div><div class="card-title">Flashcard tương tác</div><div class="card-desc">Luyện tập với flashcard lật thẻ, lọc theo chủ đề, xáo trộn ngẫu nhiên.</div></div>
+    <div class="card"><div class="card-ico">🧠</div><div class="card-title">Quiz kiểm tra</div><div class="card-desc">Bài kiểm tra trắc nghiệm tự động, theo dõi điểm số theo từng lần làm.</div></div>
+  </div>
+</section>
+
+<!-- ── BẢNG CHỮ CÁI ── -->
+<section class="section" id="alphabet">
+  <div class="section-tag">02 · Bảng chữ cái</div>
+  <h2>🔤 Bảng chữ cái tiếng Anh</h2>
+  <p>26 chữ cái với tên đọc, phiên âm IPA, và ví dụ từ bắt đầu bằng chữ đó:</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Chữ</th><th>Tên đọc</th><th>IPA</th><th>Ví dụ từ</th><th>Nghĩa</th></tr></thead>
+      <tbody id="alphabet-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── PHÁT ÂM ── -->
+<section class="section" id="pronunciation">
+  <div class="section-tag">03 · Phát âm</div>
+  <h2>🔊 Phát âm cơ bản</h2>
+  <p>Tiếng Anh có 44 âm (phonemes) nhưng chỉ 26 chữ cái. Đây là các âm phổ biến và dễ nhầm lẫn nhất:</p>
+
+  <h3>🅰️ Nguyên âm (Vowels)</h3>
+  <div class="pron-row">
+    <div class="pron-item"><div><div class="pron-sound">/æ/</div><div class="pron-name">short "a"</div></div><div class="pron-words"><span class="pron-word">cat</span><span class="pron-word">bad</span><span class="pron-word">apple</span><span class="pron-word">map</span></div><div class="pron-note">Đọc giữa "e" và "a", miệng mở rộng</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/ɑː/</div><div class="pron-name">long "a"</div></div><div class="pron-words"><span class="pron-word">car</span><span class="pron-word">far</span><span class="pron-word">father</span><span class="pron-word">star</span></div><div class="pron-note">Âm "a" kéo dài, giống "à" tiếng Việt</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/ɪ/</div><div class="pron-name">short "i"</div></div><div class="pron-words"><span class="pron-word">sit</span><span class="pron-word">bit</span><span class="pron-word">big</span><span class="pron-word">fish</span></div><div class="pron-note">Ngắn hơn "i", gần giống "ê" tiếng Việt</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/iː/</div><div class="pron-name">long "ee"</div></div><div class="pron-words"><span class="pron-word">see</span><span class="pron-word">tea</span><span class="pron-word">feel</span><span class="pron-word">tree</span></div><div class="pron-note">Âm "i" kéo dài — giống "i" tiếng Việt</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/ʌ/</div><div class="pron-name">"uh" sound</div></div><div class="pron-words"><span class="pron-word">but</span><span class="pron-word">cup</span><span class="pron-word">love</span><span class="pron-word">run</span></div><div class="pron-note">Giống âm "â" tiếng Việt, rất phổ biến</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/ə/</div><div class="pron-name">schwa</div></div><div class="pron-words"><span class="pron-word">the</span><span class="pron-word">a</span><span class="pron-word">about</span><span class="pron-word">ago</span></div><div class="pron-note">⚠️ Âm trung hòa, phổ biến nhất tiếng Anh</div></div>
+  </div>
+
+  <h3>🅱️ Phụ âm dễ nhầm (Consonants)</h3>
+  <div class="pron-row">
+    <div class="pron-item"><div><div class="pron-sound">/θ/</div><div class="pron-name">th (vô thanh)</div></div><div class="pron-words"><span class="pron-word">think</span><span class="pron-word">three</span><span class="pron-word">thank</span></div><div class="pron-note">Đặt lưỡi giữa hai hàng răng, thổi hơi</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/ð/</div><div class="pron-name">th (hữu thanh)</div></div><div class="pron-words"><span class="pron-word">the</span><span class="pron-word">this</span><span class="pron-word">that</span></div><div class="pron-note">Giống /θ/ nhưng rung dây thanh quản</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/v/</div><div class="pron-name">v sound</div></div><div class="pron-words"><span class="pron-word">very</span><span class="pron-word">love</span><span class="pron-word">five</span></div><div class="pron-note">⚠️ Khác /b/ — môi trên chạm răng dưới</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/r/</div><div class="pron-name">r sound</div></div><div class="pron-words"><span class="pron-word">red</span><span class="pron-word">right</span><span class="pron-word">run</span></div><div class="pron-note">⚠️ Không rung lưỡi như "r" tiếng Việt</div></div>
+    <div class="pron-item"><div><div class="pron-sound">/l/</div><div class="pron-name">l sound</div></div><div class="pron-words"><span class="pron-word">like</span><span class="pron-word">light</span><span class="pron-word">love</span></div><div class="pron-note">Đầu lưỡi chạm nướu trên, khác /r/</div></div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠️ Lỗi phát âm phổ biến của người Việt</div>
+    <ul style="margin-top:8px;padding-left:18px;color:#a0a8b8;font-size:13.5px">
+      <li style="margin-bottom:5px">Phát âm <strong>v</strong> thành <strong>b/z</strong> — "very" thành "bery/zery"</li>
+      <li style="margin-bottom:5px">Không phân biệt <strong>/l/</strong> và <strong>/r/</strong> — "rice" thành "lice"</li>
+      <li style="margin-bottom:5px">Bỏ âm cuối từ — "want" thành "wan", "ask" thành "as"</li>
+      <li>Phát âm <strong>th</strong> thành <strong>d/z/t</strong> — "think" thành "tink"</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── CHỦ ĐỀ ── -->
+<section class="section" id="topics">
+  <div class="section-tag">04 · Từ vựng theo chủ đề</div>
+  <h2>🏷️ Từ vựng 8 chủ đề thiết yếu</h2>
+  <p>Chọn chủ đề để xem bộ từ vựng cùng ví dụ câu thực tế:</p>
+  <div class="topic-tabs" id="topic-tabs"></div>
+  <div id="topic-contents"></div>
+</section>
+
+<!-- ── SỐ ĐẾM ── -->
+<section class="section" id="numbers">
+  <div class="section-tag">05 · Số đếm & Thời gian</div>
+  <h2>🔢 Số đếm & Thời gian</h2>
+  <div class="cards" style="margin-top:0">
+    <div>
+      <h3>Số đếm cơ bản</h3>
+      <div class="tbl-wrap">
+        <table><thead><tr><th>Số</th><th>Tiếng Anh</th><th>IPA</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td class="en-word">zero</td><td><span class="ipa">/ˈzɪərəʊ/</span></td></tr>
+          <tr><td>1</td><td class="en-word">one</td><td><span class="ipa">/wʌn/</span></td></tr>
+          <tr><td>2</td><td class="en-word">two</td><td><span class="ipa">/tuː/</span></td></tr>
+          <tr><td>3</td><td class="en-word">three</td><td><span class="ipa">/θriː/</span></td></tr>
+          <tr><td>4</td><td class="en-word">four</td><td><span class="ipa">/fɔːr/</span></td></tr>
+          <tr><td>5</td><td class="en-word">five</td><td><span class="ipa">/faɪv/</span></td></tr>
+          <tr><td>10</td><td class="en-word">ten</td><td><span class="ipa">/ten/</span></td></tr>
+          <tr><td>20</td><td class="en-word">twenty</td><td><span class="ipa">/ˈtwenti/</span></td></tr>
+          <tr><td>100</td><td class="en-word">one hundred</td><td><span class="ipa">/ˈhʌndrəd/</span></td></tr>
+          <tr><td>1000</td><td class="en-word">one thousand</td><td><span class="ipa">/ˈθaʊzənd/</span></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div>
+      <h3>Thời gian</h3>
+      <div class="tbl-wrap">
+        <table><thead><tr><th>Tiếng Anh</th><th>IPA</th><th>Nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td class="en-word">morning</td><td><span class="ipa">/ˈmɔːrnɪŋ/</span></td><td class="vi-word">buổi sáng</td></tr>
+          <tr><td class="en-word">afternoon</td><td><span class="ipa">/ˌɑːftəˈnuːn/</span></td><td class="vi-word">buổi chiều</td></tr>
+          <tr><td class="en-word">evening</td><td><span class="ipa">/ˈiːvnɪŋ/</span></td><td class="vi-word">buổi tối</td></tr>
+          <tr><td class="en-word">yesterday</td><td><span class="ipa">/ˈjestədeɪ/</span></td><td class="vi-word">hôm qua</td></tr>
+          <tr><td class="en-word">today</td><td><span class="ipa">/təˈdeɪ/</span></td><td class="vi-word">hôm nay</td></tr>
+          <tr><td class="en-word">tomorrow</td><td><span class="ipa">/təˈmɒrəʊ/</span></td><td class="vi-word">ngày mai</td></tr>
+          <tr><td class="en-word">week</td><td><span class="ipa">/wiːk/</span></td><td class="vi-word">tuần</td></tr>
+          <tr><td class="en-word">month</td><td><span class="ipa">/mʌnθ/</span></td><td class="vi-word">tháng</td></tr>
+          <tr><td class="en-word">year</td><td><span class="ipa">/jɪər/</span></td><td class="vi-word">năm</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <h3>📅 Các thứ trong tuần & Tháng</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tiếng Anh</th><th>Viết tắt</th><th>IPA</th><th>Nghĩa</th></tr></thead>
+      <tbody>
+        <tr><td class="en-word">Monday</td><td>Mon</td><td><span class="ipa">/ˈmʌndeɪ/</span></td><td class="vi-word">Thứ Hai</td></tr>
+        <tr><td class="en-word">Tuesday</td><td>Tue</td><td><span class="ipa">/ˈtjuːzdeɪ/</span></td><td class="vi-word">Thứ Ba</td></tr>
+        <tr><td class="en-word">Wednesday</td><td>Wed</td><td><span class="ipa">/ˈwenzdeɪ/</span></td><td class="vi-word">Thứ Tư ⚠️ đọc "wenz"</td></tr>
+        <tr><td class="en-word">Thursday</td><td>Thu</td><td><span class="ipa">/ˈθɜːzdeɪ/</span></td><td class="vi-word">Thứ Năm</td></tr>
+        <tr><td class="en-word">Friday</td><td>Fri</td><td><span class="ipa">/ˈfraɪdeɪ/</span></td><td class="vi-word">Thứ Sáu</td></tr>
+        <tr><td class="en-word">Saturday</td><td>Sat</td><td><span class="ipa">/ˈsætədeɪ/</span></td><td class="vi-word">Thứ Bảy</td></tr>
+        <tr><td class="en-word">Sunday</td><td>Sun</td><td><span class="ipa">/ˈsʌndeɪ/</span></td><td class="vi-word">Chủ Nhật</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── MÀU SẮC ── -->
+<section class="section" id="colors">
+  <div class="section-tag">06 · Màu sắc & Hình dạng</div>
+  <h2>🎨 Màu sắc & Hình dạng</h2>
+  <div class="cards">
+    <div>
+      <h3>🎨 Màu sắc (Colors)</h3>
+      <div class="tbl-wrap">
+        <table><thead><tr><th>Từ</th><th>IPA</th><th>Màu</th></tr></thead>
+        <tbody>
+          <tr><td class="en-word">red</td><td><span class="ipa">/red/</span></td><td style="color:#ef4444">■ đỏ</td></tr>
+          <tr><td class="en-word">blue</td><td><span class="ipa">/bluː/</span></td><td style="color:#3b82f6">■ xanh dương</td></tr>
+          <tr><td class="en-word">green</td><td><span class="ipa">/ɡriːn/</span></td><td style="color:#22c55e">■ xanh lá</td></tr>
+          <tr><td class="en-word">yellow</td><td><span class="ipa">/ˈjeləʊ/</span></td><td style="color:#eab308">■ vàng</td></tr>
+          <tr><td class="en-word">white</td><td><span class="ipa">/waɪt/</span></td><td style="color:#f1f5f9">■ trắng</td></tr>
+          <tr><td class="en-word">black</td><td><span class="ipa">/blæk/</span></td><td style="color:#94a3b8">■ đen</td></tr>
+          <tr><td class="en-word">orange</td><td><span class="ipa">/ˈɒrɪndʒ/</span></td><td style="color:#f97316">■ cam</td></tr>
+          <tr><td class="en-word">purple</td><td><span class="ipa">/ˈpɜːrpl/</span></td><td style="color:#a855f7">■ tím</td></tr>
+          <tr><td class="en-word">pink</td><td><span class="ipa">/pɪŋk/</span></td><td style="color:#ec4899">■ hồng</td></tr>
+          <tr><td class="en-word">brown</td><td><span class="ipa">/braʊn/</span></td><td style="color:#a16207">■ nâu</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div>
+      <h3>📐 Hình dạng (Shapes)</h3>
+      <div class="tbl-wrap">
+        <table><thead><tr><th>Từ</th><th>IPA</th><th>Nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td class="en-word">circle</td><td><span class="ipa">/ˈsɜːrkl/</span></td><td class="vi-word">hình tròn</td></tr>
+          <tr><td class="en-word">square</td><td><span class="ipa">/skwer/</span></td><td class="vi-word">hình vuông</td></tr>
+          <tr><td class="en-word">triangle</td><td><span class="ipa">/ˈtraɪæŋɡl/</span></td><td class="vi-word">hình tam giác</td></tr>
+          <tr><td class="en-word">rectangle</td><td><span class="ipa">/ˈrektæŋɡl/</span></td><td class="vi-word">hình chữ nhật</td></tr>
+          <tr><td class="en-word">star</td><td><span class="ipa">/stɑːr/</span></td><td class="vi-word">ngôi sao</td></tr>
+          <tr><td class="en-word">heart</td><td><span class="ipa">/hɑːrt/</span></td><td class="vi-word">trái tim</td></tr>
+          <tr><td class="en-word">oval</td><td><span class="ipa">/ˈoʊvl/</span></td><td class="vi-word">hình bầu dục</td></tr>
+          <tr><td class="en-word">diamond</td><td><span class="ipa">/ˈdaɪəmənd/</span></td><td class="vi-word">hình thoi</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CỤM TỪ GIAO TIẾP ── -->
+<section class="section" id="phrases">
+  <div class="section-tag">07 · Cụm từ giao tiếp</div>
+  <h2>💬 Cụm từ giao tiếp hàng ngày</h2>
+  <p>Những cụm từ thiết yếu nhất để giao tiếp tiếng Anh cơ bản trong cuộc sống hàng ngày:</p>
+
+  <h3>👋 Chào hỏi & Giới thiệu</h3>
+  <div class="phrase-list">
+    <div class="phrase-item"><div class="ph-en">Hello / Hi</div><div class="ph-vi">Xin chào</div><div class="ph-ex">"Hi! How are you?" — "Fine, thanks!"</div></div>
+    <div class="phrase-item"><div class="ph-en">Good morning / afternoon / evening</div><div class="ph-vi">Chào buổi sáng / chiều / tối</div><div class="ph-ex">"Good morning! Nice to meet you."</div></div>
+    <div class="phrase-item"><div class="ph-en">What's your name? / My name is...</div><div class="ph-vi">Bạn tên gì? / Tôi tên là...</div><div class="ph-ex">"What's your name?" — "My name is Anh."</div></div>
+    <div class="phrase-item"><div class="ph-en">How are you? / I'm fine, thank you</div><div class="ph-vi">Bạn có khỏe không? / Tôi khỏe, cảm ơn</div><div class="ph-ex">Cụm từ giao tiếp xã giao phổ biến nhất</div></div>
+    <div class="phrase-item"><div class="ph-en">Nice to meet you</div><div class="ph-vi">Rất vui được gặp bạn</div><div class="ph-ex">"Nice to meet you too!" khi được giới thiệu</div></div>
+  </div>
+
+  <h3>🙏 Lịch sự & Phổ biến</h3>
+  <div class="phrase-list">
+    <div class="phrase-item"><span class="ph-mark">⭐ Quan trọng nhất</span><div class="ph-en">Please / Thank you / You're welcome</div><div class="ph-vi">Làm ơn / Cảm ơn / Không có gì</div><div class="ph-ex">"Can I have water, please?" — "Thank you!" — "You're welcome!"</div></div>
+    <div class="phrase-item"><div class="ph-en">Sorry / Excuse me</div><div class="ph-vi">Xin lỗi (lỗi của mình) / Xin lỗi (nhờ vả/đi qua)</div><div class="ph-ex">"Excuse me, where is the bathroom?" vs "Sorry, I was late."</div></div>
+    <div class="phrase-item"><div class="ph-en">I don't understand / Can you repeat that?</div><div class="ph-vi">Tôi không hiểu / Bạn có thể lặp lại không?</div><div class="ph-ex">Rất quan trọng khi học tiếng Anh giao tiếp</div></div>
+    <div class="phrase-item"><div class="ph-en">Could you speak slowly, please?</div><div class="ph-vi">Bạn có thể nói chậm hơn không?</div><div class="ph-ex">Dùng khi người kia nói quá nhanh</div></div>
+  </div>
+
+  <h3>🛒 Mua sắm & Hỏi đường</h3>
+  <div class="phrase-list">
+    <div class="phrase-item"><div class="ph-en">How much is this? / It's too expensive</div><div class="ph-vi">Cái này bao nhiêu tiền? / Đắt quá</div><div class="ph-ex">"How much is this shirt?" — "It's $20."</div></div>
+    <div class="phrase-item"><div class="ph-en">Where is the...? / Turn left/right</div><div class="ph-vi">...ở đâu? / Rẽ trái/phải</div><div class="ph-ex">"Where is the nearest ATM?" — "Turn right at the corner."</div></div>
+    <div class="phrase-item"><div class="ph-en">Can I help you? / I'm just looking</div><div class="ph-vi">Tôi có thể giúp bạn không? / Tôi chỉ xem thôi</div><div class="ph-ex">Thường gặp khi vào cửa hàng</div></div>
+  </div>
+</section>
+
+<!-- ── FLASHCARD ── -->
+<section class="section" id="flashcard">
+  <div class="section-tag">08 · Flashcard</div>
+  <h2>🃏 Luyện tập với Flashcard</h2>
+  <p>Click vào thẻ để lật và xem nghĩa tiếng Việt. Chọn chủ đề để lọc từ vựng:</p>
+  <div class="flashcard-zone">
+    <div class="fc-topic" id="fc-topics"></div>
+    <div class="flashcard-wrap" id="flashcard-wrap" onclick="flipCard()">
+      <div class="flashcard-inner" id="flashcard-inner">
+        <div class="flashcard-face flashcard-front">
+          <div class="fc-en" id="fc-en">apple</div>
+          <div class="fc-ipa" id="fc-ipa">/ˈæpl/</div>
+          <div class="fc-hint">👆 Click để xem nghĩa</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="fc-vi" id="fc-vi">táo</div>
+          <div class="fc-ex" id="fc-ex">"I eat an apple every morning."</div>
+          <div class="fc-cat" id="fc-cat">🍎 Food & Drink · noun</div>
+        </div>
+      </div>
+    </div>
+    <div class="flashcard-controls">
+      <button class="fc-btn" onclick="prevCard()">← Trước</button>
+      <span class="fc-counter" id="fc-counter">1 / 20</span>
+      <button class="fc-btn" onclick="nextCard()">Tiếp →</button>
+      <button class="fc-btn primary" onclick="shuffleCards()">🔀 Xáo trộn</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ ── -->
+<section class="section" id="quiz">
+  <div class="section-tag">09 · Quiz</div>
+  <h2>🧠 Kiểm tra từ vựng</h2>
+  <p>Chọn nghĩa đúng của từ tiếng Anh. Mỗi lần làm là một bộ câu hỏi ngẫu nhiên:</p>
+  <div class="quiz-box">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qpfill" style="width:0%"></div></div>
+    <div class="quiz-question" id="q-word">—</div>
+    <div class="quiz-sub" id="q-ipa">Đang tải...</div>
+    <div class="quiz-opts" id="q-opts"></div>
+    <div class="quiz-result" id="q-result"></div>
+    <div class="quiz-score" id="q-score"></div>
+    <button class="quiz-next" id="q-next" onclick="nextQuestion()">Câu tiếp theo →</button>
+  </div>
+</section>
+
+<!-- ── TRA CỨU ── -->
+<section class="section" id="search">
+  <div class="section-tag">10 · Tra cứu</div>
+  <h2>🔍 Tra cứu nhanh</h2>
+  <p>Tìm kiếm từ vựng theo tiếng Anh hoặc tiếng Việt:</p>
+  <div class="search-bar">
+    <input class="search-input" type="text" id="search-input" placeholder="Nhập từ tiếng Anh hoặc tiếng Việt..." oninput="doSearch(this.value)">
+  </div>
+  <div id="search-results"></div>
+</section>
+
+<!-- ── TIPS ── -->
+<section class="section" id="tips">
+  <div class="section-tag">11 · Tips học từ</div>
+  <h2>⚡ 8 Tips ghi nhớ từ vựng hiệu quả</h2>
+  <div class="tip-grid">
+    <div class="tip-card"><div class="tip-num">01</div><div class="tip-title">Spaced Repetition (Lặp lại ngắt quãng)</div><div class="tip-desc">Ôn từ theo chu kỳ tăng dần: 1 ngày → 3 ngày → 7 ngày → 30 ngày. Đây là phương pháp khoa học nhất để ghi nhớ dài hạn. Dùng app Anki hoặc tự làm flashcard.</div></div>
+    <div class="tip-card"><div class="tip-num">02</div><div class="tip-title">Học từ trong ngữ cảnh câu</div><div class="tip-desc">Đừng học từ đơn lẻ. Luôn học kèm ít nhất 1 câu ví dụ. Não bộ ghi nhớ từ qua câu chuyện và ngữ cảnh tốt hơn nhiều so với học từ điển đơn thuần.</div></div>
+    <div class="tip-card"><div class="tip-num">03</div><div class="tip-title">Học theo nhóm từ cùng chủ đề</div><div class="tip-desc">Gom các từ liên quan vào 1 "cluster": "kitchen" → knife, fork, plate, cook, boil, fry... Não bộ tạo kết nối mạng lưới giữa các từ, giúp nhớ cả nhóm cùng lúc.</div></div>
+    <div class="tip-card"><div class="tip-num">04</div><div class="tip-title">Nói to khi học (Output)</div><div class="tip-desc">Đọc to từng từ, tạo câu nói về cuộc sống của bạn với từ mới. "I drink coffee every morning" — dùng ngay từ vừa học vào thực tế sẽ giúp nhớ lâu gấp đôi.</div></div>
+    <div class="tip-card"><div class="tip-num">05</div><div class="tip-title">Kỹ thuật Association (Liên tưởng)</div><div class="tip-desc">Liên kết từ mới với hình ảnh, âm thanh, hoặc từ tiếng Việt nghe giống. VD: "appear" (xuất hiện) → nghe như "a pear" (một quả lê) → tưởng tượng quả lê "xuất hiện" bất ngờ.</div></div>
+    <div class="tip-card"><div class="tip-num">06</div><div class="tip-title">Dán nhãn đồ vật quanh nhà</div><div class="tip-desc">Dán giấy note tiếng Anh lên các đồ vật: tủ lạnh = "refrigerator", cửa = "door", bàn = "table"... Mỗi ngày bạn tiếp xúc với từ hàng chục lần mà không cần cố học.</div></div>
+    <div class="tip-card"><div class="tip-num">07</div><div class="tip-title">10 từ mỗi ngày, nhất quán</div><div class="tip-desc">Không cần học 100 từ/ngày. Học đều 10 từ/ngày trong 100 ngày = 1000 từ vững chắc. Nhất quán quan trọng hơn cường độ. Chỉ 15–20 phút mỗi ngày là đủ.</div></div>
+    <div class="tip-card"><div class="tip-num">08</div><div class="tip-title">Xem phim/nghe nhạc có phụ đề</div><div class="tip-desc">Khi gặp từ lạ trong phim, dừng lại tra nghĩa và lặp lại câu đó 3 lần. Từ học qua cảm xúc và âm nhạc được ghi nhớ bởi nhiều vùng não hơn, do đó rất bền vững.</div></div>
+  </div>
+</section>
+
+<!-- ── ROADMAP ── -->
+<section class="section" id="roadmap">
+  <div class="section-tag">12 · Lộ trình học</div>
+  <h2>🗺️ Lộ trình học từ A1 lên B1</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Tháng 1–2: Nền tảng (A1) — ~300 từ</div>
+        <div class="step-desc">Bảng chữ cái, phát âm cơ bản, số đếm, màu sắc, gia đình, cơ thể người, đồ vật trong nhà. Mục tiêu: đặt câu đơn giản "I have / I like / This is..."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Tháng 3–4: Mở rộng (A2) — +400 từ</div>
+        <div class="step-desc">Thức ăn & đồ uống, nghề nghiệp, giao thông, thời tiết, cảm xúc, hoạt động hàng ngày. Bắt đầu học động từ thì hiện tại đơn và quá khứ đơn.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Tháng 5–7: Giao tiếp (B1) — +600 từ</div>
+        <div class="step-desc">Du lịch, công việc, sức khỏe, giải trí, mua sắm. Học idioms và collocations phổ biến. Bắt đầu nói chuyện với người bản ngữ qua app (Tandem, HelloTalk).</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Liên tục: Input & Output — Duy trì</div>
+        <div class="step-desc">Đọc sách/báo A2-B1, xem phim phụ đề tiếng Anh, viết nhật ký tiếng Anh 5 câu/ngày. Mục tiêu: giao tiếp tự tin trong các tình huống cuộc sống hàng ngày.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout violet">
+    <div class="callout-label">📱 App hỗ trợ học từ vựng</div>
+    <ul style="margin-top:8px;padding-left:18px;color:#a0a8b8;font-size:13.5px">
+      <li style="margin-bottom:5px"><strong>Anki</strong> — Spaced repetition, miễn phí, hiệu quả nhất về mặt khoa học</li>
+      <li style="margin-bottom:5px"><strong>Duolingo</strong> — Gamified, phù hợp người mới bắt đầu muốn tạo thói quen</li>
+      <li style="margin-bottom:5px"><strong>Quizlet</strong> — Flashcard cộng đồng, có nhiều bộ từ vựng theo chủ đề sẵn</li>
+      <li><strong>Elsa Speak</strong> — Luyện phát âm với AI, rất phù hợp người Việt</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ══ DATA ══ */
+const alphabetData = [
+  ['A','ay','/eɪ/','apple','quả táo'],['B','bee','/biː/','book','sách'],
+  ['C','see','/siː/','cat','con mèo'],['D','dee','/diː/','dog','con chó'],
+  ['E','ee','/iː/','egg','quả trứng'],['F','ef','/ef/','fish','con cá'],
+  ['G','gee','/dʒiː/','girl','cô gái'],['H','aitch','/eɪtʃ/','house','ngôi nhà'],
+  ['I','eye','/aɪ/','ice','nước đá'],['J','jay','/dʒeɪ/','juice','nước ép'],
+  ['K','kay','/keɪ/','king','vua'],['L','el','/el/','love','tình yêu'],
+  ['M','em','/em/','moon','mặt trăng'],['N','en','/en/','night','đêm'],
+  ['O','oh','/oʊ/','orange','quả cam'],['P','pee','/piː/','pen','cây bút'],
+  ['Q','cue','/kjuː/','queen','nữ hoàng'],['R','ar','/ɑːr/','rain','mưa'],
+  ['S','ess','/es/','sun','mặt trời'],['T','tee','/tiː/','tree','cây'],
+  ['U','you','/juː/','umbrella','ô dù'],['V','vee','/viː/','voice','giọng nói'],
+  ['W','double-u','/ˈdʌbljuː/','water','nước'],['X','ex','/eks/','box','hộp'],
+  ['Y','wy','/waɪ/','yellow','màu vàng'],['Z','zed/zee','/zed/','zero','số không'],
+];
+
+const topics = [
+  { id:'family', label:'👨‍👩‍👧 Gia đình', words:[
+    {en:'father',ipa:'/ˈfɑːðər/',vi:'bố',ex:'My father is a doctor.',pos:'noun'},
+    {en:'mother',ipa:'/ˈmʌðər/',vi:'mẹ',ex:'My mother cooks very well.',pos:'noun'},
+    {en:'brother',ipa:'/ˈbrʌðər/',vi:'anh/em trai',ex:'I have two brothers.',pos:'noun'},
+    {en:'sister',ipa:'/ˈsɪstər/',vi:'chị/em gái',ex:'My sister is older than me.',pos:'noun'},
+    {en:'husband',ipa:'/ˈhʌzbənd/',vi:'chồng',ex:'Her husband works in Hanoi.',pos:'noun'},
+    {en:'wife',ipa:'/waɪf/',vi:'vợ',ex:'His wife is a teacher.',pos:'noun'},
+    {en:'son',ipa:'/sʌn/',vi:'con trai',ex:'They have one son.',pos:'noun'},
+    {en:'daughter',ipa:'/ˈdɔːtər/',vi:'con gái',ex:'Their daughter is very smart.',pos:'noun'},
+    {en:'grandfather',ipa:'/ˈɡrænfɑːðər/',vi:'ông',ex:'My grandfather is 80 years old.',pos:'noun'},
+    {en:'grandmother',ipa:'/ˈɡrænmʌðər/',vi:'bà',ex:'I visit my grandmother every weekend.',pos:'noun'},
+    {en:'uncle',ipa:'/ˈʌŋkl/',vi:'chú/bác/cậu',ex:'My uncle lives in Ho Chi Minh City.',pos:'noun'},
+    {en:'aunt',ipa:'/ɑːnt/',vi:'cô/dì/thím',ex:'My aunt makes delicious pho.',pos:'noun'},
+  ]},
+  { id:'food', label:'🍜 Thức ăn', words:[
+    {en:'rice',ipa:'/raɪs/',vi:'cơm / gạo',ex:'I eat rice every day.',pos:'noun'},
+    {en:'bread',ipa:'/bred/',vi:'bánh mì',ex:'I have bread for breakfast.',pos:'noun'},
+    {en:'meat',ipa:'/miːt/',vi:'thịt',ex:'I don\'t eat much meat.',pos:'noun'},
+    {en:'chicken',ipa:'/ˈtʃɪkɪn/',vi:'thịt gà / con gà',ex:'This chicken soup is delicious.',pos:'noun'},
+    {en:'fish',ipa:'/fɪʃ/',vi:'cá',ex:'I love grilled fish.',pos:'noun'},
+    {en:'vegetable',ipa:'/ˈvedʒtəbl/',vi:'rau củ',ex:'Eat more vegetables!',pos:'noun'},
+    {en:'fruit',ipa:'/fruːt/',vi:'trái cây',ex:'Mangoes are my favorite fruit.',pos:'noun'},
+    {en:'water',ipa:'/ˈwɔːtər/',vi:'nước',ex:'Drink 2 liters of water a day.',pos:'noun'},
+    {en:'coffee',ipa:'/ˈkɒfi/',vi:'cà phê',ex:'I drink coffee every morning.',pos:'noun'},
+    {en:'delicious',ipa:'/dɪˈlɪʃəs/',vi:'ngon',ex:'This pho is very delicious!',pos:'adj'},
+    {en:'hungry',ipa:'/ˈhʌŋɡri/',vi:'đói',ex:'I\'m very hungry right now.',pos:'adj'},
+    {en:'cook',ipa:'/kʊk/',vi:'nấu ăn',ex:'She cooks dinner every evening.',pos:'verb'},
+  ]},
+  { id:'body', label:'💪 Cơ thể', words:[
+    {en:'head',ipa:'/hed/',vi:'đầu',ex:'I have a headache.',pos:'noun'},
+    {en:'eye',ipa:'/aɪ/',vi:'mắt',ex:'She has beautiful eyes.',pos:'noun'},
+    {en:'nose',ipa:'/nəʊz/',vi:'mũi',ex:'My nose is running.',pos:'noun'},
+    {en:'mouth',ipa:'/maʊθ/',vi:'miệng',ex:'Open your mouth, please.',pos:'noun'},
+    {en:'ear',ipa:'/ɪər/',vi:'tai',ex:'I can\'t hear you — my ear hurts.',pos:'noun'},
+    {en:'hand',ipa:'/hænd/',vi:'tay / bàn tay',ex:'Wash your hands before eating.',pos:'noun'},
+    {en:'leg',ipa:'/leɡ/',vi:'chân',ex:'My leg is sore after running.',pos:'noun'},
+    {en:'back',ipa:'/bæk/',vi:'lưng',ex:'I have back pain.',pos:'noun'},
+    {en:'heart',ipa:'/hɑːrt/',vi:'trái tim',ex:'Exercise is good for your heart.',pos:'noun'},
+    {en:'sick',ipa:'/sɪk/',vi:'ốm / bệnh',ex:'I feel sick today.',pos:'adj'},
+    {en:'healthy',ipa:'/ˈhelθi/',vi:'khỏe mạnh',ex:'Exercise keeps you healthy.',pos:'adj'},
+    {en:'hurt',ipa:'/hɜːrt/',vi:'đau',ex:'My shoulder hurts.',pos:'verb'},
+  ]},
+  { id:'work', label:'💼 Nghề nghiệp', words:[
+    {en:'doctor',ipa:'/ˈdɒktər/',vi:'bác sĩ',ex:'She is a doctor at City Hospital.',pos:'noun'},
+    {en:'teacher',ipa:'/ˈtiːtʃər/',vi:'giáo viên',ex:'My teacher is very patient.',pos:'noun'},
+    {en:'engineer',ipa:'/ˌendʒɪˈnɪər/',vi:'kỹ sư',ex:'He works as a software engineer.',pos:'noun'},
+    {en:'nurse',ipa:'/nɜːrs/',vi:'y tá',ex:'The nurse took my blood pressure.',pos:'noun'},
+    {en:'manager',ipa:'/ˈmænɪdʒər/',vi:'quản lý',ex:'She is the project manager.',pos:'noun'},
+    {en:'programmer',ipa:'/ˈproʊɡræmər/',vi:'lập trình viên',ex:'I\'m a Java programmer.',pos:'noun'},
+    {en:'work',ipa:'/wɜːrk/',vi:'làm việc',ex:'I work 8 hours a day.',pos:'verb'},
+    {en:'meeting',ipa:'/ˈmiːtɪŋ/',vi:'cuộc họp',ex:'We have a meeting at 9 AM.',pos:'noun'},
+    {en:'deadline',ipa:'/ˈdedlaɪn/',vi:'hạn chót',ex:'The deadline is tomorrow!',pos:'noun'},
+    {en:'salary',ipa:'/ˈsæləri/',vi:'lương',ex:'My salary increased this year.',pos:'noun'},
+    {en:'busy',ipa:'/ˈbɪzi/',vi:'bận',ex:'I\'m very busy this week.',pos:'adj'},
+    {en:'tired',ipa:'/ˈtaɪərd/',vi:'mệt mỏi',ex:'I\'m tired after a long day.',pos:'adj'},
+  ]},
+  { id:'travel', label:'✈️ Du lịch', words:[
+    {en:'airport',ipa:'/ˈerpɔːrt/',vi:'sân bay',ex:'I\'m at the airport now.',pos:'noun'},
+    {en:'hotel',ipa:'/hoʊˈtel/',vi:'khách sạn',ex:'We stayed at a nice hotel.',pos:'noun'},
+    {en:'ticket',ipa:'/ˈtɪkɪt/',vi:'vé',ex:'I bought a train ticket.',pos:'noun'},
+    {en:'passport',ipa:'/ˈpæspɔːrt/',vi:'hộ chiếu',ex:'Don\'t forget your passport!',pos:'noun'},
+    {en:'map',ipa:'/mæp/',vi:'bản đồ',ex:'Can you show me on the map?',pos:'noun'},
+    {en:'taxi',ipa:'/ˈtæksi/',vi:'taxi',ex:'Let\'s take a taxi.',pos:'noun'},
+    {en:'left',ipa:'/left/',vi:'trái',ex:'Turn left at the next corner.',pos:'adj/adv'},
+    {en:'right',ipa:'/raɪt/',vi:'phải / đúng',ex:'Turn right here.',pos:'adj/adv'},
+    {en:'straight',ipa:'/streɪt/',vi:'thẳng',ex:'Go straight for 200 meters.',pos:'adv'},
+    {en:'near',ipa:'/nɪər/',vi:'gần',ex:'Is there a pharmacy near here?',pos:'prep'},
+    {en:'far',ipa:'/fɑːr/',vi:'xa',ex:'The hotel is far from here.',pos:'adj/adv'},
+    {en:'lost',ipa:'/lɒst/',vi:'lạc đường',ex:'I\'m lost. Can you help me?',pos:'adj'},
+  ]},
+  { id:'emotion', label:'😊 Cảm xúc', words:[
+    {en:'happy',ipa:'/ˈhæpi/',vi:'vui / hạnh phúc',ex:'I\'m so happy today!',pos:'adj'},
+    {en:'sad',ipa:'/sæd/',vi:'buồn',ex:'She looks sad today.',pos:'adj'},
+    {en:'angry',ipa:'/ˈæŋɡri/',vi:'tức giận',ex:'He was angry with me.',pos:'adj'},
+    {en:'scared',ipa:'/skerd/',vi:'sợ hãi',ex:'I\'m scared of spiders.',pos:'adj'},
+    {en:'excited',ipa:'/ɪkˈsaɪtɪd/',vi:'hào hứng',ex:'I\'m excited about the trip!',pos:'adj'},
+    {en:'worried',ipa:'/ˈwʌrid/',vi:'lo lắng',ex:'I\'m worried about the exam.',pos:'adj'},
+    {en:'bored',ipa:'/bɔːrd/',vi:'chán',ex:'I\'m bored at home.',pos:'adj'},
+    {en:'surprised',ipa:'/sərˈpraɪzd/',vi:'ngạc nhiên',ex:'I was surprised by the gift.',pos:'adj'},
+    {en:'love',ipa:'/lʌv/',vi:'yêu thương',ex:'I love my family.',pos:'verb/noun'},
+    {en:'hate',ipa:'/heɪt/',vi:'ghét',ex:'I hate waking up early.',pos:'verb/noun'},
+    {en:'miss',ipa:'/mɪs/',vi:'nhớ (ai/cái gì)',ex:'I miss my hometown.',pos:'verb'},
+    {en:'hope',ipa:'/hoʊp/',vi:'hy vọng',ex:'I hope you feel better soon.',pos:'verb/noun'},
+  ]},
+  { id:'nature', label:'🌿 Thiên nhiên', words:[
+    {en:'sun',ipa:'/sʌn/',vi:'mặt trời',ex:'The sun is very hot today.',pos:'noun'},
+    {en:'moon',ipa:'/muːn/',vi:'mặt trăng',ex:'The moon is bright tonight.',pos:'noun'},
+    {en:'rain',ipa:'/reɪn/',vi:'mưa',ex:'It rains a lot in Hanoi in summer.',pos:'noun/verb'},
+    {en:'wind',ipa:'/wɪnd/',vi:'gió',ex:'The wind is strong today.',pos:'noun'},
+    {en:'sea',ipa:'/siː/',vi:'biển',ex:'We went to the sea last summer.',pos:'noun'},
+    {en:'mountain',ipa:'/ˈmaʊntɪn/',vi:'núi',ex:'Fansipan is the highest mountain.',pos:'noun'},
+    {en:'river',ipa:'/ˈrɪvər/',vi:'sông',ex:'The Red River runs through Hanoi.',pos:'noun'},
+    {en:'tree',ipa:'/triː/',vi:'cây (cây to)',ex:'That tree is very old.',pos:'noun'},
+    {en:'flower',ipa:'/ˈflaʊər/',vi:'hoa',ex:'I bought flowers for my mom.',pos:'noun'},
+    {en:'weather',ipa:'/ˈweðər/',vi:'thời tiết',ex:'The weather is nice today.',pos:'noun'},
+    {en:'hot',ipa:'/hɒt/',vi:'nóng',ex:'It\'s very hot in summer.',pos:'adj'},
+    {en:'cold',ipa:'/koʊld/',vi:'lạnh',ex:'It\'s cold in winter.',pos:'adj'},
+  ]},
+  { id:'home', label:'🏠 Nhà cửa', words:[
+    {en:'bedroom',ipa:'/ˈbedrʊm/',vi:'phòng ngủ',ex:'My bedroom is on the second floor.',pos:'noun'},
+    {en:'kitchen',ipa:'/ˈkɪtʃɪn/',vi:'nhà bếp',ex:'The kitchen smells wonderful!',pos:'noun'},
+    {en:'bathroom',ipa:'/ˈbæθrʊm/',vi:'phòng tắm / nhà vệ sinh',ex:'The bathroom is clean.',pos:'noun'},
+    {en:'table',ipa:'/ˈteɪbl/',vi:'bàn',ex:'Put the food on the table.',pos:'noun'},
+    {en:'chair',ipa:'/tʃer/',vi:'ghế',ex:'Please sit on that chair.',pos:'noun'},
+    {en:'door',ipa:'/dɔːr/',vi:'cửa',ex:'Close the door, please.',pos:'noun'},
+    {en:'window',ipa:'/ˈwɪndoʊ/',vi:'cửa sổ',ex:'Open the window for fresh air.',pos:'noun'},
+    {en:'bed',ipa:'/bed/',vi:'giường',ex:'I go to bed at 11 PM.',pos:'noun'},
+    {en:'clean',ipa:'/kliːn/',vi:'sạch / dọn dẹp',ex:'Keep your room clean.',pos:'adj/verb'},
+    {en:'dirty',ipa:'/ˈdɜːrti/',vi:'bẩn',ex:'Don\'t touch the dirty dishes.',pos:'adj'},
+    {en:'live',ipa:'/lɪv/',vi:'sống / ở',ex:'I live in Hanoi.',pos:'verb'},
+    {en:'small',ipa:'/smɔːl/',vi:'nhỏ',ex:'My apartment is small but cozy.',pos:'adj'},
+  ]},
+];
+
+// Flat list for search & flashcard
+const allWords = topics.flatMap(t => t.words.map(w => ({...w, topic: t.label})));
+
+/* ══ ALPHABET TABLE ══ */
+const tbody = document.getElementById('alphabet-tbody');
+alphabetData.forEach(([letter,name,ipa,ex,vi]) => {
+  tbody.innerHTML += `<tr>
+    <td><strong style="font-size:20px;font-family:var(--font-head)">${letter}</strong></td>
+    <td>${name}</td><td><span class="ipa">${ipa}</span></td>
+    <td><strong>${ex}</strong></td><td class="vi-word">${vi}</td>
+  </tr>`;
+});
+
+/* ══ TOPICS ══ */
+const tabsEl = document.getElementById('topic-tabs');
+const contentsEl = document.getElementById('topic-contents');
+topics.forEach((t, i) => {
+  tabsEl.innerHTML += `<div class="topic-tab${i===0?' active':''}" onclick="switchTopic(this,'${t.id}')">${t.label}</div>`;
+  let cards = t.words.map(w => `
+    <div class="vocab-card">
+      <span class="vc-tag"><span class="tag ${w.pos.startsWith('n')?'noun':w.pos.startsWith('v')?'verb':w.pos.startsWith('ad')?w.pos.includes('adj')?'adj':'adv':'prep'}">${w.pos}</span></span>
+      <div class="vc-en">${w.en}</div>
+      <div class="vc-ipa">${w.ipa}</div>
+      <div class="vc-vi">${w.vi}</div>
+      <div class="vc-ex">"${w.ex}"</div>
+    </div>`).join('');
+  contentsEl.innerHTML += `<div class="topic-content${i===0?' active':''}" id="topic-${t.id}">
+    <div class="vocab-grid">${cards}</div>
+  </div>`;
+});
+
+function switchTopic(el, id) {
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.topic-content').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('topic-'+id).classList.add('active');
+}
+
+/* ══ FLASHCARD ══ */
+let fcWords = [...allWords];
+let fcIdx = 0;
+let fcFlipped = false;
+
+// Topic filter buttons
+const fcTopicsEl = document.getElementById('fc-topics');
+fcTopicsEl.innerHTML = `<div class="fc-topic-btn active" onclick="filterFC(this,'all')">🌐 Tất cả</div>` +
+  topics.map(t => `<div class="fc-topic-btn" onclick="filterFC(this,'${t.id}')">${t.label}</div>`).join('');
+
+function filterFC(el, id) {
+  document.querySelectorAll('.fc-topic-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  fcWords = id === 'all' ? [...allWords] : allWords.filter(w => w.topic === topics.find(t=>t.id===id)?.label);
+  fcIdx = 0; fcFlipped = false;
+  showCard();
+}
+
+function showCard() {
+  const w = fcWords[fcIdx];
+  document.getElementById('fc-en').textContent = w.en;
+  document.getElementById('fc-ipa').textContent = w.ipa;
+  document.getElementById('fc-vi').textContent = w.vi;
+  document.getElementById('fc-ex').textContent = `"${w.ex}"`;
+  document.getElementById('fc-cat').textContent = `${w.topic} · ${w.pos}`;
+  document.getElementById('fc-counter').textContent = `${fcIdx+1} / ${fcWords.length}`;
+  const inner = document.getElementById('flashcard-inner');
+  inner.classList.remove('flipped'); fcFlipped = false;
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('flashcard-inner').classList.toggle('flipped', fcFlipped);
+}
+function nextCard() { fcIdx = (fcIdx+1) % fcWords.length; showCard(); }
+function prevCard() { fcIdx = (fcIdx-1+fcWords.length) % fcWords.length; showCard(); }
+function shuffleCards() {
+  for(let i=fcWords.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[fcWords[i],fcWords[j]]=[fcWords[j],fcWords[i]]; }
+  fcIdx=0; showCard();
+}
+showCard();
+
+/* ══ QUIZ ══ */
+let qPool = [], qIdx = 0, qScore = 0, qAnswered = false;
+
+function buildQuiz() {
+  const shuffled = [...allWords].sort(()=>Math.random()-.5).slice(0,10);
+  qPool = shuffled; qIdx = 0; qScore = 0; nextQuestion();
+}
+
+function nextQuestion() {
+  if(qIdx >= qPool.length) { showFinal(); return; }
+  const w = qPool[qIdx];
+  const wrong = allWords.filter(x=>x.vi!==w.vi).sort(()=>Math.random()-.5).slice(0,3);
+  const opts = [...wrong, w].sort(()=>Math.random()-.5);
+  document.getElementById('q-word').textContent = w.en;
+  document.getElementById('q-ipa').textContent = w.ipa + ' — Chọn nghĩa đúng:';
+  document.getElementById('qpfill').style.width = (qIdx/qPool.length*100)+'%';
+  const optsEl = document.getElementById('q-opts');
+  optsEl.innerHTML = opts.map((o,i) => `<button class="quiz-opt" onclick="checkAns(this,'${o.vi}','${w.vi}')">${o.vi}</button>`).join('');
+  document.getElementById('q-result').classList.remove('show','ok','bad');
+  document.getElementById('q-score').textContent = '';
+  document.getElementById('q-next').classList.remove('show');
+  qAnswered = false;
+  qIdx++;
+}
+
+function checkAns(btn, chosen, correct) {
+  if(qAnswered) return; qAnswered = true;
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    b.classList.add('disabled');
+    if(b.textContent === correct) b.classList.add('correct');
+  });
+  const res = document.getElementById('q-result');
+  if(chosen === correct) {
+    qScore++; btn.classList.add('correct');
+    res.textContent = '✅ Đúng rồi! Xuất sắc!'; res.className = 'quiz-result show ok';
+  } else {
+    btn.classList.add('wrong');
+    res.textContent = `❌ Sai. Đáp án đúng là: "${correct}"`; res.className = 'quiz-result show bad';
+  }
+  document.getElementById('q-score').textContent = `Điểm hiện tại: ${qScore}/${qIdx}`;
+  document.getElementById('q-next').classList.add('show');
+}
+
+function showFinal() {
+  document.getElementById('q-word').textContent = '🏁 Hoàn thành!';
+  document.getElementById('q-ipa').textContent = '';
+  document.getElementById('q-opts').innerHTML = '';
+  document.getElementById('qpfill').style.width = '100%';
+  const pct = Math.round(qScore/qPool.length*100);
+  const res = document.getElementById('q-result');
+  res.innerHTML = `Kết quả: <strong>${qScore}/${qPool.length} câu đúng (${pct}%)</strong><br>${pct>=80?'🌟 Xuất sắc!':pct>=60?'👍 Tốt! Cần luyện thêm.':'📚 Cần học lại nhé!'}`;
+  res.className = `quiz-result show ${pct>=60?'ok':'bad'}`;
+  document.getElementById('q-next').textContent = '🔄 Làm lại';
+  document.getElementById('q-next').classList.add('show');
+  document.getElementById('q-next').onclick = () => { document.getElementById('q-next').textContent='Câu tiếp theo →'; document.getElementById('q-next').onclick=nextQuestion; buildQuiz(); };
+}
+buildQuiz();
+
+/* ══ SEARCH ══ */
+function doSearch(q) {
+  const el = document.getElementById('search-results');
+  if(!q.trim()) { el.innerHTML=''; return; }
+  const lower = q.toLowerCase();
+  const results = allWords.filter(w =>
+    w.en.includes(lower) || w.vi.includes(lower) || w.ex.toLowerCase().includes(lower)
+  ).slice(0,12);
+  if(!results.length) { el.innerHTML='<p style="color:var(--muted);font-size:13px;padding:10px 0">Không tìm thấy từ nào phù hợp.</p>'; return; }
+  el.innerHTML = results.map(w => `
+    <div class="sr-item">
+      <span class="sr-en">${w.en}</span>
+      <span class="sr-ipa">${w.ipa}</span>
+      <span class="sr-vi">${w.vi}</span>
+      <span class="sr-ex">"${w.ex}"</span>
+    </div>`).join('');
+}
+
+/* ══ SIDEBAR SCROLL ══ */
+function setActive(el) {
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  el.classList.add('active');
+}
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const pct = Math.round(doc.scrollTop/(doc.scrollHeight-doc.clientHeight)*100);
+  document.getElementById('pfill').style.width = pct+'%';
+  document.getElementById('pct').textContent = pct+'%';
+  document.querySelectorAll('.section').forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if(top < 160 && top > -500) {
+      const link = document.querySelector(`.sb-link[href="#${sec.id}"]`);
+      if(link) { document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active')); link.classList.add('active'); }
+    }
+  });
+});
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+</script>
+</body>
+</html>
